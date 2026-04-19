@@ -4,7 +4,7 @@ info:
   name: MantisBT Installation Exposure
   author: DhiyaneshDK
   severity: high
-  description: MantisBT is susceptible to the Installation page exposure due to misconfiguration.
+  description: The MantisBT installation page is publicly accessible. This could allow unauthorized individuals to configure or compromise the system. The IT team should secure or remove this page immediately.
   classification:
     cpe: cpe:2.3:a:mantisbt:mantisbt:*:*:*:*:*:*:*:*
   metadata:
@@ -16,23 +16,23 @@ info:
   tags: misconfig,mantisbt,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/admin/install.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/install.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Administration - Installation - MantisBT"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Administration - Installation - MantisBT"
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100c2e2777584ee6664e491df9652c7f00ee54e258b323420c8eb7761cf6bfb43270220629eed57ff43141698f2345b20e8e928d3c1e4c9df8328a28328208d252564f0:922c64590222798bb761d5b6d8e72950

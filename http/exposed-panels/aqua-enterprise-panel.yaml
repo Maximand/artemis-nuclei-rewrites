@@ -4,10 +4,10 @@ info:
   name: Aqua Enterprise - Panel Detect
   author: idealphase
   severity: info
-  description: |
-    Aqua Enterprise panel was detected.
+  description: |-
+    An Aqua Enterprise security management panel was detected. This panel is part of your security infrastructure. The IT team should confirm its intended exposure and ensure it is properly secured.
   reference:
-    - https://www.aquasec.com/
+  - https://www.aquasec.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,20 +19,20 @@ info:
   tags: panel,aqua,aquasec,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Aqua Enterprise</title>"
-          - "<title>Aqua Cloud Native Security Platform</title>"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Aqua Enterprise</title>"
+    - "<title>Aqua Cloud Native Security Platform</title>"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402200a224259529ac7baa0ab94fe9815b588fd3ae2835d40aec3f5bb48b2b76fd6a702205fa546f7e6fb53646f75e39c7d6d9d080dc8b9b60e2d8297b03905fb77995896:922c64590222798bb761d5b6d8e72950

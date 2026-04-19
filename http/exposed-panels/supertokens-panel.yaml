@@ -4,10 +4,10 @@ info:
   name: Supertokens Login Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    A Supertokens login panel was detected.
+  description: |-
+    A Supertokens login panel, an administrative interface, is publicly accessible. This exposes system information and could increase the risk of unauthorized access. The IT team should review its intended exposure and ensure it's adequately secured.
   reference:
-    - https://supertokens.com
+  - https://supertokens.com
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,17 +17,17 @@ info:
   tags: panel,login,supertokens,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/auth"
+- method: GET
+  path:
+  - "{{BaseURL}}/auth"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>SuperTokens + React"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>SuperTokens + React"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220477de87a6eec720711655be3e7fcbc230e6f78f49b13f9b3075f3d9c67d96f3502204355953e04b916ea7e0a58ecff8a2e55ceeb5fdb6f89f5473657e23fc40c74fa:922c64590222798bb761d5b6d8e72950

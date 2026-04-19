@@ -4,7 +4,7 @@ info:
   name: Alert Manager - Unauthenticated Access
   author: dhiyaneshDK
   severity: high
-  description: Alert Manager was able to be accessed with no authentication requirements in place.
+  description: The Alert Manager system is openly accessible without authentication. This allows unauthorized individuals to view or potentially interfere with critical alerts, risking missed security incidents. The IT team should configure proper authentication to secure access.
   classification:
     cpe: cpe:2.3:a:prometheus:alertmanager:*:*:*:*:*:*:*:*
   metadata:
@@ -15,17 +15,17 @@ info:
   tags: unauth,alertmanager,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/#/alerts"
+- method: GET
+  path:
+  - "{{BaseURL}}/#/alerts"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Alertmanager</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Alertmanager</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ff3ba58928002e834484b0f0ea03f47e25c4727d4db31fad427387c8eed2f2d102201d705b164acb06406e2197c91147f952bfc4f0dda67957aca2d67f371a22e496:922c64590222798bb761d5b6d8e72950

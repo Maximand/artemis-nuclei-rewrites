@@ -4,11 +4,11 @@ info:
   name: Dockge Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager
+  description: |-
+    A Dockge management panel has been identified. This tool manages Docker containers, and its presence should be known to your IT team. The IT team should verify its purpose and ensure appropriate access controls are in place.
   reference:
-    - https://github.com/louislam/dockge
-    - https://dockge.kuma.pet/
+  - https://github.com/louislam/dockge
+  - https://dockge.kuma.pet/
   classification:
     cpe: cpe:2.3:a:dockge.kuma:dockge:*:*:*:*:*:*:*:*
   metadata:
@@ -20,20 +20,20 @@ info:
   tags: panel,dockge,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Dockge</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Dockge</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204effcb49c429584dbf91c774f75d7f401c7e895cdf0f584a33e426603b0851d902207f1c588658558c23a177b6c3ae69fef221b2d822aa477bce4be86bf0bccb9713:922c64590222798bb761d5b6d8e72950

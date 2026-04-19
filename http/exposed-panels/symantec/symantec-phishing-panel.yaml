@@ -4,9 +4,9 @@ info:
   name: Symantec Phishing Readiness Platform Console
   author: andreluna
   severity: info
-  description: Management Console for Symantec Phishing Readiness Platform
+  description: A Symantec Phishing Readiness Platform management console was identified. Exposed management interfaces can be targets for unauthorized access. The IT team should review its security and access restrictions.
   reference:
-    - https://www.broadcom.com/products/cybersecurity/email/phishing-readiness
+  - https://www.broadcom.com/products/cybersecurity/email/phishing-readiness
   metadata:
     verified: true
     max-request: 1
@@ -17,26 +17,26 @@ variables:
   company: "{{company}}"
 
 http:
-  - raw:
-      - |
-        GET /users/sign_in HTTP/1.1
-        Host: {{company}}.securitytraining.io
+- raw:
+  - |
+    GET /users/sign_in HTTP/1.1
+    Host: {{company}}.securitytraining.io
 
-    redirects: true
+  redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Symantec Phishing Readiness Platform</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Symantec Phishing Readiness Platform</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: dsl
-        dsl:
-          - company
+  extractors:
+  - type: dsl
+    dsl:
+    - company
 # digest: 4a0a00473045022100d21f69ce89052edf353f4e5a2db5fca22eef06b669b10c5a79c73c225954434502202a4ae1091e88995826a2cfd858abee480a6d2183efecc90ebba6d6f9058333f2:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: OCS Inventory Login Panel - Detect
   author: pikpikcu,ritikchaddha
   severity: info
-  description: OCS Inventory login panel was detected.
+  description: An OCS Inventory login panel was identified. This system manages IT assets. The IT team should confirm its authorization and security posture.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,23 +19,23 @@ info:
   tags: ocs-inventory,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/ocsreports"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/ocsreports"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>OCS Inventory'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>OCS Inventory'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100cbfd0db48203ce26740af91d4025446897d3d7933615af115748bf1d9342dd51022100c8498246dcb71af92971462e48330fa6d7c322aba83e6fdc6dc22b37810f7a87:922c64590222798bb761d5b6d8e72950

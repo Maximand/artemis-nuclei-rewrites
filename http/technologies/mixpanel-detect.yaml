@@ -4,11 +4,11 @@ info:
   name: Mixpanel Analytics - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detected the presence of Mixpanel, a business analytics service.
+  description: |-
+    Mixpanel, a web analytics service, was detected on this system. This service collects data about user interactions, which has implications for data privacy and compliance. The IT team or data privacy officer should review its use and ensure it aligns with organizational policies.
   reference:
-    - https://mixpanel.com/
-    - https://developer.mixpanel.com/docs/javascript-quickstart
+  - https://mixpanel.com/
+  - https://developer.mixpanel.com/docs/javascript-quickstart
   metadata:
     verified: true
     max-request: 1
@@ -16,23 +16,23 @@ info:
   tags: tech,discovery,mixpanel
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
+  redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "cdn.mxpnl.com"
-          - "window.mixpanel"
-          - "mixpanel-2-latest.min.js"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "cdn.mxpnl.com"
+    - "window.mixpanel"
+    - "mixpanel-2-latest.min.js"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502200121aa6ac7e0dd02a63b8a89c06e8dd578f50c2ae4a96c9b71e276da01f6779b022100894415ec4180ccdc55aab39403ed714dc0818d396dffd3cff818b8d05ef0644d:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: NETSurveillance Web Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: NETSurveillance Web panel was detected.
+  description: A NETSurveillance Web panel, often used for IoT devices like security cameras, has been detected. This indicates the presence of such systems, which should be inventoried and secured. The IT team should review this finding.
   reference:
-    - https://www.exploit-db.com/ghdb/7288
+  - https://www.exploit-db.com/ghdb/7288
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -18,17 +18,17 @@ info:
   tags: tech,iot,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/Login.htm'
+- method: GET
+  path:
+  - '{{BaseURL}}/Login.htm'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>NetSurveillance WEB</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>NetSurveillance WEB</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022009d5186029cea2aa9aa4fed11e4ec1fd2041afa1eff8554fdf4710fbce882cbc022100a3b6b661ae34addfc7c42db9d405a7931d9f0440b1013f4ea6e42bf8544fd022:922c64590222798bb761d5b6d8e72950

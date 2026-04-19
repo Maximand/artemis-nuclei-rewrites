@@ -4,11 +4,11 @@ info:
   name: Fanwei eMobile - OGNL Injection
   author: ritikchaddha
   severity: high
-  description: |
-    Fanwei eMobile contains an object graph navigation library vulnerability. An attacker can inject arbitrary JavaScript, thus possibly obtaining sensitive information from a database, modifying data, and executing unauthorized administrative operations in the context of the affected site.
+  description: |-
+    Fanwei eMobile has a security flaw that could allow an attacker to inject malicious code. This could lead to data theft, data alteration, or unauthorized control of the system. The IT team should update Fanwei eMobile to a secure version.
   reference:
-    - https://gitee.com/cute-guy/Penetration_Testing_POC/blob/master/%E6%B3%9B%E5%BE%AEe-mobile%20ognl%E6%B3%A8%E5%85%A5.md
-    - https://reconshell.com/vulnerability-research-list/
+  - https://gitee.com/cute-guy/Penetration_Testing_POC/blob/master/%E6%B3%9B%E5%BE%AEe-mobile%20ognl%E6%B3%A8%E5%85%A5.md
+  - https://reconshell.com/vulnerability-research-list/
   metadata:
     verified: true
     max-request: 2
@@ -20,21 +20,21 @@ variables:
   result: "{{to_number(num1)*to_number(num2)}}"
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login.do?message={{num1}}*{{num2}}"
-      - "{{BaseURL}}/login/login.do?message={{num1}}*{{num2}}"
+- method: GET
+  path:
+  - "{{BaseURL}}/login.do?message={{num1}}*{{num2}}"
+  - "{{BaseURL}}/login/login.do?message={{num1}}*{{num2}}"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "{{result}}"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "{{result}}"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022020de98748c1d57f2d433fada54b18a5d694de50397596590fd676780994078d6022074431f0535d7762597eda2e137c90e7a608be2829164f8e202e54ea4b7ba3818:922c64590222798bb761d5b6d8e72950

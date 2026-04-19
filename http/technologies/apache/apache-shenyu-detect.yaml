@@ -4,8 +4,8 @@ info:
   name: Apache Shenyu Gateway Management System - Detect
   author: icarot
   severity: info
-  description: |
-    Detects a Apache Shenyu Gateway Management System, a Java native API Gateway for service proxy, protocol conversion and API governance.
+  description: |-
+    This system is identified as running Apache Shenyu Gateway Management System, an API gateway. Knowing all active systems is important for inventory and security management. The IT team should confirm this system is authorized and properly secured.
   metadata:
     max-request: 1
     vendor: apache
@@ -14,18 +14,18 @@ info:
   tags: tech,shenyu,apache,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Apache ShenYu Gateway</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Apache ShenYu Gateway</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210092f26198dd695a77f5f1c932cdcad94a998db94cbec3ea8cc99e2e21a9fe925b022048b1b923da1c296383230aa031e729fe197cca51d6f977e118f9b9288dbd2b9f:922c64590222798bb761d5b6d8e72950

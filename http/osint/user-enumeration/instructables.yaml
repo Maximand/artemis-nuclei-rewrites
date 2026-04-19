@@ -4,7 +4,7 @@ info:
   name: Instructables User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Instructables user name information check was conducted.
+  description: A specific username was found on the Instructables platform. This public information could be used for social engineering or to build profiles of individuals. The security team should be aware of staff's public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.instructables.com/member/{{user}}/"
+- method: GET
+  path:
+  - "https://www.instructables.com/member/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ">Joined"
+  - type: word
+    part: body
+    words:
+    - ">Joined"
 # digest: 490a004630440220288bc6bfef33476cd293a3d80dc676d0166b4a28885ebe813055b7e29a73cfe3022078519462b58035eb729615fc325cbe9226225620f0b16088083cf5701e18da11:922c64590222798bb761d5b6d8e72950

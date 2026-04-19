@@ -4,24 +4,24 @@ info:
   name: Apache Hbase Unauth
   author: pikpikcu
   severity: medium
-  description: Apache Hbase is exposed.
+  description: An Apache Hbase database is accessible without requiring a login. This allows unauthorized individuals to view, modify, or delete critical data, posing a significant security risk. The IT team should immediately review and secure Hbase access controls.
   metadata:
     max-request: 1
   tags: apache,unauth,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/conf'
+- method: GET
+  path:
+  - '{{BaseURL}}/conf'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<name>hbase.defaults.for.version</name>'
-          - '<source>hbase-default.xml</source>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<name>hbase.defaults.for.version</name>'
+    - '<source>hbase-default.xml</source>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022023f126b498128cf543af24ed04a99e015438712debb3737479b1aa260cb32d7c0221009c18c7b352596eb6bb346e90ff4ce9f698bda2287b535f5bdfaf76b8b3aa8513:922c64590222798bb761d5b6d8e72950

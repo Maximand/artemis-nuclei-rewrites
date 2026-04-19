@@ -14,33 +14,34 @@ info:
     fofa-query: title="Live Helper Chat"
   tags: livehelperchat,tech,discovery
 
+  description: Live Helper Chat software has been detected on this system. Identifying all running software helps the IT team maintain an accurate asset inventory and manage security updates. The IT team should verify this software is documented and kept up-to-date.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/doc/CHANGELOG.txt"
-      - "{{BaseURL}}/doc/README.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/doc/CHANGELOG.txt"
+  - "{{BaseURL}}/doc/README.txt"
 
-    stop-at-first-match: true
-    redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  redirects: true
+  max-redirects: 2
 
-    matchers-condition: or
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - "(?i)Live.Helper.Chat"
+  matchers-condition: or
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - "(?i)Live.Helper.Chat"
 
-      - type: regex
-        regex:
-          - '(?i)Copyright.\(c\).2019.Remigijus.Kiminas'
+  - type: regex
+    regex:
+    - '(?i)Copyright.\(c\).2019.Remigijus.Kiminas'
 
-    extractors:
-      - type: regex
-        name: version
-        part: body
-        group: 1
-        regex:
-          - '^(?i)((\d+\.)?(\d+\.)?(\*|\d+))v'
+  extractors:
+  - type: regex
+    name: version
+    part: body
+    group: 1
+    regex:
+    - '^(?i)((\d+\.)?(\d+\.)?(\*|\d+))v'
 # digest: 4a0a00473045022100eaad6b0222f0c767ea4f1bae357b76df281d96213d57e45562e90f283d5afea902206af061e28b12cc93ac39a9248027e4a09d07806c167a99d06c7fb270f1f96166:922c64590222798bb761d5b6d8e72950

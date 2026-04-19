@@ -5,27 +5,28 @@ info:
   author: dhiyaneshDK
   severity: info
   reference:
-    - https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  - https://cloud.google.com/run/docs/overview/what-is-cloud-run
   metadata:
     verified: true
     max-request: 1
     shodan-query: title:"Congratulations | Cloud Run"
   tags: tech,cloudrun,google,discovery
 
+  description: A Google Cloud Run service is displaying its default page. This indicates the intended application may not be fully deployed or configured. The IT team should verify the service deployment.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Congratulations | Cloud Run'
-          - 'alt="A group celebrating'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Congratulations | Cloud Run'
+    - 'alt="A group celebrating'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210094c1451c9f5c2999ef568a8e5adce651c22770de2be5f519dcaf61684aa91770022001d9c503e4922787cba4a4c46943604f319488acbe07b08fa9e2facbaa83b989:922c64590222798bb761d5b6d8e72950

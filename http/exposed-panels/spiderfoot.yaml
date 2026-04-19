@@ -4,7 +4,7 @@ info:
   name: SpiderFoot Login Panel - Detect
   author: geeknik
   severity: info
-  description: SpiderFoot login panel was detected.
+  description: A login panel for SpiderFoot, an open-source intelligence tool, was detected. This indicates the presence of a specific system. IT teams should verify if this instance is authorized and properly managed.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,26 +13,26 @@ info:
   tags: panel,login,tech,spiderfoot,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>SpiderFoot'
-          - 'support@spiderfoot.net'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>SpiderFoot'
+    - 'support@spiderfoot.net'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - 'SpiderFoot v([0-9.]+)'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - 'SpiderFoot v([0-9.]+)'
 # digest: 4b0a00483046022100b8d84806b64a43eb0f6534ec394cd8a581e3dfeec26390a14c33200435d46865022100b07a44236d49e2b2b654c0b5d2ddacc65fc4db004363025712670ebe95421db5:922c64590222798bb761d5b6d8e72950

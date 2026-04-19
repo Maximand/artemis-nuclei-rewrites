@@ -4,32 +4,32 @@ info:
   name: target phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A target phishing website was detected
+  description: |-
+    A website designed to trick our organization's staff or stakeholders into revealing sensitive information has been detected. This poses a risk of credential theft or malware infection. The IT team should investigate and take action to protect users.
   reference:
-    - https://target.com
+  - https://target.com
   metadata:
     max-request: 1
   tags: phishing,target,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Target : Expect More. Pay Less.'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Target : Expect More. Pay Less.'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"target.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"target.com")'
 # digest: 4a0a00473045022100e83bb3c6320735b593d15457d4561eb273fb82aeaf6812068a9401b7dce171eb022058662f05cafe0914ebf6aab19fd49cf3135579f30ad4523bf103aea165afc7d7:922c64590222798bb761d5b6d8e72950

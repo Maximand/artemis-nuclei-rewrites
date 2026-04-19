@@ -15,35 +15,36 @@ info:
     product: screenconnect
     shodan-query: http.favicon.hash:-82958153
     fofa-query:
-      - app="screenconnect-remote-support-software"
-      - icon_hash=-82958153
+    - app="screenconnect-remote-support-software"
+    - icon_hash=-82958153
     hunter-query: app.name="connectwise screenconnect software"
     zoomeye-query: app="screenconnect remote management software"
   tags: screenconnect,panel,connectwise,detect,discovery
 
+  description: An exposed ConnectWise Control remote support panel was detected. This indicates a system configured for remote management. The IT team should verify its intended public exposure and ensure robust security controls, such as multi-factor authentication, are in place to prevent unauthorized access.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/Login"
+- method: GET
+  path:
+  - "{{BaseURL}}/Login"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains(header, "ScreenConnect")'
-          - 'contains(body, "ConnectWise Control Remote Support")'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(header, "ScreenConnect")'
+    - 'contains(body, "ConnectWise Control Remote Support")'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: kval
-        part: header
-        kval:
-          - Server
+  extractors:
+  - type: kval
+    part: header
+    kval:
+    - Server
 # digest: 490a00463044022043b8c0501d987c7b1248a8f99b811d3fd731f3e2f92ef394976f942d07698b1002203e46106b743f04de22968c109f62ceb63d82586636fb06b23679c17cf0c9fe46:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: LiveZilla Login Panel - Detect
   author: __Fazal
   severity: info
-  description: LiveZilla login panel was detected.
+  description: A LiveZilla login panel was found. This panel is a potential entry point for managing customer support or other organizational data. Its public exposure means it could be targeted by attackers. The IT team should ensure strong security measures, like multi-factor authentication, are enabled for all accounts.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,17 +18,17 @@ info:
   tags: panel,livezilla,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/mobile/index.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/mobile/index.php'
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - 'LiveZilla'
+  - type: word
+    words:
+    - 'LiveZilla'
 # digest: 4a0a004730450220065237a30885a0ec530e331d3998c97591e7af51cb1d06352306e3795e71601e0221009020457638a50de9ef01afb48d82e1c1a6460daaf4590c13d21b5bdc11dc783b:922c64590222798bb761d5b6d8e72950

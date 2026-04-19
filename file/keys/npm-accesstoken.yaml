@@ -5,20 +5,21 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/npm.yml
-    - https://docs.npmjs.com/about-access-tokens
-    - https://github.com/github/roadmap/issues/557
-    - https://github.blog/changelog/2022-12-06-limit-scope-of-npm-tokens-with-the-new-granular-access-tokens/
+  - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/npm.yml
+  - https://docs.npmjs.com/about-access-tokens
+  - https://github.com/github/roadmap/issues/557
+  - https://github.blog/changelog/2022-12-06-limit-scope-of-npm-tokens-with-the-new-granular-access-tokens/
   metadata:
     verified: true
   tags: keys,file,npm,token
+  description: An NPM access token was found, which could allow unauthorized access to your organization's NPM packages. The IT team or developers should review this token's scope and revoke it if exposed or unneeded, ensuring secure storage for all credentials.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "\b(npm_[A-Za-z0-9]{36})\b"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "\b(npm_[A-Za-z0-9]{36})\b"
 # digest: 4b0a00483046022100bd9dfe404f077477d6595c20c441212efbb7f9d32e28d0bb39bd0f426b049da30221008dc3cf8cc167688d5554eff601676cb14673f550785a957134c05e3f6a3eb652:922c64590222798bb761d5b6d8e72950

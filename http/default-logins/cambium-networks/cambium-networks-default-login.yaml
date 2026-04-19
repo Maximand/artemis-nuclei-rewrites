@@ -4,8 +4,8 @@ info:
   name: Canopy 5.7GHz Access Point - Default Login
   author: defektive
   severity: high
-  description: |
-    Cambium Networks / Motorola Canopy 5750AP ADVANTAGE Access Point 5.7GHz login credentials were discovered.
+  description: |-
+    Default login credentials were found on a Cambium Networks Access Point. This allows unauthorized access, potentially disrupting network services or compromising data. The IT team should immediately change these default credentials.
   metadata:
     verified: true
     max-request: 2
@@ -13,32 +13,32 @@ info:
   tags: default-login,cambium,canopy,vuln
 
 http:
-  - raw:
-      - |
-        POST /login.cgi  HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded
+- raw:
+  - |
+    POST /login.cgi  HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
 
-        &Session=0&CanopyUsername={{username}}&CanopyPassword={{password}}&login=Login&webguisubmit=submit
+    &Session=0&CanopyUsername={{username}}&CanopyPassword={{password}}&login=Login&webguisubmit=submit
 
-    attack: pitchfork
-    payloads:
-      username:
-        - root
-        - admin
-      password:
-        - root
-        - admin
+  attack: pitchfork
+  payloads:
+    username:
+    - root
+    - admin
+    password:
+    - root
+    - admin
 
-    stop-at-first-match: true
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Logged in as root"
+  stop-at-first-match: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Logged in as root"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100b83ca69209d73a9249b8d655d5bf28060a8771e36f47e24119160712d94b621e02210096bb422927a65d3dbf5aad15d0b8a648b3c3ead5f1f2e5018021fb890baafa93:922c64590222798bb761d5b6d8e72950

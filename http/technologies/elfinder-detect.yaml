@@ -4,7 +4,7 @@ info:
   name: elFinder - Install Detection
   author: pikpikcu
   severity: info
-  description: An elFinder implementation was discovered.
+  description: An elFinder file manager was detected. While not a vulnerability, file managers can expose sensitive data if not properly secured. The IT team should review its purpose and security configuration.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -14,21 +14,21 @@ info:
   tags: tech,elfinder,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/elfinder.html"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/elfinder.html"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<!-- Element where elFinder will be created (REQUIRED) -->"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<!-- Element where elFinder will be created (REQUIRED) -->"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100bbd095db579d7d29d293ea2eae2deaffbcbd9d2bcaecf127b12c4519f78a7c08022100845ba64d6fcb3d61c76cbf9c4dcf041190aafdfef0afe8fe200d28d7b419811e:922c64590222798bb761d5b6d8e72950

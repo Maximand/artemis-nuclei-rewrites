@@ -4,32 +4,32 @@ info:
   name: edge phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A edge phishing website was detected
+  description: |-
+    An external phishing website, potentially mimicking Microsoft Edge, has been detected. Such sites aim to steal user credentials or distribute malware. The IT team should review this finding to assess risk and implement protective actions.
   reference:
-    - https://www.microsoft.com/en-us/edge/download?form=MA13FJ&ch=1
+  - https://www.microsoft.com/en-us/edge/download?form=MA13FJ&ch=1
   metadata:
     max-request: 1
   tags: phishing,edge,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Sign in - edge Accounts'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Sign in - edge Accounts'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"microsoft.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"microsoft.com")'
 # digest: 490a00463044022065bc8beb25d009410f9274d582e08cee7f1688183d905fad2662804cad39b6f7022028f4343cf88f2286276d1ce82573750e981bf300983eeaf8d96b4e5805055dfd:922c64590222798bb761d5b6d8e72950

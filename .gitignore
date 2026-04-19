@@ -6,3 +6,12 @@ local/
 *.txt
 /.claude
 CLAUDE.md
+
+.DS_Store
+
+__pycache__/
+*.pyc
+
+*.jsonl
+batch_work/
+full_run_work/

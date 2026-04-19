@@ -5,19 +5,20 @@ info:
   author: Ice3man
   severity: info
   reference:
-    - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key
+  - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#insights-insert-key
   metadata:
     max-request: 1
   tags: exposure,token,vuln
 
+  description: A New Relic Insights Key is publicly exposed. This allows unauthorized parties to send data to your New Relic account, potentially impacting data integrity or service costs. The IT team should review where this key is exposed and secure it immediately.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - '(?i)NRI(?:I|Q)-[A-Za-z0-9\-_]{32}'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - '(?i)NRI(?:I|Q)-[A-Za-z0-9\-_]{32}'
 # digest: 4a0a004730450220465b642f165c18d2a962eb58f12481c5f3d068bab61afee8d615d24c1cce36c2022100a62ab74fcf590e59bf9fedbc38b9e994a4d27bd8d4b6f0601a64996084abe07e:922c64590222798bb761d5b6d8e72950

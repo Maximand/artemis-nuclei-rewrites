@@ -4,9 +4,9 @@ info:
   name: Neos CMS detection
   author: k11h-de
   severity: info
-  description: Neos CMS was detected.
+  description: Neos CMS, a content management system, was detected on our systems. This information is important for maintaining an accurate inventory of software assets and planning for updates. The IT team should ensure this system is properly managed.
   reference:
-    - https://github.com/neos/
+  - https://github.com/neos/
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,19 +14,19 @@ info:
   tags: tech,neos,cms,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        words:
-          - "This website is powered by Neos"
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    words:
+    - "This website is powered by Neos"
 
-    extractors:
-      - type: kval
-        kval:
-          - 'x_flow_powered'
+  extractors:
+  - type: kval
+    kval:
+    - 'x_flow_powered'
 # digest: 4a0a0047304502204473afe688b092e9577b7f7d2ced3634978ecbd8914f38432740662be8faf742022100a2c66d6363a7e53055e6d58aa0ae84f14e9a5e59339057f31550a006d0557fd0:922c64590222798bb761d5b6d8e72950

@@ -4,11 +4,11 @@ info:
   name: GoCd Cruise Configuration disclosure
   author: dhiyaneshDk
   severity: high
-  description: GoCd Cruise Configuration is exposed.
+  description: The GoCD server's configuration, which can contain sensitive details like credentials, is exposed. This could allow unauthorized access to your development and deployment processes. The IT team should review and restrict access to this configuration.
   reference:
-    - https://attackerkb.com/assessments/9101a539-4c6e-4638-a2ec-12080b7e3b50
-    - https://blog.sonarsource.com/gocd-pre-auth-pipeline-takeover
-    - https://twitter.com/wvuuuuuuuuuuuuu/status/1456316586831323140
+  - https://attackerkb.com/assessments/9101a539-4c6e-4638-a2ec-12080b7e3b50
+  - https://blog.sonarsource.com/gocd-pre-auth-pipeline-takeover
+  - https://twitter.com/wvuuuuuuuuuuuuu/status/1456316586831323140
   classification:
     cpe: cpe:2.3:a:thoughtworks:gocd:*:*:*:*:*:*:*:*
   metadata:
@@ -19,20 +19,20 @@ info:
   tags: go,gocd,config,exposure,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/go/add-on/business-continuity/api/cruise_config"
+- method: GET
+  path:
+  - "{{BaseURL}}/go/add-on/business-continuity/api/cruise_config"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - "server agentAutoRegisterKey"
-          - "webhookSecret"
-          - "tokenGenerationKey"
-        condition: and
+  - type: word
+    words:
+    - "server agentAutoRegisterKey"
+    - "webhookSecret"
+    - "tokenGenerationKey"
+    condition: and
 # digest: 4b0a004830460221009ae3e7788e4c43c0caf3de36f1c164e15cb11cc1f0242f0e76315332b415249d0221008e40d3b767b562bed1a6209e99f25da720ba3bf3a7fae3c4655c56503ec59f37:922c64590222798bb761d5b6d8e72950

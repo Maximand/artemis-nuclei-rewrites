@@ -4,9 +4,9 @@ info:
   name: Dradis Professional Edition Login Panel - Detect
   author: righettod
   severity: info
-  description: Dradis Professional Edition login panel was detected.
+  description: A login panel for Dradis Professional Edition was identified. This system is typically used for managing security projects and reports. Its public exposure could attract unauthorized access attempts. The IT team should confirm if this system is intended to be publicly accessible and secure it appropriately.
   reference:
-    - https://dradisframework.com/ce/
+  - https://dradisframework.com/ce/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -20,18 +20,18 @@ info:
   tags: panel,dradis,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/pro/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/pro/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Dradis Professional Edition"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Dradis Professional Edition"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f967b907a9d7e37e1b1a40debe9afa20b504283315de9c3ff456fecccd4a9410022029a8ed0716a8ca0f0e5cacc555672761d0f8442b5c4e0faae92df312a0a27fac:922c64590222798bb761d5b6d8e72950

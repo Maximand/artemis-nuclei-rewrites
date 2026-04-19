@@ -4,7 +4,7 @@ info:
   name: Musictraveler User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Musictraveler user name information check was conducted.
+  description: User names on the Musictraveler platform are publicly discoverable. This exposure could aid attackers in targeted phishing or credential stuffing attempts. The IT team should investigate if these profiles can be made private or restricted.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.musictraveler.com/en/users/{{user}}/"
+- method: GET
+  path:
+  - "https://www.musictraveler.com/en/users/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "on Music Traveler</title>"
+  - type: word
+    part: body
+    words:
+    - "on Music Traveler</title>"
 # digest: 4a0a00473045022100fe053ecbce4057ac67461e018c3804c72def9c8b0b8463abb5874aee39adb60502200b439e2e5d4c030891e2f27a8cbbb831e0b9653e373dc13c76e2f211262e2ded:922c64590222798bb761d5b6d8e72950

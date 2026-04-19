@@ -4,32 +4,32 @@ info:
   name: opera phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A opera phishing website was detected
+  description: |-
+    A website impersonating Opera was detected, which could be a phishing attempt. This poses a risk of tricking users into revealing sensitive information. The IT security team should investigate and block access to this site.
   reference:
-    - https://opera.com
+  - https://opera.com
   metadata:
     max-request: 1
   tags: phishing,opera,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Opera Web Browser | Faster, Safer, Smarter | Oper'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Opera Web Browser | Faster, Safer, Smarter | Oper'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"opera.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"opera.com")'
 # digest: 4a0a0047304502210080170fe6addc0e34bd8485e72e7fb9d6aed2be83f6332bea011583244bfaeddc0220284e91d2af75e72b3509653c0a9dd8fb8d8d97ffe119b9ba38b43dda3e203c00:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Radarr Dashboard - Unauthenticated
   author: ProjectDiscoveryAI
   severity: medium
-  description: |
-    Exposure of Radarr dashboard which can lead to sensitive information disclosure.
+  description: |-
+    The Radarr media management dashboard is openly accessible without requiring a login. This exposes your media management settings and potentially sensitive data to unauthorized viewing or modification. The IT team should implement proper authentication for this dashboard.
   metadata:
     verified: true
     max-request: 1
@@ -13,27 +13,27 @@ info:
   tags: radarr,dashboard,unauth,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Radarr</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Radarr</title>"
 
-      - type: word
-        part: body
-        words:
-          - "Login - Radarr"
-        negative: true
+  - type: word
+    part: body
+    words:
+    - "Login - Radarr"
+    negative: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022066e1793e1f73e3136be028445fb404962deb5ff4da50e3c450ecbd07ba98af23022024edd882188f0afd7759f9504ed33e9ddd7a8bd3c298fc8768d85bcef97c9cb8:922c64590222798bb761d5b6d8e72950

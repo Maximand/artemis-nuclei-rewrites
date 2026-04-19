@@ -14,14 +14,15 @@ info:
     shodan-query: realm="karaf"
   tags: tech,apache,karaf,discovery
 
+  description: An Apache Karaf management panel was detected. This panel provides administrative access to the Karaf server. IT staff should verify its exposure and ensure it is adequately secured to prevent unauthorized access.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/system/console"
+- method: GET
+  path:
+  - "{{BaseURL}}/system/console"
 
-    matchers:
-      - type: word
-        part: header
-        words:
-          - 'realm="karaf'
+  matchers:
+  - type: word
+    part: header
+    words:
+    - 'realm="karaf'
 # digest: 4a0a0047304502201b83df3914c669550158ad3b956740351c8ed0c8b7bd6f614678666058147249022100be20cf045063d58b911a18fee09e9f3636a67c43a256891953a6a12de5b3ef66:922c64590222798bb761d5b6d8e72950

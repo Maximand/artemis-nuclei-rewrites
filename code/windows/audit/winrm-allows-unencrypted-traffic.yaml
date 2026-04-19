@@ -4,7 +4,7 @@ info:
   name: WinRM Allows Unencrypted Traffic
   author: princechaddha
   severity: high
-  description: Verifies if Windows Remote Management (WinRM) is allowing unencrypted traffic, exposing sensitive data.
+  description: Windows Remote Management (WinRM) is configured to allow unencrypted communication. This means sensitive data, including credentials, could be intercepted and read. The IT team should review and update WinRM settings to enforce encryption.
   impact: |
     Allowing unencrypted traffic in WinRM can expose sensitive information to attackers.
   remediation: |
@@ -14,20 +14,20 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      (Get-Item WSMan:\localhost\Service).AllowUnencrypted
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    (Get-Item WSMan:\localhost\Service).AllowUnencrypted
 
-    matchers:
-      - type: word
-        words:
-          - "True"
+  matchers:
+  - type: word
+    words:
+    - "True"
 # digest: 4a0a00473045022100feb80bd5b415c4356da922755674bb947368f9fb4fde47193bf031f4a04ac85f0220424e360d75059ab517b3bee14a5b7105adf5e6a4c1d7c437134a9aff12414f56:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Mixcloud User Name Information - Detect
   author: princechaddha,rxerium
   severity: info
-  description: Mixcloud user name information check was conducted.
+  description: This finding indicates a public Mixcloud profile exists for a user. Publicly available information can be used by malicious actors for social engineering. Individuals should review their public profiles for sensitive details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,18 +17,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.mixcloud.com/{{user}}/"
+- method: GET
+  path:
+  - "https://www.mixcloud.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Mixcloud"
+  - type: word
+    part: body
+    words:
+    - "<title>Mixcloud"
 # digest: 4a0a004730450221008053964f9fd20b72cff6823430a7d00f656fd69e3d1237a0588f5770c8d003e6022034d20f3f026936f76217c8510573796b891a06022b8d04f92e1978580a6c0750:922c64590222798bb761d5b6d8e72950

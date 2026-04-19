@@ -4,7 +4,7 @@ info:
   name: LM Hash Storage Enabled
   author: princechaddha
   severity: high
-  description: Checks if LM hashes are stored, which is an insecure practice.
+  description: The system is storing weak LM (LAN Manager) password hashes. This makes user passwords easier to crack, increasing the risk of unauthorized access. The IT team should disable LM hash storage.
   impact: |
     Storing LM hashes can lead to easier password cracking due to the weak nature of the LM hashing algorithm.
   remediation: |
@@ -14,20 +14,20 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'NoLMHash'
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'NoLMHash'
 
-    matchers:
-      - type: word
-        words:
-          - "NoLmHash     : 0"
+  matchers:
+  - type: word
+    words:
+    - "NoLmHash     : 0"
 # digest: 4b0a00483046022100c1c6267c5c6ba4bdcd4a1ed653dac27a7e3003e25352290e55acbac75ca5c7790221009f572500b4ebd0199f9e38f655aac11ca239021f712198311bb2475c649b9dca:922c64590222798bb761d5b6d8e72950

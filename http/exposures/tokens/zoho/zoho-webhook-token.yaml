@@ -8,14 +8,15 @@ info:
     max-request: 1
   tags: exposure,token,zoho,vuln
 
+  description: A Zoho webhook token is exposed, which could allow unauthorized parties to send data or trigger actions within your Zoho applications. The IT team should review and secure this token immediately.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - 'https://creator\.zoho\.com/api/[A-Za-z0-9/\-_\.]+\?authtoken=[A-Za-z0-9]+'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - 'https://creator\.zoho\.com/api/[A-Za-z0-9/\-_\.]+\?authtoken=[A-Za-z0-9]+'
 # digest: 4a0a004730450221008a8f10e910cb1446dbc947065fc23fdeadd5caaf07ee02c801c98b975c3b41f402206ed92834ea6a9bf3e961980d4e621314f07a7bd3dbc313f67c7fef7dece07d9c:922c64590222798bb761d5b6d8e72950

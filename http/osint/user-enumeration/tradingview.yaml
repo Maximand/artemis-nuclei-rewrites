@@ -4,7 +4,7 @@ info:
   name: Tradingview User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Tradingview user name information check was conducted.
+  description: Publicly available TradingView usernames were found. This information can be used by attackers for social engineering or phishing. The IT security team should review this discovery and consider advising staff on online privacy.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.tradingview.com/u/{{user}}/"
+- method: GET
+  path:
+  - "https://www.tradingview.com/u/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "— Trading Ideas &amp;"
+  - type: word
+    part: body
+    words:
+    - "— Trading Ideas &amp;"
 # digest: 4a0a004730450220308ec80b482132457b9f2a62a5d8deddaa7e5829b26bb24db6944a916796fa72022100a5f4d497e24207c7b99aed050c58227913251b134d6b33b2b273b2913c259579:922c64590222798bb761d5b6d8e72950

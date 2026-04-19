@@ -4,7 +4,7 @@ info:
   name: REDGIFS User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: REDGIFS user name information check was conducted.
+  description: A username potentially linked to your organization or staff was found on REDGIFS. This exposure could be used for social engineering or targeted attacks, compromising privacy. The IT team should review this to assess implications and determine if the account is authorized.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://api.redgifs.com/v1/users/{{user}}"
+- method: GET
+  path:
+  - "https://api.redgifs.com/v1/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "followers"
+  - type: word
+    part: body
+    words:
+    - "followers"
 # digest: 4a0a004730450220170413d09cea1048f707d3cca9c9e58c2a69c51b10667beda1ac96824ec9f7e2022100c2e14cf0a15e3b08ddb11ef7c75e7d24523665cdd5f7460e0b271a6fbfcd2096:922c64590222798bb761d5b6d8e72950

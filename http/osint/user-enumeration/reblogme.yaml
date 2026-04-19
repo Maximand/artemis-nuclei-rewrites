@@ -4,7 +4,7 @@ info:
   name: ReblogMe User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: ReblogMe user name information check was conducted.
+  description: This finding indicates that user names on the ReblogMe platform are publicly discoverable. This information could be used by attackers for targeted phishing or account takeover attempts. The IT team should review privacy settings and data exposure on this platform.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://{{user}}.reblogme.com"
+- method: GET
+  path:
+  - "https://{{user}}.reblogme.com"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "blogbody"
+  - type: word
+    part: body
+    words:
+    - "blogbody"
 # digest: 4a0a0047304502202206534cdcb8ca2225451d69b66819ff6377d2dda52f606e297c2e0946751580022100bc87895f2e6024f4a9b560d9c8ca556a77f4bfafdf064efb8de96ab26aa82639:922c64590222798bb761d5b6d8e72950

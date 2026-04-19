@@ -4,7 +4,7 @@ info:
   name: CodeChef User Name Information - Detect
   author: princechaddha,rxerium
   severity: info
-  description: CodeChef user name information check was conducted.
+  description: Publicly accessible CodeChef user information linked to your organization was found. This data can be used by attackers for reconnaissance, potentially aiding social engineering or targeted attacks. The IT team should review this information to determine if it should remain public.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,20 +17,20 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.codechef.com/users/{{user}}"
+- method: GET
+  path:
+  - "https://www.codechef.com/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "CodeChef User Profile for"
-          - "CodeChef"
-        condition: and
+  - type: word
+    part: body
+    words:
+    - "CodeChef User Profile for"
+    - "CodeChef"
+    condition: and
 # digest: 4b0a00483046022100fecc3eb6d3ff693cb1cac6829f649a6be37e45e3754d336256db5d331acc87a8022100c4fca4fd78228d8b40f974d61f9c0fa8011994d3417c334a2e9744411710b25a:922c64590222798bb761d5b6d8e72950

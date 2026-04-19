@@ -4,7 +4,7 @@ info:
   name: Gocron Panel - Detect
   author: ffffffff0x
   severity: info
-  description: Gocron panel was detected.
+  description: A Gocron job scheduling panel was identified. This panel manages automated tasks. The IT team should be aware of its presence and ensure it is appropriately secured if accessible.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,21 +17,21 @@ info:
   tags: gocron,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - '<title>gocron - (.*)</title>'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - '<title>gocron - (.*)</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022033ca64a0db27f60899bbdf80110d13d2d51c5823bf1e2a065772618618a964030221008eb4c1399357ac371886d37bcc3d56e0ec848d4e9a4917b82142ae2471f80a49:922c64590222798bb761d5b6d8e72950

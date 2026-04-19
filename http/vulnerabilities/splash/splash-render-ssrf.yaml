@@ -4,10 +4,10 @@ info:
   name: Splash Render - SSRF
   author: pwnhxl
   severity: high
-  description: Splash Render is vulnerable to Server-Side Request Forgery (SSRF) Vulnerability.
+  description: Splash Render has a Server-Side Request Forgery (SSRF) vulnerability. This means an attacker could trick the system into accessing internal network resources or sensitive data. The IT team should review and update Splash Render to mitigate this risk.
   reference:
-    - https://github.com/scrapinghub/splash
-    - https://b1ngz.github.io/splash-ssrf-to-get-server-root-privilege/
+  - https://github.com/scrapinghub/splash
+  - https://b1ngz.github.io/splash-ssrf-to-get-server-root-privilege/
   metadata:
     verified: true
     max-request: 1
@@ -16,18 +16,18 @@ info:
   tags: splash,ssrf,oast,oss,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/render.html?url=https://oast.live"
+- method: GET
+  path:
+  - "{{BaseURL}}/render.html?url=https://oast.live"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Interactsh Server'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Interactsh Server'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100e87bd05e071e00a236b9817732ec93d2a4e68b797ccfd05c5638a74810bbd0c9022071cb15e4015a25838784593a18d7e242f549c1143796bf6f83d8b9651635221a:922c64590222798bb761d5b6d8e72950

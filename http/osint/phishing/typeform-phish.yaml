@@ -4,32 +4,32 @@ info:
   name: Typeform phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Typeform phishing website was detected
+  description: |-
+    A phishing website mimicking Typeform has been detected. This site could be used to trick your staff or community into sharing sensitive information, risking data breaches or impersonation. Your IT security team should investigate this external threat and consider reporting it.
   reference:
-    - https://typeform.com
+  - https://typeform.com
   metadata:
     max-request: 1
   tags: phishing,typeform,forms,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Typeform: People-Friendly Forms and Surveys'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Typeform: People-Friendly Forms and Surveys'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"typeform.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"typeform.com")'
 # digest: 4a0a004730450220536ddc59ccb8f342ccb410c04835d46f550ca0a9637b2eb932078b89eb9896e2022100a84d4df0b3dee1cb5c6cb8b4669b338dd8c4c883f36744f659ac5339bffd333a:922c64590222798bb761d5b6d8e72950

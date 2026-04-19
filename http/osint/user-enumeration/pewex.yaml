@@ -4,7 +4,7 @@ info:
   name: Pewex User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pewex user name information check was conducted.
+  description: This finding indicates that usernames on the Pewex platform are publicly discoverable. This information could be used by attackers to aid in targeted phishing or password guessing attempts. Your IT team should review this exposure and assess its potential impact.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://retro.pewex.pl/user/{{user}}"
+- method: GET
+  path:
+  - "https://retro.pewex.pl/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Zamieszcza eksponaty od:"
+  - type: word
+    part: body
+    words:
+    - "Zamieszcza eksponaty od:"
 # digest: 4a0a0047304502204fbd20bbb0c9ab5f10d1d38708eb43c465181a462312104e3906e96a6119f48b022100c7abbb98bf18aff3a32740e2b69236c812d221673c3ef3629641de1ceb92dbfa:922c64590222798bb761d5b6d8e72950

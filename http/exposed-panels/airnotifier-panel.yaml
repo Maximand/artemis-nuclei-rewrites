@@ -4,7 +4,7 @@ info:
   name: AirNotifier Login Panel - Detect
   author: tess
   severity: info
-  description: AirNotifier login panel was detected.
+  description: An AirNotifier login panel is accessible from the internet. This exposure could attract malicious actors. The IT team should confirm its intended public access and secure it appropriately.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,26 +15,26 @@ info:
   tags: panel,airnotifier,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/auth/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "AirNotifier"
-          - "Stats"
-          - "Server Info"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "AirNotifier"
+    - "Stats"
+    - "Server Info"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - text/html
+  - type: word
+    part: header
+    words:
+    - text/html
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f8baddef072eff8e55af112bed53b367210c8159c50393722da3688b5d2ecf1202205af80f1900a656219f7d286adaa59465d058e269b47f0826bd0634df961c51f3:922c64590222798bb761d5b6d8e72950

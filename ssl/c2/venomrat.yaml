@@ -5,23 +5,24 @@ info:
   author: pussycat0x
   severity: info
   reference:
-    - https://twitter.com/v0lundr_/status/1727277517659353297
+  - https://twitter.com/v0lundr_/status/1727277517659353297
   metadata:
     verified: "true"
     max-request: 1
     fofa-query: cert.issuer.cn="VenomRAT Server"
   tags: c2,ir,osint,malware,ssl,venomrat,tls,discovery
 
+  description: This system shows signs (e.g., SSL certificate patterns) consistent with a VenomRAT Command and Control server. This indicates a potential link to malware operations. The IT security team should investigate this finding.
 ssl:
-  - address: "{{Host}}:{{Port}}"
-    matchers:
-      - type: word
-        part: issuer_cn
-        words:
-          - "VenomRAT Server"
+- address: "{{Host}}:{{Port}}"
+  matchers:
+  - type: word
+    part: issuer_cn
+    words:
+    - "VenomRAT Server"
 
-    extractors:
-      - type: json
-        json:
-          - ".issuer_cn"
+  extractors:
+  - type: json
+    json:
+    - ".issuer_cn"
 # digest: 4a0a00473045022100e428dad7ad6c74eab68996290372a561f7477a5266b200fd3860597e26ea85e20220383058247d2a19fe971dc5793c908e3c982f27eb03ba3fee981bb271c4cdf029:922c64590222798bb761d5b6d8e72950

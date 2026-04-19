@@ -10,20 +10,21 @@ info:
     shodan-query: http.title:"Zope QuickStart"
   tags: tech,zope,discovery
 
+  description: This system is running Zope, a web application server. Identifying all software is important for security and managing potential risks. Your IT team should confirm if this system is authorized and properly maintained.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Zope QuickStart</title>"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Zope QuickStart</title>"
 
-      - type: word
-        part: server
-        words:
-          - "Zope/"
+  - type: word
+    part: server
+    words:
+    - "Zope/"
 # digest: 4a0a00473045022100ec5aee236776c2ddcd9cba3451ee11f1bb8e07ab4372215a1fea8b1ff0f38d730220414136683224b718aa0d371c31219021676c8e1619dfd876891ff97d4e0d5c62:922c64590222798bb761d5b6d8e72950

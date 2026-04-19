@@ -4,8 +4,8 @@ info:
   name: Easy Installer by ViserLab - Exposure
   author: DhiyaneshDk
   severity: high
-  description: |
-    Checks for the presence of a Easy Installer by ViserLab.
+  description: |-
+    An Easy Installer by ViserLab was detected. Publicly accessible installers can expose system details or allow unauthorized software installations. The IT team should review and secure or remove this installer to prevent potential security risks.
   metadata:
     verified: true
     max-request: 1
@@ -13,18 +13,18 @@ info:
   tags: install,easy,exposure,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install/"
+- method: GET
+  path:
+  - "{{BaseURL}}/install/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Easy Installer by ViserLab</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Easy Installer by ViserLab</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100d354cb40445416017d28acb4314d2f19b705823998b628e47d39998a0ad69d4c0221008a9ff48ca1fd8a7dc905ca19f382c7cca062de631b16c7093b784624cfb6053d:922c64590222798bb761d5b6d8e72950

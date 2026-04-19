@@ -4,32 +4,32 @@ info:
   name: Chase phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Chase phishing website was detected
+  description: |-
+    A website impersonating Chase Bank was detected. Such sites aim to steal sensitive information, potentially leading to financial fraud or account compromise for staff or beneficiaries. The IT team should investigate this finding and consider blocking access.
   reference:
-    - https://chase.com
+  - https://chase.com
   metadata:
     max-request: 1
   tags: phishing,Chase,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Credit Card, Mortgage, Banking, Auto | Chase Online | Chase.com'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Credit Card, Mortgage, Banking, Auto | Chase Online | Chase.com'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"chase.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"chase.com")'
 # digest: 4b0a00483046022100dd3c886fca22e9ff50fc3a0e8bcbb2690e980921f8459cbdfa583e54b9c48606022100aefa0b3f0bc349bb6b2b4d06bf638c263a08862b2f8f48a789530cf776873963:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: ImageShack User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: ImageShack user name information check was conducted.
+  description: A public ImageShack username linked to the organization was identified. This public information could aid social engineering or phishing attempts. The IT team should review this finding to assess its relevance and potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://imageshack.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://imageshack.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s Images</title>"
+  - type: word
+    part: body
+    words:
+    - "s Images</title>"
 # digest: 4b0a00483046022100de0eeaf72f2a10209b2ac745ad0b6f07430ad96dd186686f956102e908221f81022100a2b8baab34b7e1f711c23022fb235cd8fc289f0d283083dd033a5a6b082084c4:922c64590222798bb761d5b6d8e72950

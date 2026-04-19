@@ -13,14 +13,15 @@ info:
     fofa-query: app="APACHE-dubbo"
   tags: apache,dubbo,tech,discovery
 
+  description: Apache Dubbo software was identified on a system. This helps maintain an accurate inventory of your technology assets, which is crucial for security management and updates. IT teams should verify if this service is authorized and properly managed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: header
-        words:
-          - "Basic realm=\"dubbo\""
+  matchers:
+  - type: word
+    part: header
+    words:
+    - "Basic realm=\"dubbo\""
 # digest: 4a0a00473045022100f41b912ecff4c6ebaed54b80bdb5416339b2e274941dca5889e3777f27680f1b022009ed266a9b5eb6d7ca646ab4c3a67a696c475edd1705d989591c2021502c397f:922c64590222798bb761d5b6d8e72950

@@ -10,20 +10,21 @@ info:
     fofa-query: body="Login @ Reporter"
   tags: panel,login,acenet,acereporter,discovery
 
+  description: An AceNet AceReporter Report Panel was identified. This panel might contain sensitive reporting data or provide an entry point. The IT team should review its purpose and access controls to ensure it is properly secured.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/index.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/index.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Welcome to Reporter'
-          - 'Login @ Reporter'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Welcome to Reporter'
+    - 'Login @ Reporter'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100df9a29a102acb24e618d9a91781d3e2e633e41b401eb6363e09f4d0176f67712022100b865ba4cb7964142e592ff4c3ae228fb378d8e32c0219a912286659151f5a729:922c64590222798bb761d5b6d8e72950

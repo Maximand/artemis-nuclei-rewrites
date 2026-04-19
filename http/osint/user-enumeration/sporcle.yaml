@@ -4,7 +4,7 @@ info:
   name: Sporcle User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Sporcle user name information check was conducted.
+  description: A user account with a specific name was found on Sporcle. This public information could be used for targeted social engineering. The IT team should review public online presence guidelines.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.sporcle.com/user/{{user}}/people/"
+- method: GET
+  path:
+  - "https://www.sporcle.com/user/{{user}}/people/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "'s Sporcle Friends"
+  - type: word
+    part: body
+    words:
+    - "'s Sporcle Friends"
 # digest: 490a0046304402207010fbf728412ade93472afeb92f2d638076a9ddea50bf5cc29e4e3fe227eebb0220772930b72ada0f5ca9976adcc6bcddf4031e259a0a45b46124dcb9755e5d6c09:922c64590222798bb761d5b6d8e72950

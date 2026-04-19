@@ -4,10 +4,10 @@ info:
   name: Structurizr - Default Login
   author: DhiyaneshDK
   severity: high
-  description: |
-    Structurizr contains default credentials.
+  description: |-
+    The Structurizr application is using default login credentials. This poses a significant security risk as these are widely known, allowing unauthorized access to sensitive system architecture diagrams. The IT team should immediately change these default credentials to strong, unique passwords.
   reference:
-    - https://docs.structurizr.com/onpremises/quickstart
+  - https://docs.structurizr.com/onpremises/quickstart
   metadata:
     verified: true
     max-request: 3
@@ -18,47 +18,47 @@ info:
   tags: structurizr,default-login,vuln
 
 http:
-  - raw:
-      - |
-        GET /signin HTTP/1.1
-        Host: {{Hostname}}
-      - |
-        POST /login HTTP/1.1
-        Host: {{Hostname}}
-        Origin: {{RootURL}}
-        Content-Type: application/x-www-form-urlencoded
+- raw:
+  - |
+    GET /signin HTTP/1.1
+    Host: {{Hostname}}
+  - |
+    POST /login HTTP/1.1
+    Host: {{Hostname}}
+    Origin: {{RootURL}}
+    Content-Type: application/x-www-form-urlencoded
 
-        username={{username}}&password={{password}}&_csrf={{csrf}}&hash=
-      - |
-        GET /dashboard HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded
+    username={{username}}&password={{password}}&_csrf={{csrf}}&hash=
+  - |
+    GET /dashboard HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
 
-    attack: pitchfork
-    payloads:
-      username:
-        - "structurizr"
-      password:
-        - "password"
+  attack: pitchfork
+  payloads:
+    username:
+    - "structurizr"
+    password:
+    - "password"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body_3
-        words:
-          - '<a href="/dashboard">'
-          - 'Sign out'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body_3
+    words:
+    - '<a href="/dashboard">'
+    - 'Sign out'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        name: csrf
-        group: 1
-        regex:
-          - 'name="_csrf" value="([0-9a-z-]+)"'
-        internal: true
+  extractors:
+  - type: regex
+    name: csrf
+    group: 1
+    regex:
+    - 'name="_csrf" value="([0-9a-z-]+)"'
+    internal: true
 # digest: 4b0a00483046022100e2b7cc2c2b2ddb1622f0b084cee0551a907cc555520d19c2bae219ae7565a19c022100eb9d7ccb2a0d82328996f59c6237a1625b80c2bc01afa1f93441a1bee5a6170e:922c64590222798bb761d5b6d8e72950

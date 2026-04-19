@@ -11,29 +11,30 @@ info:
     shodan-query: http.title:"Service"
   tags: tech,wcf,windows,discovery
 
+  description: Windows Communication Foundation (WCF) technology was detected. This identifies a specific Microsoft framework in use, which is important for maintaining an accurate inventory of system components. The IT team should ensure this technology is documented and managed.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Endpoint not found.'
-          - 'class="heading1">Service'
-          - 'This is a Windows&#169; Communication Foundation service.'
-        condition: or
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Endpoint not found.'
+    - 'class="heading1">Service'
+    - 'This is a Windows&#169; Communication Foundation service.'
+    condition: or
+    case-insensitive: true
 
-      - type: word
-        part: body
-        case-insensitive: true
-        words:
-          - '<title>Service</title>'
+  - type: word
+    part: body
+    case-insensitive: true
+    words:
+    - '<title>Service</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ddf02d1b9726845eeda15c941c6d10a4a217db6edb3ef08fffd712322f0d31460221009916b190a4f479c287e82332e72f25999f3ff0ea97bc886428f829d1d7641e83:922c64590222798bb761d5b6d8e72950

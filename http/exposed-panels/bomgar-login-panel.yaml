@@ -4,7 +4,7 @@ info:
   name: Bomgar Login Panel - Detect
   author: pdteam
   severity: info
-  description: Bomgar Login panel was detected.
+  description: A Bomgar (BeyondTrust Remote Support) login panel has been identified. Its public accessibility could increase exposure to potential attacks. The IT team should verify if this access is intended and appropriately secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,24 +13,24 @@ info:
   tags: panel,bomgar,beyondtrust,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/favicon.ico"
-      - "{{BaseURL}}/appliance/login.ns"
+- method: GET
+  path:
+  - "{{BaseURL}}/favicon.ico"
+  - "{{BaseURL}}/appliance/login.ns"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code==200"
-          - "('829321644' == mmh3(base64_py(body)))"
-        condition: and
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code==200"
+    - "('829321644' == mmh3(base64_py(body)))"
+    condition: and
 
-      - type: dsl
-        dsl:
-          - "status_code==200"
-          - "contains(tolower(body), 'bomgar')"
-        condition: and
+  - type: dsl
+    dsl:
+    - "status_code==200"
+    - "contains(tolower(body), 'bomgar')"
+    condition: and
 # digest: 4a0a0047304502205c2d9eca3fa598aebbc04a3402e5e306b230378cccef26e5fabbfecf909b1955022100b826e7ca2082e6816e536aba6c5700cb42f8890d20d85b5abae9961efc24fb06:922c64590222798bb761d5b6d8e72950

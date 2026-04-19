@@ -10,32 +10,33 @@ info:
     shodan-query: title:"Canon iR-ADV"
   tags: canon,panel,login,detect,discovery
 
+  description: A Canon iR-ADV administrative panel has been identified. As an exposed management interface, it represents a potential target for unauthorized access. The IT team should review its security configuration and access controls.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: response
-        words:
-          - 'iR-ADV'
-          - 'Authentication'
-          - 'CANON'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: response
+    words:
+    - 'iR-ADV'
+    - 'Authentication'
+    - 'CANON'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: title
-        regex:
-          - '(iR-ADV C[0-9]+)'
-        group: 1
+  extractors:
+  - type: regex
+    part: title
+    regex:
+    - '(iR-ADV C[0-9]+)'
+    group: 1
 # digest: 4a0a0047304502200951f943e19b44e33fdc77dbbdc791fc3402879dbfcf04e06d8e38be492734e9022100cb62e368c8618e8aa50457f3bd6a718ed104943304f8009d0fdc216459e0a72c:922c64590222798bb761d5b6d8e72950

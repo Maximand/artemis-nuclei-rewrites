@@ -4,9 +4,9 @@ info:
   name: Docker Hub Login Check
   author: parthmalhotra,pdresearch
   severity: critical
-  description: Checks for a valid Docker Hub account.
+  description: A successful login was detected for a Docker Hub account using provided credentials. This indicates a potential account compromise, which could expose container images or lead to further attacks if credentials are reused. The IT team should investigate and the affected employee should reset their password.
   reference:
-    - https://owasp.org/www-community/attacks/Credential_stuffing
+  - https://owasp.org/www-community/attacks/Credential_stuffing
   metadata:
     max-request: 1
   tags: creds-stuffing,login-check,cloud,docker,vuln
@@ -14,39 +14,39 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        POST https://hub.docker.com/v2/users/login HTTP/1.1
-        Host: hub.docker.com
-        Content-Type: application/json
+- raw:
+  - |
+    POST https://hub.docker.com/v2/users/login HTTP/1.1
+    Host: hub.docker.com
+    Content-Type: application/json
 
-        {
-          "username": "{{username}}",
-          "password": "{{password}}"
-        }
+    {
+      "username": "{{username}}",
+      "password": "{{password}}"
+    }
 
-    threads: 30
-    attack: pitchfork
+  threads: 30
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'token'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'token'
 
-      - type: word
-        part: header
-        words:
-          - 'Set-Cookie: token='
+  - type: word
+    part: header
+    words:
+    - 'Set-Cookie: token='
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: dsl
-        dsl:
-          - username
-          - password
+  extractors:
+  - type: dsl
+    dsl:
+    - username
+    - password
 # digest: 4a0a00473045022100a08cdc34053dcfc6972d083f651b031cd1682c4e0357a58afc645c4edca7323c02205748fa41cebaca373843b0e5999c4206d92eff4112ae858430abeb370311a35c:922c64590222798bb761d5b6d8e72950

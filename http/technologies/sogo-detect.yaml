@@ -4,9 +4,9 @@ info:
   name: SOGo Detect
   author: righettod
   severity: info
-  description: This template will detect a running SOGo instance
+  description: This system is running SOGo, an open-source groupware server. Identifying all running software is crucial for security and maintenance. The IT team should verify if this is an authorized system and ensure it is properly managed and updated.
   reference:
-    - https://www.sogo.nu/
+  - https://www.sogo.nu/
   classification:
     cpe: cpe:2.3:a:alinto:sogo:*:*:*:*:*:*:*:*
   metadata:
@@ -18,25 +18,25 @@ info:
   tags: sogo,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/SOGo"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/SOGo"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'content="SOGo Web Interface"'
-          - 'sg-default="SOGo'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'content="SOGo Web Interface"'
+    - 'sg-default="SOGo'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402200cf98ba01c2e9f337d24a147da658577a27ead849511cf3a410218e88c6d897c02207636a0885d366f047b6d19ac59d82df0642c7879c3fb8c63af78f46a362d1d8c:922c64590222798bb761d5b6d8e72950

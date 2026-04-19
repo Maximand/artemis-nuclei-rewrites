@@ -4,7 +4,7 @@ info:
   name: Designspriation User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Designspriation user name information check was conducted.
+  description: Valid usernames on the Designspriation platform can be publicly identified. This information can be used by attackers to guess passwords or target individuals with phishing attempts. The IT team should review Designspriation's privacy settings or contact the platform provider to understand and mitigate this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.designspiration.com/{{user}}/"
+- method: GET
+  path:
+  - "https://www.designspiration.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "has discovered on Designspiration"
+  - type: word
+    part: body
+    words:
+    - "has discovered on Designspiration"
 # digest: 4b0a00483046022100bbc7f84f72dc3e069f85d503d463ff35f0fd507e128b3b78ef3c779b21b2ca01022100c194d926910054a5453c48135444c730196d724f319fe33975d077e5e69a6a48:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Internet Archive Account User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Internet Archive Account user name information check was conducted.
+  description: A public Internet Archive account was found under a username potentially linked to your organization. This information could be used by attackers for social engineering or targeted attacks. The IT team should review this finding to understand potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://archive.org/details/@{{user}}"
+- method: GET
+  path:
+  - "https://archive.org/details/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>User Account"
+  - type: word
+    part: body
+    words:
+    - "<title>User Account"
 # digest: 4a0a00473045022100d0d4d77c39e93b9bafde1328f91192a118df921464bfdc6bcf08aa8c2738103502205a1736dad37e0067d5ed1471e1059f8c0ebc372a75bb0b5515eaa5724fde39ab:922c64590222798bb761d5b6d8e72950

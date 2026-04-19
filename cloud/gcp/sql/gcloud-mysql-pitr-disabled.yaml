@@ -4,14 +4,14 @@ info:
   name: Point-in-Time Recovery Disabled for MySQL Instances
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that the Point-in-Time Recovery (PITR) feature is enabled for all MySQL database instances deployed within your Google Cloud Platform (GCP) account. This feature allows you to recover data from a specific point in time at a minimal cost. Automated backups and binary logging must be enabled for your MySQL database instances to use PITR.
+  description: |-
+    Point-in-Time Recovery (PITR) is disabled for a MySQL database. This prevents restoring data to a specific moment, increasing the risk of data loss after an incident. The IT team should enable PITR to ensure robust data recovery capabilities.
   impact: |
     If Point-in-Time Recovery is not enabled, you may lose critical data and have limited options for data recovery during incidents.
   remediation: |
     Enable binary logging and configure automated backups for your MySQL database instances to ensure that the PITR feature is enabled.
   reference:
-    - https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr
+  - https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr
   tags: cloud,devops,gcp,gcloud,google-cloud-sql,gcp-cloud-config
 
 flow: |
@@ -28,45 +28,45 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud sql instances list --project $projectId --filter="DATABASE_VERSION:MYSQL*" --format="json(name)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud sql instances list --project $projectId --filter="DATABASE_VERSION:MYSQL*" --format="json(name)"
 
-    extractors:
-      - type: json
-        name: sqlInstances
-        internal: true
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    name: sqlInstances
+    internal: true
+    json:
+    - '.[].name'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud sql instances describe $sqlInstance --project $projectId --format="value(settings.backupConfiguration.binaryLogEnabled)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud sql instances describe $sqlInstance --project $projectId --format="value(settings.backupConfiguration.binaryLogEnabled)"
 
-    matchers:
-      - type: word
-        words:
-          - 'False'
+  matchers:
+  - type: word
+    words:
+    - 'False'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Point-in-Time Recovery is not enabled for MySQL instance " + sqlInstance + " in project " + projectId'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"Point-in-Time Recovery is not enabled for MySQL instance " + sqlInstance + " in project " + projectId'
 # digest: 490a0046304402200505f07be66b15ebbc8f72e56a15e3daa3e447c89934f44e6a42ac58b655d2e202202f66f3d1659586095ab50f90084d4c38d834fea05c02b1978129fe2f21a195bf:922c64590222798bb761d5b6d8e72950

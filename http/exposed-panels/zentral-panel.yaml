@@ -4,10 +4,10 @@ info:
   name: Zentral Panel - Detect
   author: Adam Crosser
   severity: info
-  description: Zentral panel was detected.
+  description: A Zentral management panel was found. This system manages other devices, making it a potential target. The IT team should verify its purpose and security.
   reference:
-    - https://github.com/zentralopensource/zentral
-    - https://zentral.io
+  - https://github.com/zentralopensource/zentral
+  - https://zentral.io
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,14 +16,14 @@ info:
   tags: panel,zentral,oss,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - '<title>Zentral</title>'
-          - '<div class="panel-footer btn-group btn-group-justified"'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Zentral</title>'
+    - '<div class="panel-footer btn-group btn-group-justified"'
+    condition: and
 # digest: 490a0046304402202889977dcde0e58084900f254f0850671a3ac2c7fe1a31ac76c4885904fd7598022044f7ead8f0f9b10eb78948e56c0c0ffda517c3b4b393e5431a3bf7e6d9dd68fb:922c64590222798bb761d5b6d8e72950

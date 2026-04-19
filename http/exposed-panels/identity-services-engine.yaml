@@ -4,7 +4,7 @@ info:
   name: Cisco Identity Services Engine Admin Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Cisco Identity Services Engine admin login panel was detected.
+  description: The Cisco Identity Services Engine (ISE) admin login panel was found. This system manages network access and user authentication. Its exposure means it could be targeted by attackers. The IT team should ensure strong security measures are in place and restrict access.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -14,21 +14,21 @@ info:
     vendor: cisco
     product: identity_services_engine
     shodan-query:
-      - http.title:"Identity Services Engine"
-      - http.title:"identity services engine"
+    - http.title:"Identity Services Engine"
+    - http.title:"identity services engine"
     fofa-query: title="identity services engine"
     google-query: intitle:"identity services engine"
   tags: panel,cisco,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/admin/'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Identity Services Engine</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Identity Services Engine</title>'
 # digest: 4a0a0047304502203d238396c0291d85f6419fcf30f2f675755be8363c044fa968acb2ce8f2f1a76022100b494366e0d038d4580a65779f2f62ae95485fa17a51727cb46301ba7d3d356da:922c64590222798bb761d5b6d8e72950

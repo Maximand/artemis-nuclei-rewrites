@@ -4,8 +4,8 @@ info:
   name: Ollama LLM Panel - Detect
   author: pbuff07
   severity: info
-  description: |
-    Ollama LLM Panel was detected
+  description: |-
+    An Ollama Large Language Model (LLM) panel was detected. This indicates an AI service is running, which might be unauthorized or exposed. The IT team should review its purpose and access controls to prevent unintended use or potential information exposure.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,17 +19,17 @@ info:
   tags: panel,ollama,llm,detect,discovery,ai
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Ollama is running"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Ollama is running"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100923eca5cde578343ebbfe9084907120a5eb251afd2597fc4613bca5f1118d2860220088f3dac7d2f27cf7f69f1763fb28d34ea38ce00917ae1b42d9098ba88dd42be:922c64590222798bb761d5b6d8e72950

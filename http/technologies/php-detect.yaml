@@ -14,26 +14,27 @@ info:
     shodan-query: "X-Powered-By: PHP"
   tags: tech,php,discovery
 
+  description: This system is running PHP. Knowing all technologies in use helps the IT team manage security updates and configurations. The IT team should ensure PHP is kept current and securely configured.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: header
-        words:
-          - "PHP"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    words:
+    - "PHP"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: header
-        group: 1
-        regex:
-          - "X-Powered-By: PHP/([0-9.]+)"
+  extractors:
+  - type: regex
+    part: header
+    group: 1
+    regex:
+    - "X-Powered-By: PHP/([0-9.]+)"
 # digest: 4b0a00483046022100ba3a6a46acb90d81afd144e35a0e2170581dd4a02dfc6e68ba90cf68b0781c72022100b1db3546e6b1101e421782e2ec8788ef0343bc360d0e05669b6576b16ecbb351:922c64590222798bb761d5b6d8e72950

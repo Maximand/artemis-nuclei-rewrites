@@ -3,7 +3,7 @@ info:
   name: Global Site Selector FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: Global Site Selector FTP service was detected.
+  description: An FTP service associated with Global Site Selector was identified. FTP is an older protocol that may lack modern security features, potentially exposing data if not properly secured. The IT team should verify its purpose and ensure it meets current security standards or is decommissioned.
   metadata:
     verified: true
     shodan-query: "Global Site Selector FTP"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,globalsiteselector,detect,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "Global Site Selector FTP"
+  matchers:
+  - type: word
+    words:
+    - "Global Site Selector FTP"
 # digest: 490a0046304402201d7c7574d19becfe5e9267f2a6c878b6e86c7da962fceadf1d7cba345d1c9acb022042c91b75385016ee95b073e83d5431a424c9cf8aa4f276e023a236469598ad68:922c64590222798bb761d5b6d8e72950

@@ -4,32 +4,32 @@ info:
   name: evernote phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A evernote phishing website was detected
+  description: |-
+    A website mimicking Evernote was detected. This could be a phishing site, designed to trick users into revealing sensitive information. The IT team should investigate this finding and consider blocking access to the suspicious site.
   reference:
-    - https://evernote.com
+  - https://evernote.com
   metadata:
     max-request: 1
   tags: phishing,evernote,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Best Note Taking App - Organize Your Notes with Evernote'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Best Note Taking App - Organize Your Notes with Evernote'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"evernote.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"evernote.com")'
 # digest: 4a0a004730450221008bc0132a27f9e2cb0355fa45ec034bea24deb35aefaa3867ec3793c846ab07c7022077fd76757a75a764e2c481b9bb97d09e8f0aa92e1941fc3753b97882e5642182:922c64590222798bb761d5b6d8e72950

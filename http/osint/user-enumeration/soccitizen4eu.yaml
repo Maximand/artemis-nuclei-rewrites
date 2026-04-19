@@ -4,7 +4,7 @@ info:
   name: Soc.citizen4.eu User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Soc.citizen4.eu user name information check was conducted.
+  description: Usernames linked to your organization may be publicly visible on soc.citizen4.eu. This information can aid attackers in targeted phishing or password guessing. The IT team should review privacy settings on this platform.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://soc.citizen4.eu/profile/{{user}}/profile"
+- method: GET
+  path:
+  - "https://soc.citizen4.eu/profile/{{user}}/profile"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "@soc.citizen4.eu"
+  - type: word
+    part: body
+    words:
+    - "@soc.citizen4.eu"
 # digest: 4a0a00473045022100a9b3db11fc755bc7041ba64b3043c0c3139ad2514d65c5c79c2a66748c1d58e50220158d2ebf2e33cd5f7eccc1df5d7008afdb2f3d50ad89b8b0b0377be8d6fef92a:922c64590222798bb761d5b6d8e72950

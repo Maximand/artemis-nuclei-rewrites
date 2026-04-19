@@ -4,10 +4,10 @@ info:
   name: Unshare - Privilege Escalation
   author: daffainfo
   severity: high
-  description: |
-    The unshare command is used to run a command in a new namespace, which can isolate various aspects of the system, such as the mount namespace, network namespace, user namespace, and more.
+  description: |-
+    A system command, 'unshare', is available and could be misused by an attacker to gain higher access or bypass security controls. This privilege escalation risk should be reviewed by your IT team to restrict its use.
   reference:
-    - https://gtfobins.github.io/gtfobins/unshare/
+  - https://gtfobins.github.io/gtfobins/unshare/
   metadata:
     verified: true
     max-request: 3
@@ -15,35 +15,35 @@ info:
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    whoami
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      unshare whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    unshare whoami
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      sudo unshare whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    sudo unshare whoami
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: code_1_response
-        words:
-          - "root"
-        negative: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: code_1_response
+    words:
+    - "root"
+    negative: true
 
-      - type: dsl
-        dsl:
-          - 'contains(code_2_response, "root")'
-          - 'contains(code_3_response, "root")'
-        condition: or
+  - type: dsl
+    dsl:
+    - 'contains(code_2_response, "root")'
+    - 'contains(code_3_response, "root")'
+    condition: or
 # digest: 4a0a0047304502204c00cedda6e892a30844593aca5a22e84ae11b8d8383d06af014137ec8d68e4f022100d99adbe5ea3920d2725643d58675088fb1102e44bad61f185f4db4370645e9c5:922c64590222798bb761d5b6d8e72950

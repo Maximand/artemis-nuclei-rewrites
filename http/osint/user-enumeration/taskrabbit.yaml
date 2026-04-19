@@ -4,7 +4,7 @@ info:
   name: Taskrabbit User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Taskrabbit user name information check was conducted.
+  description: A publicly visible Taskrabbit user profile associated with your organization was identified. This information could be used for social engineering or to build a digital footprint. The IT team or relevant department should review this profile to ensure it is authorized and does not expose sensitive details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.taskrabbit.com/profile/{{user}}/about"
+- method: GET
+  path:
+  - "https://www.taskrabbit.com/profile/{{user}}/about"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "’s Profile"
+  - type: word
+    part: body
+    words:
+    - "’s Profile"
 # digest: 4b0a00483046022100cf8ea821ba0d664220c2f357aad97e96e9b1019437b16115bbc8c89f6591374f022100bd8855764cb2ac26157e22b8c10134f4eb4a5aa5a02841e6c6b7e13161357e4e:922c64590222798bb761d5b6d8e72950

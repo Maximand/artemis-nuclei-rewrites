@@ -4,22 +4,22 @@ info:
   name: ASP.NET Framework Exceptions
   author: Aayush Dhakal
   severity: info
-  description: Detects suspicious ASP.NET framework exceptions that could indicate exploitation attempts
+  description: The system is detecting unusual ASP.NET framework exceptions. These could indicate attempts to exploit software vulnerabilities. The IT team should investigate these exceptions to understand their origin.
   reference:
-    - https://docs.microsoft.com/en-us/dotnet/api/system.web.httpexception
+  - https://docs.microsoft.com/en-us/dotnet/api/system.web.httpexception
   tags: file,logs,aspnet
 
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        name: exception
-        part: body
-        regex:
-          - 'HttpException'
-          - 'InvalidOperationException'
-          - 'UnauthorizedAccessException'
-          - 'NotFound'
+  extractors:
+  - type: regex
+    name: exception
+    part: body
+    regex:
+    - 'HttpException'
+    - 'InvalidOperationException'
+    - 'UnauthorizedAccessException'
+    - 'NotFound'
 # digest: 4a0a00473045022100d3bbcae26a2b87f45e5c1e2e48bf106e9de0b7275a6ef0b3049dfc6a6a4600b9022068ca9e23930a196d05723d67fe66c010383b096c51515c1fa3c42c51eea48ec2:922c64590222798bb761d5b6d8e72950

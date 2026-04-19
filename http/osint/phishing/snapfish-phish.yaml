@@ -4,32 +4,32 @@ info:
   name: Snapfish phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Snapfish phishing website was detected
+  description: |-
+    A website impersonating Snapfish was identified. This type of phishing site attempts to trick users into revealing sensitive information. The IT team should review this discovery and consider protective measures.
   reference:
-    - https://snapfish.com
+  - https://snapfish.com
   metadata:
     max-request: 1
   tags: phishing,snapfish,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Design and send the best personalized gifts, cards, home decor, photo books, and prints with Snapfish."
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Design and send the best personalized gifts, cards, home decor, photo books, and prints with Snapfish."
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"snapfish.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"snapfish.com")'
 # digest: 4a0a00473045022065095e78331daef107c28e5c5912d89041952e7663902f6da1e8d0a65467ef240221009b4387f5f47e235fb8fc5688616e9c6ec294b01872c0cffa20291b299f9fb0f3:922c64590222798bb761d5b6d8e72950

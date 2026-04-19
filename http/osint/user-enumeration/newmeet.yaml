@@ -4,7 +4,7 @@ info:
   name: Newmeet User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Newmeet user name information check was conducted.
+  description: This finding indicates that user names associated with the Newmeet platform are publicly discoverable. This information could be used by malicious actors for targeted social engineering or phishing attempts against individuals. The IT team or individuals using Newmeet should review their privacy settings and understand the implications of public profiles.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.newmeet.com/en/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.newmeet.com/en/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "The profile of"
+  - type: word
+    part: body
+    words:
+    - "The profile of"
 # digest: 4a0a0047304502205c79dce61d08e087b32571f7738f04a3fee3cc664a475210ad56bbdd359dbc36022100933ae87272cdbbbbd1ee2ef0de400fb51a0f9fe3f89a5067d2da2f01e88ea789:922c64590222798bb761d5b6d8e72950

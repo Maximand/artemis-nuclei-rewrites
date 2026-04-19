@@ -4,14 +4,14 @@ info:
   name: DNSSEC RSASHA1 Algorithm Deprecated
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that Domain Name System Security Extensions (DNSSEC) feature is not using the deprecated RSASHA1 algorithm for the Zone-Signing Key (ZSK) associated with your public DNS managed zone.
+  description: |-
+    Your DNS security (DNSSEC) uses an outdated RSASHA1 algorithm for its zone-signing key. This older algorithm is less secure, increasing the risk of your domain's records being tampered with or spoofed. Your IT team should update the DNSSEC algorithm to a stronger, supported one.
   impact: |
     Using RSASHA1 as the zone-signing algorithm in DNSSEC can expose DNS data to increased risks of being compromised due to weaker cryptographic strength.
   remediation: |
     Update the DNSSEC configuration to use a stronger, more secure signing algorithm like RSASHA256 or ECDSAP256SHA256 for your DNS managed zones.
   reference:
-    - https://cloud.google.com/dns/docs/dnssec-configuring
+  - https://cloud.google.com/dns/docs/dnssec-configuring
   tags: cloud,devops,gcp,gcloud,dns,dnssec,gcp-cloud-config,discovery
 
 flow: |
@@ -28,47 +28,47 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud dns managed-zones list --project $projectId --format="json(name,visibility)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud dns managed-zones list --project $projectId --format="json(name,visibility)"
 
-    extractors:
-      - type: json
-        name: managedZones
-        internal: true
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    name: managedZones
+    internal: true
+    json:
+    - '.[].name'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud dns managed-zones describe $managedZoneName --project $projectId --format="json(dnssecConfig)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud dns managed-zones describe $managedZoneName --project $projectId --format="json(dnssecConfig)"
 
-    matchers:
-      - type: word
-        words:
-          - 'rsasha1'
-          - 'zoneSigning'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - 'rsasha1'
+    - 'zoneSigning'
+    condition: and
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Deprecated RSASHA1 Algorithm used in DNSSEC for Managed Zone: " + managedZoneName + " in Project: " + projectId'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"Deprecated RSASHA1 Algorithm used in DNSSEC for Managed Zone: " + managedZoneName + " in Project: " + projectId'
 # digest: 4a0a00473045022100b162de9f0763eea4bcf9aa7277cb7298115a69682615a41e7680619b3f5e6a7d022070379ac61ebd9acdcdc3b5a15333969a2b443bd656f0dde2d86cefb9a38155c1:922c64590222798bb761d5b6d8e72950

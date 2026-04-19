@@ -14,20 +14,21 @@ info:
     shodan-query: title:"Debug Config"
   tags: samsung,tech,iot,discovery
 
+  description: A Samsung SmartTV has an exposed debug configuration. This could reveal sensitive device information or allow unauthorized access. The IT team or an external specialist should review and disable this debug mode.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Debug Config</title>'
-          - 'MultiScreen Service'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Debug Config</title>'
+    - 'MultiScreen Service'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402205473e9c143c823354d2a811bc355f1fd2529e12d5c30732d9b63143cd9c0b98002201ed69446153f630bf562cff06aa88f38372140992b8a507790099de957b90f2e:922c64590222798bb761d5b6d8e72950

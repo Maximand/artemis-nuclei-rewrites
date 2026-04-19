@@ -4,12 +4,12 @@ info:
   name: OpenProject - Default Admin Credentials
   author: 0x_Akoko
   severity: high
-  description: |
-    Detected OpenProject was found using the default administrator credentials admin:admin. An attacker could gain full administrative control, including user management, project data, and system configuration.
+  description: |-
+    OpenProject is using default administrator credentials. This allows unauthorized access to sensitive project data and system settings. The IT team should immediately change these default credentials to strong, unique passwords.
   reference:
-    - https://www.openproject.org/docs/installation-and-operations/installation/manual/
-    - https://www.openproject.org/docs/api/introduction/
-    - https://github.com/opf/openproject
+  - https://www.openproject.org/docs/installation-and-operations/installation/manual/
+  - https://www.openproject.org/docs/api/introduction/
+  - https://github.com/opf/openproject
   metadata:
     max-request: 3
     verified: true
@@ -24,52 +24,52 @@ variables:
 flow: http(1) && http(2) && http(3)
 
 http:
-  - raw:
-      - |
-        GET /login HTTP/1.1
-        Host: {{Hostname}}
+- raw:
+  - |
+    GET /login HTTP/1.1
+    Host: {{Hostname}}
 
-    extractors:
-      - type: regex
-        name: csrf_token
-        part: body
-        group: 1
-        regex:
-          - '<meta name="csrf-token" content="([^"]+)"'
-        internal: true
+  extractors:
+  - type: regex
+    name: csrf_token
+    part: body
+    group: 1
+    regex:
+    - '<meta name="csrf-token" content="([^"]+)"'
+    internal: true
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200 && contains(body, "OpenProject")'
-        internal: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200 && contains(body, "OpenProject")'
+    internal: true
 
-  - raw:
-      - |
-        POST /login HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded
+- raw:
+  - |
+    POST /login HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
 
-        authenticity_token={{url_encode(csrf_token)}}&username={{username}}&password={{password}}&login=Sign+in
+    authenticity_token={{url_encode(csrf_token)}}&username={{username}}&password={{password}}&login=Sign+in
 
-    redirects: true
-    max-redirects: 3
+  redirects: true
+  max-redirects: 3
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 302'
-        internal: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 302'
+    internal: true
 
-  - raw:
-      - |
-        GET /api/v3/users/me HTTP/1.1
-        Host: {{Hostname}}
+- raw:
+  - |
+    GET /api/v3/users/me HTTP/1.1
+    Host: {{Hostname}}
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains_all(body, "\"_type\":\"User\"", "\"admin\":true", "\"login\":\"admin\"")'
-          - 'status_code == 200'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_all(body, "\"_type\":\"User\"", "\"admin\":true", "\"login\":\"admin\"")'
+    - 'status_code == 200'
+    condition: and
 # digest: 4b0a00483046022100bf1342aefce93ed830382d1d2b9cddfd969cf0c9550c6c50cf8daa9d7b3a9d09022100c9f8c1d8ba6cb07a232c67a878ceea2096d4f4527468cba2174c73d652b0a518:922c64590222798bb761d5b6d8e72950

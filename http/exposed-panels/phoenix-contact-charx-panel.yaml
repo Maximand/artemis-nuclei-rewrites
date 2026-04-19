@@ -4,10 +4,10 @@ info:
   name: Phoenix Contact CHARX SEC-3XXX AC Charging Controller Panel - Detect
   author: inokii
   severity: info
-  description: |
-    Phoenix Contact CHARX SEC-3XXX AC Charging Controller panel was detected.
+  description: |-
+    A Phoenix Contact CHARX AC Charging Controller panel was identified. These are critical industrial control systems (ICS) components. Their presence requires verification and proper security measures. The IT or OT team should confirm its intended exposure and ensure it is securely managed.
   reference:
-    - https://www.phoenixcontact.com/en-us/products/ac-charging-controllers
+  - https://www.phoenixcontact.com/en-us/products/ac-charging-controllers
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: panel,phoenix-contact,charx,ics,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Phoenix Contact - CHARX</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Phoenix Contact - CHARX</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022037f2cb0dd00f32d6d8f7889253080a186567d8d5cec1bcbd56e21344f6282a97022100f208135b2ca06351a20f7e2f2ce5064e9a4dfa8e7d7b08624719ff0d02e277b6:922c64590222798bb761d5b6d8e72950

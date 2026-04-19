@@ -4,7 +4,7 @@ info:
   name: Okidoki User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Okidoki user name information check was conducted.
+  description: User name information on the Okidoki platform is publicly discoverable. This could be used by attackers to identify valid accounts, increasing the risk of targeted phishing or brute-force attacks. The IT team should review Okidoki's privacy settings and restrict public access to user details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://m.okidoki.ee/ru/users/{{user}}/"
+- method: GET
+  path:
+  - "https://m.okidoki.ee/ru/users/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Пользователь"
+  - type: word
+    part: body
+    words:
+    - "Пользователь"
 # digest: 4a0a00473045022100bdadb423494f9f3ed40e9937bfa2d354b13a0b57c57d2dd8bea0863542c3beb20220640e8c7acd22efdb105d709d3eb449a7e378299870e66532b232a40810c7d478:922c64590222798bb761d5b6d8e72950

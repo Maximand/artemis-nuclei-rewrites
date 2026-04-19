@@ -4,7 +4,7 @@ info:
   name: ACF User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: ACF user name information check was conducted.
+  description: This system may be exposing user names through its ACF configuration. This information could be used by attackers to target accounts. The IT team should review ACF settings to restrict user name visibility.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://support.advancedcustomfields.com/forums/users/{{user}}"
+- method: GET
+  path:
+  - "https://support.advancedcustomfields.com/forums/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>ACF Support"
+  - type: word
+    part: body
+    words:
+    - "<title>ACF Support"
 # digest: 490a0046304402203b3890a2bf97a155d74f492391b5e7e0959507b342bc1aefbcc853ca8ec1ef4402201d307bc7f19b3928716b6a09f2de533aca13212bcf6890cc85a7c5cddbc16a5b:922c64590222798bb761d5b6d8e72950

@@ -14,25 +14,26 @@ info:
     github-query: filename:libs.versions.toml
   tags: file,gradle,exposure,vuln
 
+  description: This system exposes details about the versions of Gradle libraries in use. This information could help attackers find known vulnerabilities. The development or IT team should review and restrict this exposure.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/gradle/libs.versions.toml'
-      - '{{BaseURL}}/libs.versions.toml'
+- method: GET
+  path:
+  - '{{BaseURL}}/gradle/libs.versions.toml'
+  - '{{BaseURL}}/libs.versions.toml'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "[versions]"
-          - "[libraries]"
-          - "[bundles]"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "[versions]"
+    - "[libraries]"
+    - "[bundles]"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100c0ef12f630531c0b6ed2330c5562a829e854c52f76ee2237877c9f799afc2541022012311a2772ea7771e843301498b8b836755cacc56d210aa8e30edca20161551b:922c64590222798bb761d5b6d8e72950

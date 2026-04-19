@@ -4,7 +4,7 @@ info:
   name: SmashRun User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: SmashRun user name information check was conducted.
+  description: Publicly discoverable SmashRun user names were found. This information can be used by attackers for targeted phishing or social engineering. The IT team should assess the risk of public data exposure and advise users on privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://smashrun.com/{{user}}/"
+- method: GET
+  path:
+  - "https://smashrun.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Miles run overall"
+  - type: word
+    part: body
+    words:
+    - "Miles run overall"
 # digest: 4b0a00483046022100a48a2803776c73b589d748ee8b627579b89529b03ed7c1e1e697b0debf3f7288022100eec0bc1442a35b921c2a29b2b82f51fe9d2c9ff7d5f24fa84aded4716211a91a:922c64590222798bb761d5b6d8e72950

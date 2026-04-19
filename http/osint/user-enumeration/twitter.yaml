@@ -4,7 +4,7 @@ info:
   name: Twitter User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Twitter user name information check was conducted.
+  description: A Twitter username linked to your organization or staff was found to be publicly discoverable. This information can be used for social engineering. The communications team should review public social media profiles and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://nitter.net/{{user}}"
+- method: GET
+  path:
+  - "https://nitter.net/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| nitter</title>"
+  - type: word
+    part: body
+    words:
+    - "| nitter</title>"
 # digest: 4a0a00473045022044b826ee9f937c4fc7479fd1249536be1477398c13ec4cf8bc5d1bd502c991d2022100d281ba065d775e6759e7f1909bfcd9da576f6261b93ad756930bdc488ecc2da2:922c64590222798bb761d5b6d8e72950

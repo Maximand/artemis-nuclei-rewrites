@@ -4,9 +4,9 @@ info:
   name: PowerLogic ION Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: PowerLogic ION panel was detected.
+  description: A PowerLogic ION panel, used for power monitoring, was found to be accessible. This exposure could reveal sensitive operational data or allow unauthorized control. The IT or operations team should review its network accessibility and purpose.
   reference:
-    - https://www.exploit-db.com/ghdb/6810
+  - https://www.exploit-db.com/ghdb/6810
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,17 +18,17 @@ info:
   tags: panel,edb,schneider-electric,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'PowerLogic ION'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'PowerLogic ION'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220092132188e6490f791f67d12beb60f5e545a009514a412596e564172ae9106e302203e4666c133ad0e5c653288aa59ea72227acd9cf27754c080206a39127c0ec1fc:922c64590222798bb761d5b6d8e72950

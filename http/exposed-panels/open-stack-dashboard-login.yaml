@@ -4,9 +4,9 @@ info:
   name: OpenStack Dashboard Login Panel - Detect
   author: dhiyaneshDK,hackergautam
   severity: info
-  description: OpenStack Dashboard login panel was detected.
+  description: An OpenStack Dashboard login panel has been identified. This means an administrative interface is accessible, which could be a target for unauthorized access attempts. The IT team should verify its intended exposure and ensure robust security measures are applied.
   reference:
-    - https://www.exploit-db.com/ghdb/6464
+  - https://www.exploit-db.com/ghdb/6464
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,20 +18,20 @@ info:
   tags: panel,openstack,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/dashboard/auth/login/'
-      - '{{BaseURL}}/horizon/auth/login/?next=/horizon/'
-      - '{{BaseURL}}/auth/login/?next=/'
-    host-redirects: true
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/auth/login/'
+  - '{{BaseURL}}/horizon/auth/login/?next=/horizon/'
+  - '{{BaseURL}}/auth/login/?next=/'
+  host-redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>Login - OpenStack Dashboard</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>Login - OpenStack Dashboard</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022072cead7eb51fddb2e8255e4a7d81a5331c89f346852a7518bf0a0f7855b139ec0221009c4d0a128af99a9669953a4b1295e215a3ee1e1d0c4de8ce639d9c3c23a8dfed:922c64590222798bb761d5b6d8e72950

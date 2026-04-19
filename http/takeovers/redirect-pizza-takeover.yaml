@@ -3,10 +3,10 @@ info:
   name: Redirect.pizza Subdomain Takeover Detection
   author: Ranjan Kumar
   severity: high
-  description: |
-    Redirect.pizza subdomain takeover was detected.
+  description: |-
+    A subdomain linked to your organization is vulnerable to takeover via `redirect.pizza`. This allows an attacker to host malicious content or impersonate your site. Your IT team should investigate and reclaim control of the subdomain.
   reference:
-    - https://redirect.pizza/docs
+  - https://redirect.pizza/docs
   metadata:
     max-request: 1
     shodan-query: html:"redirect.pizza"
@@ -14,21 +14,21 @@ info:
   tags: takeover,redirect-pizza,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - Host != ip
-          - contains_all(body, "Unable to redirect","redirect.pizza")
-          - contains(content_type, "text/html")
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
+    - contains_all(body, "Unable to redirect","redirect.pizza")
+    - contains(content_type, "text/html")
+    condition: and
 
-    extractors:
-      - type: dsl
-        dsl:
-          - cname
+  extractors:
+  - type: dsl
+    dsl:
+    - cname
 # digest: 4a0a00473045022100eed61c9272ef0d6853d84b4599bf88e4d7d6cdf007944162f5d5201d6286330602205622b6b05220866b1c1fd02e0e357019541e9d52bc388fbd9a28ec814e90fb3c:922c64590222798bb761d5b6d8e72950

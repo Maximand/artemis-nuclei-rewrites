@@ -4,10 +4,10 @@ info:
   name: Riello UPS NetMan 204 Panel - Detect
   author: s4e-io
   severity: info
-  description: |
-    Riello UPS NetMan 204 login panel was detected.
+  description: |-
+    A Riello UPS NetMan 204 login panel was detected. These devices manage critical power infrastructure. The IT team should confirm its purpose, ensure it's authorized, and verify its security configuration.
   reference:
-    - https://www.riello-ups.com
+  - https://www.riello-ups.com
   metadata:
     vendor: riello-ups
     product: netman_204_firmware
@@ -18,16 +18,16 @@ info:
   tags: netman,panel,detect,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains(body,"Netman 204")'
-          - 'status_code == 200'
-        condition: and
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(body,"Netman 204")'
+    - 'status_code == 200'
+    condition: and
 # digest: 4b0a00483046022100a1cb4d037db533e3c9a117bf5695c616ce0ab5b3c310c8797b9bbecc8eea1f7f022100c1710898887275bfe1ed2eff1f6b1129cc04389b27214470c3e2443340405d2c:922c64590222798bb761d5b6d8e72950

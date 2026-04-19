@@ -4,7 +4,7 @@ info:
   name: Snapdrop Detect
   author: tess
   severity: info
-  description: Snapdrop panel was detected.
+  description: A Snapdrop file sharing service was found running. This service allows local file transfers, which should be inventoried to ensure it aligns with organizational policies for data handling and approved software. The IT team should review this finding to confirm if this service is authorized and properly managed.
   metadata:
     verified: true
     max-request: 1
@@ -12,18 +12,18 @@ info:
   tags: iot,snapdrop,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'content="Snapdrop"'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'content="Snapdrop"'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022040786000bc0c86a4d331418c8cc959112bd0a43c703eb0d59bf9b25dd8ea23d4022100d7cb96a3dc073052db0ff44fb2b27dcedee76c0d5993a342402c35dc606a4604:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: OurMGMT3 Admin Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: OurMGMT3 admin login panel was detected.
+  description: An OurMGMT3 administrative login panel was found. This panel allows system management and could be targeted by attackers. The IT team should review its security and access restrictions.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,21 +15,21 @@ info:
   tags: panel,ourmgmt3,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/admin/login'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/admin/login'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'OurMGMT3 Debug client'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'OurMGMT3 Debug client'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e3bce716c7319eddde9f9dd990d8541ca4a47b92cb7bfac734e21b5a20f97417022100a43d2a0299b20a98c87c399dd63025069b5413c6b565949b1052372501221acf:922c64590222798bb761d5b6d8e72950

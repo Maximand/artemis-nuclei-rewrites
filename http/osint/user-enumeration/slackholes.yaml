@@ -4,7 +4,7 @@ info:
   name: SlackHoles User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: SlackHoles user name information check was conducted.
+  description: User names from your organization's Slack workspace might be publicly discoverable. This information could be used by attackers for targeted phishing or social engineering. Your IT team should review Slack privacy settings to restrict public visibility of user profiles.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://slackholes.com/actor/{{user}}/"
+- method: GET
+  path:
+  - "https://slackholes.com/actor/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Pussy and Ass Sizes"
+  - type: word
+    part: body
+    words:
+    - "Pussy and Ass Sizes"
 # digest: 490a0046304402200afc674a97c8707ea477901a0854c1b1de8aa327c42e573dac26e34a6936302e02203bb84b2791e59896d2456ee6294a15cf36ea0cf62e47187b66ce37b9f2d1ed5a:922c64590222798bb761d5b6d8e72950

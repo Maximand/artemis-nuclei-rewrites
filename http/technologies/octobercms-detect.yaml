@@ -4,30 +4,30 @@ info:
   name: OctoberCMS detect
   author: cyllective
   severity: info
-  description: Detects OctoberCMS
+  description: This system is identified as using OctoberCMS. Knowing the technologies in use helps the IT team manage assets and assess potential security risks. The IT team should document this finding.
   reference:
-    - https://github.com/octobercms/october
+  - https://github.com/octobercms/october
   metadata:
     max-request: 2
   tags: tech,octobercms,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/modules/system/assets/js/framework.combined-min.js"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/modules/system/assets/js/framework.combined-min.js"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 1
-    matchers:
-      - type: word
-        part: header
-        words:
-          - 'october_session'
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 1
+  matchers:
+  - type: word
+    part: header
+    words:
+    - 'october_session'
 
-      - type: word
-        part: body
-        words:
-          - 'OctoberCMS'
+  - type: word
+    part: body
+    words:
+    - 'OctoberCMS'
 # digest: 490a0046304402206b5f45743e618e74174cca81d76968277f23a324f3b166176840f6d2edeac1c702207e4924c1aa549de434004add0ec4f418289806fdcffd45fe9c91f1bb40207582:922c64590222798bb761d5b6d8e72950

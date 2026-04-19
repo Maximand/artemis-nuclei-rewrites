@@ -4,15 +4,15 @@ info:
   name: Angular Client-side-template-injection
   author: theamanrawat
   severity: high
-  description: |
-    Detects Angular client-side template injection vulnerability.
+  description: |-
+    This application is vulnerable to Angular client-side template injection. Attackers could use this to run malicious code in user browsers, potentially stealing data or disrupting services. The IT development team should review and update the application's code to fix this.
   impact: |
     May lead to remote code execution or sensitive data exposure.
   remediation: |
     Sanitize user inputs and avoid using user-controlled data in template rendering.
   reference:
-    - https://www.acunetix.com/vulnerabilities/web/angularjs-client-side-template-injection/
-    - https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs
+  - https://www.acunetix.com/vulnerabilities/web/angularjs-client-side-template-injection/
+  - https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs
   tags: angular,csti,dast,headless,xss,vuln
 
 variables:
@@ -21,27 +21,27 @@ variables:
   result: "{{to_number(first)*to_number(second)}}"
 
 headless:
-  - steps:
-      - action: navigate
-        args:
-          url: "{{BaseURL}}"
+- steps:
+  - action: navigate
+    args:
+      url: "{{BaseURL}}"
 
-      - action: waitload
+  - action: waitload
 
-    payloads:
-      payload:
-        - '{{concat("{{", "{{first}}*{{second}}", "}}")}}'
+  payloads:
+    payload:
+    - '{{concat("{{", "{{first}}*{{second}}", "}}")}}'
 
-    fuzzing:
-      - part: query
-        type: postfix
-        mode: single
-        fuzz:
-          - "{{payload}}"
+  fuzzing:
+  - part: query
+    type: postfix
+    mode: single
+    fuzz:
+    - "{{payload}}"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "{{result}}"
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "{{result}}"
 # digest: 4b0a00483046022100a2ac080bb6415a8212391f85928dbb73c39a193590e820a1296630b526de58e9022100e1e54277e619955b67a2f5f872bbb828c405da0080ebebf25cfdf2b1c930eb0a:922c64590222798bb761d5b6d8e72950

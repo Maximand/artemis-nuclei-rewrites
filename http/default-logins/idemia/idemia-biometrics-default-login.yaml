@@ -4,10 +4,10 @@ info:
   name: IDEMIA BIOMetrics - Default Login
   author: Techryptic (@Tech)
   severity: medium
-  description: |
-    IDEMIA BIOMetrics application  default login credentials were discovered.
+  description: |-
+    Default login credentials were found for an IDEMIA Biometrics application. This allows unauthorized access, potentially compromising sensitive biometric data or system control. The IT team should immediately change all default passwords for this system.
   reference:
-    - https://www.google.com/search?q=idemia+password%3D+"12345"
+  - https://www.google.com/search?q=idemia+password%3D+"12345"
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N
     cvss-score: 5.8
@@ -22,33 +22,33 @@ info:
   tags: idemia,biometrics,default-login,vuln
 
 http:
-  - raw:
-      - |
-        POST /cgi-bin/login.cgi HTTP/1.1
-        Host: {{Hostname}}
+- raw:
+  - |
+    POST /cgi-bin/login.cgi HTTP/1.1
+    Host: {{Hostname}}
 
-        password={{password}}
+    password={{password}}
 
-    payloads:
-      password:
-        - "12345"
+  payloads:
+    password:
+    - "12345"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'document.cookie ="session_id'
-          - 'MA5G_general_configurations.htm'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'document.cookie ="session_id'
+    - 'MA5G_general_configurations.htm'
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - "Invalid Password"
-        negative: true
+  - type: word
+    part: body
+    words:
+    - "Invalid Password"
+    negative: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502205c2678d11637a26c1a8004f7e13649194f26a6c4915c731985da87c41c781918022100d9f126f142f2e27a7cf3eac74f54fce3567232fed1b27574690f1df7d44e9215:922c64590222798bb761d5b6d8e72950

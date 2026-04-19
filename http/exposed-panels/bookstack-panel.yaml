@@ -4,9 +4,9 @@ info:
   name: BookStack Login Panel - Detect
   author: cyllective,daffainfo
   severity: info
-  description: Bookstack login panel was detected.
+  description: A BookStack login panel was found publicly accessible. This indicates an information system is exposed, which could attract unauthorized access attempts. The IT team should confirm if this exposure is intended and adequately secured.
   reference:
-    - https://github.com/BookStackApp/BookStack
+  - https://github.com/BookStackApp/BookStack
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,39 +16,39 @@ info:
     vendor: bookstackapp
     product: bookstack
     shodan-query:
-      - http.title:"BookStack"
-      - http.title:"bookstack"
+    - http.title:"BookStack"
+    - http.title:"bookstack"
     fofa-query: title="bookstack"
     google-query: intitle:"bookstack"
   tags: panel,bookstack,bookstackapp,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        condition: or
-        words:
-          - '<title>BookStack</title>'
-          - '<span class="logo-text">BookStack</span>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    condition: or
+    words:
+    - '<title>BookStack</title>'
+    - '<span class="logo-text">BookStack</span>'
 
-      - type: word
-        part: header
-        words:
-          - 'Set-Cookie: bookstack_session'
+  - type: word
+    part: header
+    words:
+    - 'Set-Cookie: bookstack_session'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?:app\.js|(?:print\-)?styles\.css)\?version=([\w\.\-]+)["'']>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?:app\.js|(?:print\-)?styles\.css)\?version=([\w\.\-]+)["'']>'
 # digest: 490a0046304402206919123d944fe7eb1346dc2821544e60c8624a243aa08233eecbd9ecced91948022036a37ec8eadc2e7704947e180906b8d6506d8b794c79a845e838f6b5c7024358:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Bimpos User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Bimpos user name information check was conducted.
+  description: This system is exposing Bimpos user names. This information could be used by attackers to target accounts or individuals. The IT team should review and restrict public access to user names.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://ask.bimpos.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://ask.bimpos.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>User "
+  - type: word
+    part: body
+    words:
+    - "<title>User "
 # digest: 4a0a00473045022100b74ccf0961d530de88dbc957dc1b01059391433f307498dcf897b5aff3d7043802204b6e78a9f95ef54566f02dbeadfa27b2059b415df07a7eef4ec04bb786cbc524:922c64590222798bb761d5b6d8e72950

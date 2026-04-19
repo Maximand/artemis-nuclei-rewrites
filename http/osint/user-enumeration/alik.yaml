@@ -4,7 +4,7 @@ info:
   name: Alik User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Alik user name information check was conducted.
+  description: Publicly available user names or profile information related to 'Alik' were detected. This data can be used for social engineering or targeted attacks. The IT team should review and restrict public exposure of user data on this platform.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.alik.cz/u/{{user}}"
+- method: GET
+  path:
+  - "https://www.alik.cz/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Vizitka – Alík.cz</title>"
+  - type: word
+    part: body
+    words:
+    - "Vizitka – Alík.cz</title>"
 # digest: 4a0a0047304502204e888fa756bb2e39cdad5ae490bd5d2c5405580ed1a86403251cb45ad0964b87022100ef807d4926620cdf5e6b42ec617556fa5499dcff237b8752fd64051f78f4d2ab:922c64590222798bb761d5b6d8e72950

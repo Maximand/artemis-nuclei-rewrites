@@ -4,7 +4,7 @@ info:
   name: RSA Self-Service Login Panel - Detect
   author: PR3R00T
   severity: info
-  description: RSA Self-Service login panel was detected.
+  description: An RSA Self-Service login panel is accessible. This panel allows users to manage their RSA credentials. Its presence should be documented for asset inventory. The IT team should confirm its intended exposure and security.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,22 +13,22 @@ info:
   tags: panel,rsa,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/console-selfservice/SelfService.do"
+- method: GET
+  path:
+  - "{{BaseURL}}/console-selfservice/SelfService.do"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Self-Service Console"
-          - "RSA"
-          - "AM_Self_Service_Console"
-          - "console-selfservice"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Self-Service Console"
+    - "RSA"
+    - "AM_Self_Service_Console"
+    - "console-selfservice"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022055799eb6d188d576a4e7d93c36221ba48dba8508d627c0617573252d76f10eec02210081e95edba2c2f27b14f93a7a911ac76b8f7bf1fa2903dc5abe194cbc8347169e:922c64590222798bb761d5b6d8e72950

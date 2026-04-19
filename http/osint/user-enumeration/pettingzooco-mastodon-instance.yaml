@@ -4,7 +4,7 @@ info:
   name: Pettingzoo.co (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pettingzoo.co (Mastodon Instance) user name information check was conducted.
+  description: This finding indicates that user names associated with the Pettingzoo.co Mastodon instance are publicly discoverable. This information, while often public, could be used for social engineering or targeted phishing. Organizations should review their public information footprint.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://pettingzoo.co/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://pettingzoo.co/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4b0a00483046022100be9eba962ac17a351b6528aefac434c54d2b402131fa6f8c371fc668781b0d2e022100a2f11940b9099bed78587b842ebf82deea3526fceca62a3c503ed52a2d55e938:922c64590222798bb761d5b6d8e72950

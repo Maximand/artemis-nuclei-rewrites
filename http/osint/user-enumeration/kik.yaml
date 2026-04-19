@@ -4,7 +4,7 @@ info:
   name: Kik User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Kik user name information check was conducted.
+  description: A Kik username associated with your organization was found. This public information could be used for social engineering or targeted attacks. Your IT team should review this finding to assess potential risks and consider internal social media policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://ws2.kik.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://ws2.kik.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "firstName"
+  - type: word
+    part: body
+    words:
+    - "firstName"
 # digest: 4a0a0047304502200209bfb87a6ed92b007ce2dead17419ef106189dad97ba99cdd87bba87f23244022100933904c43bbc9eec7cac7d50d915caa705cebf747ea70799f8d13bb84f926e20:922c64590222798bb761d5b6d8e72950

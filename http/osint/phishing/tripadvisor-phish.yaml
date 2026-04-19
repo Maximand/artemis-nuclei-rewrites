@@ -4,32 +4,32 @@ info:
   name: TripAdvisor phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A TripAdvisor phishing website was detected
+  description: |-
+    A website mimicking TripAdvisor was detected. Such sites can trick staff or partners into revealing sensitive information, posing a security risk. The IT team should investigate this finding and consider blocking access.
   reference:
-    - https://tripadvisor.com
+  - https://tripadvisor.com
   metadata:
     max-request: 1
   tags: phishing,tripadvisor,travel,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "tripadvisor.com"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "tripadvisor.com"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"tripadvisor.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"tripadvisor.com")'
 # digest: 4b0a00483046022100ee9d2778248bb1c3073d5b4ad571bbcf7c3350fbfee19751e6986f139351e37602210098c73c5da576fc34065d9557f091cb226a094d59517ac6d7c2c44fcca9f9a094:922c64590222798bb761d5b6d8e72950

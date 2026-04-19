@@ -4,33 +4,33 @@ info:
   name: YouTube Music phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A YouTube Music phishing website was detected
+  description: |-
+    A phishing website mimicking YouTube Music was identified. This site could trick users into revealing personal information, posing a risk to employee accounts. The IT team should inform staff about this external threat and consider blocking access.
   reference:
-    - https://music.youtube.com
+  - https://music.youtube.com
   metadata:
     max-request: 1
   tags: phishing,youtube-music,streaming,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Your browser is deprecated. Please upgrade."
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Your browser is deprecated. Please upgrade."
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"music.youtube.com")'
-          - '!contains(host,"youtube.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"music.youtube.com")'
+    - '!contains(host,"youtube.com")'
 # digest: 490a004630440220066b54627beff231109514b63b646d6c9c858a42789fe2a729a47d4f66d8f2a60220658f52ca8e054a740c38e43f532368bc11095f383c2b6e88d88dbdcbcb4d095a:922c64590222798bb761d5b6d8e72950

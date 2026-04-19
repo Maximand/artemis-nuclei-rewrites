@@ -4,39 +4,39 @@ info:
   name: Detect Darkstat Reports
   author: geeknik
   severity: high
-  description: Darkstat captures network traffic, calculates statistics about usage, and serves reports over HTTP
+  description: Darkstat, a network monitoring tool, is openly accessible. This exposes sensitive network traffic statistics, potentially revealing internal system details. The IT team should review and restrict access or disable this service.
   reference:
-    - https://unix4lyfe.org/darkstat/
+  - https://unix4lyfe.org/darkstat/
   metadata:
     max-request: 2
   tags: darkstat,logs,exposure,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/darkstat/"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/darkstat/"
 
     # FYI, the default port for darkstat is 666
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: header
-        regex:
-          - "[Ss]erver: darkstat.*"
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    regex:
+    - "[Ss]erver: darkstat.*"
 
-      - type: word
-        part: body
-        words:
-          - "darkstat"
-          - "<title>Graphs"
-          - "Measuring for"
-          - "hosts</a>"
-        condition: and
+  - type: word
+    part: body
+    words:
+    - "darkstat"
+    - "<title>Graphs"
+    - "Measuring for"
+    - "hosts</a>"
+    condition: and
 
-    extractors:
-      - type: kval
-        part: header
-        kval:
-          - server
+  extractors:
+  - type: kval
+    part: header
+    kval:
+    - server
 # digest: 4a0a0047304502203d688097e86c9681abd48be9f13021e547662be81c58f73d9d0e3c953f86b2be022100f81d268bbf0ae2f4006db0ea115f57f14c0b43d08be7ba4121b50c6164b12554:922c64590222798bb761d5b6d8e72950

@@ -7,42 +7,43 @@ info:
   metadata:
     max-request: 4
     shodan-query:
-      - http.component:"drupal"
-      - cpe:"cpe:2.3:a:drupal:drupal"
+    - http.component:"drupal"
+    - cpe:"cpe:2.3:a:drupal:drupal"
     product: drupal
     vendor: drupal
   tags: drupal,misconfig,vuln
 
+  description: Your Drupal website allows attackers to discover valid usernames. This makes it easier for them to guess passwords and gain unauthorized access. The IT team should review and adjust Drupal settings to prevent user enumeration.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin/views/ajax/autocomplete/user/a"
-      - "{{BaseURL}}/views/ajax/autocomplete/user/a"
-      - "{{BaseURL}}/?q=admin/views/ajax/autocomplete/user/a"
-      - "{{BaseURL}}/?q=views/ajax/autocomplete/user/a"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin/views/ajax/autocomplete/user/a"
+  - "{{BaseURL}}/views/ajax/autocomplete/user/a"
+  - "{{BaseURL}}/?q=admin/views/ajax/autocomplete/user/a"
+  - "{{BaseURL}}/?q=views/ajax/autocomplete/user/a"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '":"a.'
-          - '":"A.'
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '":"a.'
+    - '":"A.'
+    part: body
 
-      - type: word
-        words:
-          - "application/json"
-        part: header
+  - type: word
+    words:
+    - "application/json"
+    part: header
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - '"[\w \-\_\@\.]+\"'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - '"[\w \-\_\@\.]+\"'
 # digest: 490a0046304402206d8ed777f96c02f13da44e197913827d5f9d0a44befe2001b5cbb1aaa0113f7c02204a957bf6db3549da1115846c1894b4af253de1089080417ea3bccfff23afcba6:922c64590222798bb761d5b6d8e72950

@@ -3,14 +3,14 @@ info:
   name: Unrestricted NACL Outbound Traffic
   author: princechaddha
   severity: medium
-  description: |
-    Checks for Amazon VPC NACLs allowing outbound traffic to all ports, recommending restriction to necessary ports only.
+  description: |-
+    Your cloud network's outbound traffic is unrestricted by Network Access Control Lists (NACLs). This broad access increases the risk of data leaving your systems without authorization. Your IT team or cloud administrator should restrict outbound NACL rules to only essential ports and destinations.
   impact: |
     Potential for data exfiltration or unauthorized access if outbound traffic is not properly restricted.
   remediation: |
     Modify NACL outbound rules to limit traffic to only the ports required for legitimate business needs.
   reference:
-    - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
   metadata:
     max-request: 2
   tags: cloud,devops,aws,amazon,vpc,aws-cloud-config
@@ -26,39 +26,39 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aws ec2 describe-network-acls --region $region --query 'NetworkAcls[*].NetworkAclId' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    aws ec2 describe-network-acls --region $region --query 'NetworkAcls[*].NetworkAclId' --output json
 
-    extractors:
-      - type: json
-        name: nacls
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: nacls
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-         aws ec2 describe-network-acls --region $region --network-acl-ids $naclid --query 'NetworkAcls[*].Entries[?(RuleAction==`allow`) && (Egress==`true`)] | []'
+- engine:
+  - sh
+  - bash
+  source: |
+    aws ec2 describe-network-acls --region $region --network-acl-ids $naclid --query 'NetworkAcls[*].Entries[?(RuleAction==`allow`) && (Egress==`true`)] | []'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "allow"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "allow"
+    condition: and
 
-      - type: word
-        words:
-          - "PortRange"
-        negative: true
+  - type: word
+    words:
+    - "PortRange"
+    negative: true
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Access to the VPC subnets associated with your NACL " + naclid + " is not restricted."'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"Access to the VPC subnets associated with your NACL " + naclid + " is not restricted."'
 # digest: 4b0a00483046022100ce482b003459f45bc6149998a48727c1dd29cf9783b3f357d98d64f04feb0440022100fe8cced5276dcc12d9a34f7b07db1adcd9a17398b40c7eba359ea07905738165:922c64590222798bb761d5b6d8e72950

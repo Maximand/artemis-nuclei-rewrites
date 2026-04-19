@@ -4,9 +4,9 @@ info:
   name: DEOS OPENview Admin Panel Unauthenticated Access
   author: sullo
   severity: high
-  description: The DEOS OPENview administrative panel is accessible without authentication.
+  description: The DEOS OPENview administrative panel is openly accessible without requiring a login. This allows unauthorized individuals to view or alter critical system settings. The IT team should immediately implement strong authentication for this panel.
   reference:
-    - https://www.deos-ag.com/
+  - https://www.deos-ag.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
     cvss-score: 8.6
@@ -16,18 +16,18 @@ info:
   tags: openview,disclosure,panel,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/client/index.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/client/index.html"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - '<title>OPENview</title>'
+  - type: word
+    part: body
+    words:
+    - '<title>OPENview</title>'
 # digest: 4b0a00483046022100d83af0d15d680b14ab62853e1d2e01e122b323f0e08f2d83f9c8db87fb884295022100c8e388282d38327d490e7e9d3f6d573c9da3b32238cfb82b2d606f633f878f64:922c64590222798bb761d5b6d8e72950

@@ -13,14 +13,15 @@ info:
     shodan-query: http.title:"Powered By Jetty"
   tags: tech,jetty,discovery
 
+  description: A default Jetty server page is visible. This indicates the server may not be fully configured or hardened, potentially exposing system information. The IT team should review and secure this server.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - "<TITLE>Powered By Jetty</TITLE>"
-        part: body
+  matchers:
+  - type: word
+    words:
+    - "<TITLE>Powered By Jetty</TITLE>"
+    part: body
 # digest: 4b0a004830460221009f2effa2aa9e0ad55bdd1bdb07f6bca277474d9d596fc382f0484e85086af5ff022100969744161079d1b103cdb77fc783cb9b729e7b6d1edfc2987a779884200de234:922c64590222798bb761d5b6d8e72950

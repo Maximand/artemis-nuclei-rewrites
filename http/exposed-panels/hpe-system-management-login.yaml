@@ -4,7 +4,7 @@ info:
   name: Hewlett Packard Enterprise System Management Login Panel - Detect
   author: divya_mudgal
   severity: info
-  description: Hewlett Packard Enterprise System Management login page was detected.
+  description: An HPE System Management login page was found. This indicates a management interface is publicly accessible, which could be targeted by attackers. The IT team should confirm if this exposure is intended and adequately secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,22 +13,22 @@ info:
   tags: hpe,tech,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/cpqlogin.htm"
+- method: GET
+  path:
+  - "{{BaseURL}}/cpqlogin.htm"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        condition: and
-        part: body
-        words:
-          - "HPE System Management Homepage"
-          - "/proxy/ssllogin"
+  matchers-condition: and
+  matchers:
+  - type: word
+    condition: and
+    part: body
+    words:
+    - "HPE System Management Homepage"
+    - "/proxy/ssllogin"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "HPE System Management Homepage v([0-9-.]*)"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "HPE System Management Homepage v([0-9-.]*)"
 # digest: 4a0a00473045022071d16e772eec01b68df5b7157adf8d375c58db361900e558d3303bbdcd72c6a6022100b091f6ec73b9909b69296a7c038bd1326822ca544c5ebc851b1c82c87c971fee:922c64590222798bb761d5b6d8e72950

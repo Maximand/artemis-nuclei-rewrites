@@ -4,10 +4,10 @@ info:
   name: Vercel Config File - File Disclosure
   author: DhiyaneshDk
   severity: low
-  description: |
-    Vercel Config file is exposed.
+  description: |-
+    A Vercel configuration file is publicly accessible, which could expose sensitive application setup details. This increases the risk of unauthorized access or misuse. The IT team should review and restrict access to this file.
   reference:
-    - https://vercel.com/docs/project-configuration
+  - https://vercel.com/docs/project-configuration
   metadata:
     verified: true
     max-request: 1
@@ -15,23 +15,23 @@ info:
   tags: exposure,files,vercel,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/vercel.json'
+- method: GET
+  path:
+  - '{{BaseURL}}/vercel.json'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"builds": ['
-          - '"routes": ['
-          - '"use": "@vercel'
-        condition: and
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"builds": ['
+    - '"routes": ['
+    - '"use": "@vercel'
+    condition: and
+    case-insensitive: true
 
-      - type: word
-        part: content_type
-        words:
-          - 'application/json'
+  - type: word
+    part: content_type
+    words:
+    - 'application/json'
 # digest: 4a0a00473045022100cc20b118d76edf90206a4ad572895f15af43cc72a5f03056411cdcbd85fcdeb102206448b3d93ea06a1b0e4f1829609aabd42aae1aea79f3b1070c37321267c2013b:922c64590222798bb761d5b6d8e72950

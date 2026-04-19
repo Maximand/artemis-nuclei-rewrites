@@ -4,7 +4,7 @@ info:
   name: HP BladeSystem Onboard Administrator Panel - Detector
   author: pussycat0x
   severity: info
-  description: HPBladeSystem Onboard Administrator panel was detected.
+  description: An HP BladeSystem Onboard Administrator panel, which manages critical server hardware, was detected. Its exposure means this vital system could be targeted. The IT team should verify its necessity and ensure it is securely protected with strong access controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -15,17 +15,17 @@ info:
   tags: panel,hp,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>HP BladeSystem Onboard Administrator</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>HP BladeSystem Onboard Administrator</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502206f66242ab2ab23b18d8f8f9923e45640e3e75205e2069153a18702b5627af8d5022100e912c4e79bb625f937c4ba69f4a3226ad1bf9edc6b9004486cb8a422fa1203d7:922c64590222798bb761d5b6d8e72950

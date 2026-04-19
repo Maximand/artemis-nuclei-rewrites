@@ -4,7 +4,7 @@ info:
   name: Youpic User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Youpic user name information check was conducted.
+  description: It's possible to determine if a specific username is registered on the Youpic platform. This information could be used for targeted phishing or social engineering against individuals. The IT team should be aware of this public data and advise staff on online privacy.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://youpic.com/photographer/{{user}}"
+- method: GET
+  path:
+  - "https://youpic.com/photographer/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- Photographer - YouPic"
+  - type: word
+    part: body
+    words:
+    - "- Photographer - YouPic"
 # digest: 4a0a00473045022075dab57257237aa9a2b02f7888dde622721ffd92e42884abe613b6b196beffee022100cdf5c362e43411864dce98eb53efc6bbf27184cf5c067c0fd526ccfb071e2470:922c64590222798bb761d5b6d8e72950

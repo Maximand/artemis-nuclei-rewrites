@@ -4,10 +4,10 @@ info:
   name: Cassia Bluetooth Gateway Panel - Detect
   author: DhiyaneshDk
   severity: info
-  description: |
-    Cassia Bluetooth Gateway Management Platform login page was discovered.
+  description: |-
+    A login page for a Cassia Bluetooth Gateway Management Platform was found. This interface could be a target for unauthorized access if not properly secured. The IT team should review its purpose and ensure appropriate access controls are in place.
   reference:
-    - https://www.cassianetworks.com/products/x1000-outdoor-bluetooth-router/
+  - https://www.cassianetworks.com/products/x1000-outdoor-bluetooth-router/
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: cassia,gateway,login,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/cassia/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/cassia/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Cassia Bluetooth Gateway Management Platform"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Cassia Bluetooth Gateway Management Platform"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a004830460221008970508c2de89ef617cd3cb5a87e211576e6903026670089d6059532f6d24d96022100b37db5ff7a7c009c0a3cc940ec2878113ca6c721e471f842379f22dcc39efa22:922c64590222798bb761d5b6d8e72950

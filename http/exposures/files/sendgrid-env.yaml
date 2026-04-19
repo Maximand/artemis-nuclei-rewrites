@@ -4,7 +4,7 @@ info:
   name: SendGrid Env File Exposure
   author: DhiyaneshDk
   severity: medium
-  description: SendGrid file is exposed containing environment variables.
+  description: A SendGrid configuration file, potentially containing sensitive environment variables like API keys, is publicly exposed. This could allow unauthorized access to email services. The IT team should review and restrict access to this file.
   classification:
     cpe: cpe:2.3:a:sendgrid:sendgrid:*:*:*:*:wordpress:*:*:*
   metadata:
@@ -16,19 +16,19 @@ info:
   tags: exposure,sendgrid,key,api,files,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/sendgrid.env"
+- method: GET
+  path:
+  - "{{BaseURL}}/sendgrid.env"
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - 'SG\.[a-zA-Z0-9-_]{22}\.[a-zA-Z0-9_-]{43}'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - 'SG\.[a-zA-Z0-9-_]{22}\.[a-zA-Z0-9_-]{43}'
 
-      - type: status
-        status:
-          - 429
-        negative: true
+  - type: status
+    status:
+    - 429
+    negative: true
 # digest: 490a00463044022036cc80e7d4c95b13513271ed60e4f3c99703a106aed68c57fb5d8b5c3ed23da10220285eef9376da83e5bee96bd8fcd04cadce21e305d82bebfcc977b402fbc5bd3d:922c64590222798bb761d5b6d8e72950

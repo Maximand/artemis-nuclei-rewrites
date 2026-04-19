@@ -4,9 +4,9 @@ info:
   name: Apache Spark Panel - Detect
   author: righettod
   severity: info
-  description: Apache Spark panel was detected.
+  description: An Apache Spark panel is accessible. This could expose operational data or system configurations, providing information useful for potential attackers. The IT team should review its accessibility and restrict it if not required.
   reference:
-    - https://www.hypeinnovation.com
+  - https://www.hypeinnovation.com
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,28 +17,28 @@ info:
     vendor: apache
     product: spark
     shodan-query:
-      - html:"/apps/IMT/Html/"
-      - http.html:"/apps/imt/html/"
-      - http.title:"spark master at"
+    - html:"/apps/IMT/Html/"
+    - http.html:"/apps/imt/html/"
+    - http.title:"spark master at"
     fofa-query:
-      - title="spark master at"
-      - body="/apps/imt/html/"
+    - title="spark master at"
+    - body="/apps/imt/html/"
     google-query: intitle:"spark master at"
   tags: panel,spark,apache,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "url=servlet/hype"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "url=servlet/hype"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100fe25d0b9e2aaaeaff9f406fc8c372b9311bffcaf399fcb492d922458b369ff83022063beda426dac5be369c8f1b4f5177ace5e12983b16be2e080fe147cfb1111263:922c64590222798bb761d5b6d8e72950

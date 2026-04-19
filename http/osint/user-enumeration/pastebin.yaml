@@ -4,7 +4,7 @@ info:
   name: Pastebin User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pastebin user name information check was conducted.
+  description: This finding indicates that user names associated with your organization may be publicly available on Pastebin. This information could be used by attackers to target accounts. The IT team should review these findings to assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://pastebin.com/u/{{user}}"
+- method: GET
+  path:
+  - "https://pastebin.com/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "'s Pastebin"
+  - type: word
+    part: body
+    words:
+    - "'s Pastebin"
 # digest: 490a0046304402202d4e78f5deeee3aed14232cafe1c4ccfef64a219d9b84469592b47260feafd38022028a249faad886405e74d989a22bc7d78278ec253a81107cc1fd26c6ca20a1117:922c64590222798bb761d5b6d8e72950

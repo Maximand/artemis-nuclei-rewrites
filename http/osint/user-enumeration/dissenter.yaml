@@ -4,7 +4,7 @@ info:
   name: Dissenter User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Dissenter user name information check was conducted.
+  description: Publicly available Dissenter user names were found. This information could be used for targeted attacks like phishing. The IT team should review staff usage of this platform and associated privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://dissenter.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://dissenter.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Dissenter | The Comment Section of the Internet"
+  - type: word
+    part: body
+    words:
+    - "Dissenter | The Comment Section of the Internet"
 # digest: 4b0a00483046022100e280592fa1aabc3107ec2c053637f9e5ce46be5ae5cde3070651db33c8cf6dbe022100fea9863d584d84cce679f5f65fc764a93833c724c83c1a0b6d86db8d800a6eb1:922c64590222798bb761d5b6d8e72950

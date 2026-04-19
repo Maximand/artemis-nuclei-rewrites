@@ -5,7 +5,7 @@ info:
   author: DhiyaneshDk
   severity: unknown
   reference:
-    - https://github.com/graphql/graphql-playground
+  - https://github.com/graphql/graphql-playground
   classification:
     cpe: cpe:2.3:a:graphql:playground:*:*:*:*:node.js:*:*:*
   metadata:
@@ -16,24 +16,25 @@ info:
     shodan-query: title:"GraphQL Playground"
   tags: misconfig,graphql,vuln
 
+  description: A GraphQL Playground interface is publicly accessible. This interface can expose details about your system's data and functionality, increasing the risk of unauthorized access or data retrieval. The IT team should review and restrict access to this interface.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>GraphQL playground</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>GraphQL playground</title>'
 
-      - type: word
-        part: header
-        words:
-          - text/html
+  - type: word
+    part: header
+    words:
+    - text/html
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100d82950a859ca8847bddf45a76f6550a340a4ec037e44e996d1ee32ef1c427308022014a59b7957bc312677630bba2589b73499072f582cf8d026e554f61b5e96c818:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: Nsenter - Privilege Escalation
   author: daffainfo
   severity: high
-  description: |
-    nsenter is a command-line utility in Linux that allows a user to enter into an existing namespace. It is commonly used for troubleshooting and managing namespaces in containerized environments. By using nsenter, users can enter into a specific namespace and execute commands within that namespace, which can be helpful for various system administration tasks.
+  description: |-
+    The `nsenter` utility, if improperly configured, could allow an attacker to gain higher system privileges. This increases the risk of unauthorized access to critical systems. The IT team should review `nsenter` permissions and usage.
   reference:
-    - https://gtfobins.github.io/gtfobins/nsenter/
+  - https://gtfobins.github.io/gtfobins/nsenter/
   metadata:
     verified: true
     max-request: 3
@@ -15,35 +15,35 @@ info:
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    whoami
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      nsenter whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    nsenter whoami
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      sudo nsenter whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    sudo nsenter whoami
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: code_1_response
-        words:
-          - "root"
-        negative: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: code_1_response
+    words:
+    - "root"
+    negative: true
 
-      - type: dsl
-        dsl:
-          - 'contains(code_2_response, "root")'
-          - 'contains(code_3_response, "root")'
-        condition: or
+  - type: dsl
+    dsl:
+    - 'contains(code_2_response, "root")'
+    - 'contains(code_3_response, "root")'
+    condition: or
 # digest: 4a0a00473045022100b0fe9d2b38f98694097fd9a21fa5aae8da82af52cc5a08356271f513be48911b02200456e2a5eb63cf7eedb23f5dfdb2a2f451e385fe94a657b9c7dc1a0851ae8b61:922c64590222798bb761d5b6d8e72950

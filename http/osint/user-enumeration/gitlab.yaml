@@ -4,7 +4,7 @@ info:
   name: GitLab User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: GitLab user name information check was conducted.
+  description: GitLab usernames are publicly accessible. This information could aid attackers in targeted phishing or brute-force attempts. The IT team should review user profile visibility and restrict access where appropriate.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://gitlab.com/{{user}}"
+- method: GET
+  path:
+  - "https://gitlab.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Member since"
+  - type: word
+    part: body
+    words:
+    - "Member since"
 # digest: 4a0a00473045022100b21c4b5bfc97b209660111aa0b1e046f2c6c95c1dd984504288f78c4a526f1d302203dd8e7c089854bf659aa47ee4865e044d714596c776b06e8c5b81abd30ba1134:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Ello.co User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Ello.co user name information check was conducted.
+  description: A specific username associated with your organization was found on Ello.co. This public information could be used by external parties for social engineering. The IT team or HR should review this to understand potential public data exposure for personnel.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://ello.co/{{user}}"
+- method: GET
+  path:
+  - "https://ello.co/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Ello"
+  - type: word
+    part: body
+    words:
+    - "| Ello"
 # digest: 4b0a00483046022100aa2288930c14f378aea7713512d3739b0c87846d22fa22c2a2bd5528dffb95f3022100fdc9538c6c3832803a88c9a345d894990c958a673def621bcc8783579daee655:922c64590222798bb761d5b6d8e72950

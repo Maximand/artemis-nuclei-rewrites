@@ -4,7 +4,7 @@ info:
   name: Bsky User Name Information - Detect
   author: gl0bal01
   severity: info
-  description: Bsky user name information check was conducted.
+  description: A Bsky social media account using a specific username was found. This public information is relevant for open-source intelligence (OSINT) gathering. The IT or security team should review this to understand the organization's public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,20 +17,20 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://bsky.app/profile/{{user}}.bsky.social"
+- method: GET
+  path:
+  - "https://bsky.app/profile/{{user}}.bsky.social"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "@{{user}}.bsky.social"
-          - "bsky_profile_summary"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "@{{user}}.bsky.social"
+    - "bsky_profile_summary"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100b0fac7423c71996ee7b4643d8cf44d10da88087b32bdd2d177283419e3c9c50d022100c1cdf95960934a5168f079b1b6e86f355cc258ea88fcf3ce574f6beb2da18cdb:922c64590222798bb761d5b6d8e72950

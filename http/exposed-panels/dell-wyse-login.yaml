@@ -4,9 +4,9 @@ info:
   name: Dell Wyse Management Suite Login Panel - Detect
   author: gy741
   severity: info
-  description: Dell Wyse Management Suite login panel was detected.
+  description: A Dell Wyse Management Suite login panel was found. This panel manages critical devices, and its public exposure could attract attackers. The IT team should confirm if this access is intended and ensure robust security measures protect it.
   reference:
-    - https://research.nccgroup.com/2021/07/06/technical-advisory-arbitrary-file-read-in-dell-wyse-management-suite-cve-2021-21586-cve-2021-21587/
+  - https://research.nccgroup.com/2021/07/06/technical-advisory-arbitrary-file-read-in-dell-wyse-management-suite-cve-2021-21586-cve-2021-21587/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,17 +18,17 @@ info:
   tags: panel,dell,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/ccm-web/'
+- method: GET
+  path:
+  - '{{BaseURL}}/ccm-web/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>Wyse Management Suite</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>Wyse Management Suite</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207240f42775d93c2acccc8d009485e3e5f0e360b4398df39449ec0470c72159f6022100a1a25af49ed02dc229b5d3229f3e7fec5887b8f4193c4a684defce2e83c30d84:922c64590222798bb761d5b6d8e72950

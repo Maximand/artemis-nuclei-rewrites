@@ -13,29 +13,30 @@ info:
     fofa-query: icon_hash=999357577
   tags: tech,hikvision,discovery
 
+  description: A Hikvision device has been identified on the network. Knowing all connected assets is vital for comprehensive security and inventory management. The IT team should ensure this device is properly documented and secured according to organizational policies.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/favicon.ico"
-      - "{{BaseURL}}/doc/page/login.asp"
+- method: GET
+  path:
+  - "{{BaseURL}}/favicon.ico"
+  - "{{BaseURL}}/doc/page/login.asp"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Hikvision Digital Technology"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Hikvision Digital Technology"
 
-      - type: word
-        name: server
-        part: header
-        words:
-          - "Hikvision-Webs"
+  - type: word
+    name: server
+    part: header
+    words:
+    - "Hikvision-Webs"
 
-      - type: dsl
-        name: favicon
-        dsl:
-          - "'999357577' == mmh3(base64_py(body))"
+  - type: dsl
+    name: favicon
+    dsl:
+    - "'999357577' == mmh3(base64_py(body))"
 # digest: 4a0a0047304502203ff89b1fbea47d2a0f8dd0a1e53b96e5223c31818a5e2e50fea3e9d9703f94ec022100c5035847976bf8dc4471196d8937439678506012619bd9a1299513b6f1a13cba:922c64590222798bb761d5b6d8e72950

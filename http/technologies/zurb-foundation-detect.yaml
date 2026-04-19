@@ -4,10 +4,10 @@ info:
   name: ZURB Foundation Framework - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detects the presence of ZURB Foundation, a responsive front-end framework.
+  description: |-
+    The website uses the ZURB Foundation front-end framework. This information helps the IT team maintain an accurate inventory of technologies and understand the system's architecture.
   reference:
-    - https://get.foundation/
+  - https://get.foundation/
   metadata:
     verified: true
     max-request: 1
@@ -15,13 +15,13 @@ info:
   tags: tech,discovery,zurb
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - '(?i)foundation(?:\.min)?\.(?:css|js)'
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - '(?i)foundation(?:\.min)?\.(?:css|js)'
 # digest: 4a0a0047304502210094d0f46a19e5ade836c5bd1d0e90d9617fde679b5993931b928f4c8bf7fcc57702200e3c249dc903fe7daa12f3eb66dad9b643b4a9abc6dd66096025520614af8ac2:922c64590222798bb761d5b6d8e72950

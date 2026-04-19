@@ -4,7 +4,7 @@ info:
   name: Wowhead User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Wowhead user name information check was conducted.
+  description: Publicly available user information was identified on Wowhead. This data could be used by attackers for social engineering or to gather intelligence for targeted attacks. The IT team should review this OSINT finding to understand potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.wowhead.com/user={{user}}"
+- method: GET
+  path:
+  - "https://www.wowhead.com/user={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " Profile - Wowhead"
+  - type: word
+    part: body
+    words:
+    - " Profile - Wowhead"
 # digest: 4b0a00483046022100d336ba42f85f55426e3bfe0740716f9618310f05b27f4d7ea24352b9bcb88df8022100d35edc059e0ae8b36671502385ae5568391d0226e5d685165c0514e831f1692e:922c64590222798bb761d5b6d8e72950

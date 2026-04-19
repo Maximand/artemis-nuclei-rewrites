@@ -14,45 +14,46 @@ info:
     vendor: drupal
     product: drupal
     shodan-query:
-      - http.component:"drupal"
-      - cpe:"cpe:2.3:a:drupal:drupal"
+    - http.component:"drupal"
+    - cpe:"cpe:2.3:a:drupal:drupal"
   tags: tech,drupal,discovery
 
+  description: This system is running Drupal. Identifying software helps manage assets and understand potential security needs. The IT team should ensure this is documented for asset management and security planning.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/CHANGELOG.txt"
-      - "{{BaseURL}}/core/install.php"
-      - "{{BaseURL}}/user/login"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/CHANGELOG.txt"
+  - "{{BaseURL}}/core/install.php"
+  - "{{BaseURL}}/user/login"
 
-    stop-at-first-match: true
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Initial release'
-          - 'Drupal 1.0.0'
-        condition: and
+  stop-at-first-match: true
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Initial release'
+    - 'Drupal 1.0.0'
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - 'content="Drupal'
+  - type: word
+    part: body
+    words:
+    - 'content="Drupal'
 
-      - type: regex
-        part: header
-        regex:
-          - '(?i)x-drupal'
-          - "(?i)x-generator: drupal"
-        condition: or
+  - type: regex
+    part: header
+    regex:
+    - '(?i)x-drupal'
+    - "(?i)x-generator: drupal"
+    condition: or
 
-    extractors:
-      - type: regex
-        part: body
-        name: version_by_install
-        group: 1
-        regex:
-          - 'class="site-version">([0-9.x-]+)'
+  extractors:
+  - type: regex
+    part: body
+    name: version_by_install
+    group: 1
+    regex:
+    - 'class="site-version">([0-9.x-]+)'
 # digest: 490a0046304402205927c56cafbb79abdc06a86c50c7c5f1b4b0689092a6246051cd1e4782c71730022022fa1098b91271c0c548ef051b0a69aafdb986ff80563349c41685b462649291:922c64590222798bb761d5b6d8e72950

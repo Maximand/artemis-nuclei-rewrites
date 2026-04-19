@@ -4,7 +4,7 @@ info:
   name: Parse Dashboard Login Panel - Detect
   author: tess
   severity: info
-  description: Parse Dashboard login panel was detected.
+  description: A Parse Dashboard login panel was found. This administrative interface could be targeted by attackers. The IT team should review its public accessibility and ensure appropriate security controls are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,27 +15,27 @@ info:
     vendor: parseplatform
     product: parse-server
     shodan-query:
-      - title:"Parse Dashboard"
-      - http.title:"parse dashboard"
+    - title:"Parse Dashboard"
+    - http.title:"parse dashboard"
     fofa-query: title="parse dashboard"
     google-query: intitle:"parse dashboard"
   tags: panel,parse,exposure,parseplatform,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Parse Dashboard"
-          - "PARSE_DASHBOARD_PATH"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Parse Dashboard"
+    - "PARSE_DASHBOARD_PATH"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220012b22e3fc97a96fcdba7019589f81345c527cb333d4aef7135c624952f444ad02204b4689ab798a3486929fb30ddb72899a1ace74ab089728e0b4466f68a8205db9:922c64590222798bb761d5b6d8e72950

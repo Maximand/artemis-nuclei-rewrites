@@ -4,7 +4,7 @@ info:
   name: Twitch User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Twitch user name information check was conducted.
+  description: A Twitch username associated with the organization was found. Public online profiles can be used for social engineering or reconnaissance. Individuals should review their public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://twitchtracker.com/search?q={{user}}"
+- method: GET
+  path:
+  - "https://twitchtracker.com/search?q={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Found Exact Match"
+  - type: word
+    part: body
+    words:
+    - "Found Exact Match"
 # digest: 4a0a00473045022000d75f0e2f43337fc0e168fc61ea6ab165785df85cef38b8b70d895b56c79302022100cf8f33b8c9c90c77e6e040f9a14ac1e618662a2fbd2fff5cda54db94c3f1b44c:922c64590222798bb761d5b6d8e72950

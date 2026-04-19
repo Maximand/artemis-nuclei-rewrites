@@ -5,8 +5,8 @@ info:
   author: Ricardo Maia (Brainfork)
   severity: info
   reference:
-    - https://www.scriptcase.com.br
-    - https://www.scriptcase.net
+  - https://www.scriptcase.com.br
+  - https://www.scriptcase.net
   classification:
     cpe: cpe:2.3:a:scriptcase:scriptcase:*:*:*:*:*:*:*:*
   metadata:
@@ -17,32 +17,33 @@ info:
     shodan-query: title:"ScriptCase"
   tags: panel,scriptcase,discovery
 
+  description: A ScriptCase production login panel was found. This panel could be a target for unauthorized access, risking data exposure or system compromise. The IT team should review its public exposure and strengthen access controls.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/prod/lib/php/"
-      - "{{BaseURL}}/scriptcase/prod/lib/php/"
+- method: GET
+  path:
+  - "{{BaseURL}}/prod/lib/php/"
+  - "{{BaseURL}}/scriptcase/prod/lib/php/"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        regex:
-          - '(?i)(ScriptCase)'
-          - '(?i)(NetMake)'
-          - '(?i)(Login)'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: regex
+    regex:
+    - '(?i)(ScriptCase)'
+    - '(?i)(NetMake)'
+    - '(?i)(Login)'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        name: version
-        part: body
-        group: 2
-        regex:
-          - '(Vers&atilde;o|Version|Versão)\b.*\s(\d.*\d)'
+  extractors:
+  - type: regex
+    name: version
+    part: body
+    group: 2
+    regex:
+    - '(Vers&atilde;o|Version|Versão)\b.*\s(\d.*\d)'
 # digest: 490a0046304402205bef112a642c5544749ab96fb1fdd034a9c6a103c68aab3467202183af9a816e0220737458451907636c523024ec2ed6feae886c06f4cb2c24c3dc929cbb8bcc658a:922c64590222798bb761d5b6d8e72950

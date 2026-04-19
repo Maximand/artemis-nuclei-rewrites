@@ -4,7 +4,7 @@ info:
   name: Phabricator Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Phabricator login panel was detected.
+  description: A Phabricator login panel was found. This indicates the presence of a development and project management system, which could be a target for attackers. The IT team should ensure this system is properly secured and access is restricted.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -14,23 +14,23 @@ info:
     vendor: phacility
     product: phabricator
     shodan-query:
-      - html:"phabricator-standard-page"
-      - http.html:"phabricator-standard-page"
+    - html:"phabricator-standard-page"
+    - http.html:"phabricator-standard-page"
     fofa-query: body="phabricator-standard-page"
   tags: panel,phabricator,phacility,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/auth/login/'
+- method: GET
+  path:
+  - '{{BaseURL}}/auth/login/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'phabricator-standard-page'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'phabricator-standard-page'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502205bdf764abf6494eb5495bf829bfc985088dafcc4545ca0d216cf4a6d51eedb41022100d17a3f5b3e8a6cb0f841689dae86014cc0948ce6e6dda3581593879ff292dd81:922c64590222798bb761d5b6d8e72950

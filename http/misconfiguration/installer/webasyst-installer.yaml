@@ -4,7 +4,7 @@ info:
   name: Webasyst Installer Exposure
   author: ritikchaddha
   severity: high
-  description: Webasyst is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Webasyst installation page is publicly accessible. This could allow unauthorized users to reconfigure the system, risking data and security. The IT team should secure or remove this page.
   metadata:
     verified: true
     max-request: 1
@@ -12,18 +12,18 @@ info:
   tags: misconfig,webasyst,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Webasyst Installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Webasyst Installer'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502204104ceb19e998055bbd3153fe177530f040c637fae3e051080ee0d12a1f64261022100d93f62ad8de040af8e9e4e9cf491cca93e0317106cab0f57d13b9c78c4a9405b:922c64590222798bb761d5b6d8e72950

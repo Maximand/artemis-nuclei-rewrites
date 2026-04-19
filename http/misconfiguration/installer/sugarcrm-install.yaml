@@ -4,7 +4,7 @@ info:
   name: SugarCRM Exposed Installation
   author: ritikchaddha
   severity: high
-  description: SugarCRM is susceptible to the Installation page exposure due to misconfiguration.
+  description: The SugarCRM installation page is publicly accessible. This could allow unauthorized setup or compromise of the system, posing a significant security risk. The IT team should review and restrict access to this page.
   classification:
     cpe: cpe:2.3:a:sugarcrm:sugarcrm:*:*:*:*:*:*:*:*
   metadata:
@@ -16,18 +16,18 @@ info:
   tags: misconfig,sugar,sugarcrm,install,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/install.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Sugar Setup Wizard"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Sugar Setup Wizard"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502202d7056f691a08f348257863d1fa9f136e5d51485ed8f779d759e54725d42eb2c022100d7063d1fad38ade2de7171f6d323fa6423e887bf1e0f3d7445fe0de5bf550760:922c64590222798bb761d5b6d8e72950

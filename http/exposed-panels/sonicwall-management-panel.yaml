@@ -4,7 +4,7 @@ info:
   name: SonicWall Management Admin Login Panel - Detect
   author: PR3R00T
   severity: info
-  description: SonicWall Management admin login panel was detected.
+  description: A SonicWall management login panel was found. This sensitive interface, if not properly secured, could be targeted for unauthorized access. The IT team should review its accessibility and implement strong security controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,13 +16,13 @@ info:
   tags: panel,sonicwall,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/auth.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/auth.html"
 
-    matchers:
-      - type: word
-        words:
-          - "<title>SonicWall - Authentication</title>"
-          - "SonicWall Administrator"
+  matchers:
+  - type: word
+    words:
+    - "<title>SonicWall - Authentication</title>"
+    - "SonicWall Administrator"
 # digest: 4b0a0048304602210099938414dcc33500e009fed106c0a5b32fe49835cff26719a966f9d5d4a1bb58022100ff530d6269310b390df6d4b6926c471f9e8d09e40f904ee32bd381e52742db8a:922c64590222798bb761d5b6d8e72950

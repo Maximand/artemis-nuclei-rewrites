@@ -5,45 +5,46 @@ info:
   author: ricardomaia
   severity: info
   reference:
-    - https://wordpress.org/plugins/contact-form-7-honeypot/
+  - https://wordpress.org/plugins/contact-form-7-honeypot/
   metadata:
     plugin_namespace: contact-form-7-honeypot
     wpscan: https://wpscan.com/plugin/contact-form-7-honeypot
   tags: tech,wordpress,wp-plugin,top-200,discovery
 
+  description: This WordPress website uses the 'Honeypot and hCAPTCHA for Contact Form 7' plugin. This plugin helps protect forms from spam submissions, which is a positive security measure. No immediate action is required.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/contact-form-7-honeypot/readme.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/contact-form-7-honeypot/readme.txt"
 
-    payloads:
-      last_version: helpers/wordpress/plugins/contact-form-7-honeypot.txt
+  payloads:
+    last_version: helpers/wordpress/plugins/contact-form-7-honeypot.txt
 
-    extractors:
-      - type: regex
-        part: body
-        internal: true
-        name: internal_detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  extractors:
+  - type: regex
+    part: body
+    internal: true
+    name: internal_detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-      - type: regex
-        part: body
-        name: detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    name: detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        name: "outdated_version"
-        dsl:
-          - compare_versions(internal_detected_version, concat("< ", last_version))
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    name: "outdated_version"
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
 
-      - type: regex
-        part: body
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 # digest: 4b0a004830460221009e86438b6bf514550131dfb641904bedfb36f18251587cec1a28012f684a10eb022100e7abd6d0ab5f3e2a4fdb7ecf44ddb256c7e454974aae8fce9a575acfaaa88731:922c64590222798bb761d5b6d8e72950

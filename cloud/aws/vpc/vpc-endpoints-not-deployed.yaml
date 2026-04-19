@@ -3,14 +3,14 @@ info:
   name: VPC Endpoints Not Deployed
   author: princechaddha
   severity: medium
-  description: |
-    Ensures VPC endpoints are utilized for secure AWS service connectivity without needing an Internet Gateway, enhancing network security and efficiency.
+  description: |-
+    VPC endpoints are not configured. This means your systems might be connecting to AWS services over the public internet, increasing exposure. Your IT team should review and deploy VPC endpoints to ensure secure, private connections.
   impact: |
     Avoids data exposure and reduces bandwidth use by ensuring AWS traffic remains within the AWS network, without public IP requirements for EC2 instances.
   remediation: |
     Implement VPC endpoints for supported AWS services to secure and optimize connectivity within your VPC, minimizing external access risks.
   reference:
-    - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
   metadata:
     max-request: 2
   tags: cloud,devops,aws,amazon,vpc,aws-cloud-config
@@ -26,32 +26,32 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aws ec2 describe-vpcs --region $region --query 'Vpcs[*].VpcId' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    aws ec2 describe-vpcs --region $region --query 'Vpcs[*].VpcId' --output json
 
-    extractors:
-      - type: json
-        name: VpcId
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: VpcId
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-         aws ec2 describe-vpc-endpoints --region $region --filters Name=vpc-id,Values=$vpc --query 'VpcEndpoints[*].VpcEndpointId'
+- engine:
+  - sh
+  - bash
+  source: |
+    aws ec2 describe-vpc-endpoints --region $region --filters Name=vpc-id,Values=$vpc --query 'VpcEndpoints[*].VpcEndpointId'
 
-    matchers:
-      - type: word
-        words:
-          - "[]"
+  matchers:
+  - type: word
+    words:
+    - "[]"
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"VPC Endpoints Not Deployed in the VPC network " + vpc'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"VPC Endpoints Not Deployed in the VPC network " + vpc'
 # digest: 490a0046304402203edd538b4e37cb427dfca2c03d8187bdc1e32f6d9f1a31b46a354aceaadb5d1302203cd03dabc51041551d5f77ab984c38a578a3de71cb100ca85a60cb29f1fca583:922c64590222798bb761d5b6d8e72950

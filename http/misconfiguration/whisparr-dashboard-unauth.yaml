@@ -4,8 +4,8 @@ info:
   name: Whisparr Dashboard - Unauthenticated
   author: ProjectDiscoveryAI
   severity: medium
-  description: |
-    Exposure of Whisparr dashboard which can lead to sensitive information disclosure.
+  description: |-
+    A Whisparr dashboard is openly accessible without requiring a login. This allows unauthorized users to view sensitive application data. The IT team should implement authentication to restrict access.
   metadata:
     verified: true
     max-request: 1
@@ -13,27 +13,27 @@ info:
   tags: whisparr,dashboard,unauth,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Whisparr</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Whisparr</title>"
 
-      - type: word
-        part: body
-        words:
-          - "Login - Whisparr"
-        negative: true
+  - type: word
+    part: body
+    words:
+    - "Login - Whisparr"
+    negative: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022023c26cac4aaeb73b4891ac54e8095b6f7c38905fc6aa8d70cdfb4978d7d376de022100d8b067d1703f258d038a0e2095cd92481a0233490a230be3a62a20e215ee61f8:922c64590222798bb761d5b6d8e72950

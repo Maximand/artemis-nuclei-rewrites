@@ -4,7 +4,7 @@ info:
   name: Unauthenticated Mautic Upgrade.php Exposure
   author: huowuzhao
   severity: high
-  description: Upgrade.php page in Mautic is exposed.
+  description: The Mautic 'upgrade.php' page is publicly accessible. This exposure could allow unauthorized individuals to interfere with system updates or exploit vulnerabilities. The IT team should restrict access to this page.
   metadata:
     verified: true
     max-request: 1
@@ -12,25 +12,25 @@ info:
   tags: misconfig,unauth,mautic,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/upgrade.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/upgrade.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Upgrade Mautic'
-          - 'Click here to start upgrade'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Upgrade Mautic'
+    - 'Click here to start upgrade'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100afbe3592b366a4351beb49b3509c0e30227e33932a0258d881bdd06ef6e9ec68022100ee854e980a1958e704cd35fee24ed26e500916d037a08c7d565ad0d420151e27:922c64590222798bb761d5b6d8e72950

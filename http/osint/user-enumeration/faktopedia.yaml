@@ -4,7 +4,7 @@ info:
   name: Faktopedia User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Faktopedia user name information check was conducted.
+  description: User names associated with Faktopedia accounts are publicly accessible. This information could be used for targeted attacks like phishing. The IT team should assess the risk and restrict platform use if necessary.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://faktopedia.pl/user/{{user}}"
+- method: GET
+  path:
+  - "https://faktopedia.pl/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Zamieszcza fakty od:"
+  - type: word
+    part: body
+    words:
+    - "Zamieszcza fakty od:"
 # digest: 4a0a00473045022100fd33f1684177b7da736eb94d0a30296bc9d714c4730eca1c66654d94c769698102203056fd9af651bf27800779dd12bf491d0386fc9324f6c739de24b0356f31e180:922c64590222798bb761d5b6d8e72950

@@ -5,18 +5,19 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/returntocorp/semgrep-rules/blob/develop/generic/secrets/gitleaks/fastly-api-token.yaml
-    - https://github.com/returntocorp/semgrep-rules/blob/develop/generic/secrets/gitleaks/fastly-api-token.go
+  - https://github.com/returntocorp/semgrep-rules/blob/develop/generic/secrets/gitleaks/fastly-api-token.yaml
+  - https://github.com/returntocorp/semgrep-rules/blob/develop/generic/secrets/gitleaks/fastly-api-token.go
   metadata:
     verified: true
   tags: keys,file,fastly,token
+  description: A Fastly API token was found in a file. This token could allow unauthorized access to manage Fastly services, potentially disrupting website delivery or exposing configurations. The IT team should review the token's location and access, and consider rotating it.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - (?i)(?:fastly)(?:[0-9a-z\-_\t .]{0,20})(?:[\s|']|[\s|"]){0,3}(?:=|>|:=|\|\|:|<=|=>|:)(?:'|\"|\s|=|\x60){0,5}([a-z0-9=_\-]{32})(?:['|\"|\n|\r|\s|\x60|;]|$)
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - (?i)(?:fastly)(?:[0-9a-z\-_\t .]{0,20})(?:[\s|']|[\s|"]){0,3}(?:=|>|:=|\|\|:|<=|=>|:)(?:'|\"|\s|=|\x60){0,5}([a-z0-9=_\-]{32})(?:['|\"|\n|\r|\s|\x60|;]|$)
 # digest: 490a00463044022020ea99e28f8eba96ac4f09b9771dcddf1a0f5807d9ea4e2517de17db477c8e7302204b29dcf7f0ab700564bbce84a2b19bdb494d31a8771bd4ca21d84945a30e96f0:922c64590222798bb761d5b6d8e72950

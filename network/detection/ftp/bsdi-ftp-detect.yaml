@@ -3,7 +3,7 @@ info:
   name: BSDI FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: BSDI FTP service was detected.
+  description: A BSDI FTP service has been identified on your network. FTP often transmits data unencrypted and older versions may have known security weaknesses. Your IT team should review if this service is still needed and ensure it's securely configured or decommissioned.
   metadata:
     verified: true
     shodan-query: "FTP server (BSDI"
@@ -11,24 +11,24 @@ info:
   tags: network,ftp,bsdi,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "FTP server (BSDI"
+  matchers:
+  - type: word
+    words:
+    - "FTP server (BSDI"
 
-    extractors:
-      - type: regex
-        group: 1
-        name: version
-        regex:
-          - " Version ([0-9.A-Z]+)"
+  extractors:
+  - type: regex
+    group: 1
+    name: version
+    regex:
+    - " Version ([0-9.A-Z]+)"
 # digest: 490a004630440220325843be821c82e6c56258b01b9bd19db4ac11527589f876838cdbde31cccbd80220733c22f1f8afb1e7f71394ab89a5002e789e3e160eeb9d189c648e10c18119da:922c64590222798bb761d5b6d8e72950

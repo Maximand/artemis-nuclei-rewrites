@@ -4,7 +4,7 @@ info:
   name: AutoPlay Enabled for Removable Media
   author: princechaddha
   severity: medium
-  description: Checks if AutoPlay is enabled for removable media, which can automatically execute malicious software.
+  description: AutoPlay is enabled for removable media. This setting can automatically run programs from USB drives, increasing the risk of malware infection. The IT team should disable AutoPlay for removable devices.
   impact: |
     Enabling AutoPlay may allow the automatic execution of malware from external devices, increasing the attack surface.
   remediation: |
@@ -14,20 +14,20 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers' -Name 'DisableAutoplay'
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    Get-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers' -Name 'DisableAutoplay'
 
-    matchers:
-      - type: word
-        words:
-          - "DisableAutoplay : 0"
+  matchers:
+  - type: word
+    words:
+    - "DisableAutoplay : 0"
 # digest: 4a0a00473045022100947f6dea98ccb89cabb2f070d43377c6b37010ff0d726546ed164bb2f38b5cea022025d13b95c10e846ef4c0d02ca47d01d48d6fac5cb7beb41e6d46e33111e4c411:922c64590222798bb761d5b6d8e72950

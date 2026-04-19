@@ -4,7 +4,7 @@ info:
   name: Gitee User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Gitee user name information check was conducted.
+  description: This finding indicates that Gitee user names are publicly discoverable. This information could be used by attackers to target individuals with phishing or other social engineering attempts. The IT team should review Gitee privacy settings to limit public exposure of user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://gitee.com/{{user}}"
+- method: GET
+  path:
+  - "https://gitee.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Commits, issues, and pull requests will appear"
+  - type: word
+    part: body
+    words:
+    - "Commits, issues, and pull requests will appear"
 # digest: 4a0a00473045022100e7f153dc8bc9688d430b94164798c7399cfcd70dbeba03ba8780571a4dc3d26602200b30341ae69a82837a1b9f982b76cfd2728ff0657e6669f251c60b4caeb17880:922c64590222798bb761d5b6d8e72950

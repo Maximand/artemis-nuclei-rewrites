@@ -5,7 +5,7 @@ info:
   author: pdteam
   severity: info
   reference:
-    - https://github.com/IceWhaleTech/CasaOS
+  - https://github.com/IceWhaleTech/CasaOS
   classification:
     cpe: cpe:2.3:o:icewhale:casaos:*:*:*:*:*:*:*:*
   metadata:
@@ -16,19 +16,20 @@ info:
     fofa-query: body="/CasaOS-UI/public/index.html"
   tags: casaos,tech,oss,discovery
 
+  description: This system is running CasaOS, a home cloud operating system. Identifying all software helps manage IT assets and assess potential security implications. The IT team should be aware of this system's presence.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/v1/sys/debug"
+- method: GET
+  path:
+  - "{{BaseURL}}/v1/sys/debug"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - contains(to_lower(body), 'casaos version')
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(to_lower(body), 'casaos version')
 
-    extractors:
-      - type: regex
-        group: 1
-        regex:
-          - CasaOS Version:\s*([0-9.]+)
+  extractors:
+  - type: regex
+    group: 1
+    regex:
+    - CasaOS Version:\s*([0-9.]+)
 # digest: 4a0a0047304502206f4a679aa0d858d483b4424dca9418fb4e4b1f79a14c87f74f549cfbafa2feab0221009eb8994e029930abc6fad7a8325b680f23b86110cf12c4bd1fa1294970afb5db:922c64590222798bb761d5b6d8e72950

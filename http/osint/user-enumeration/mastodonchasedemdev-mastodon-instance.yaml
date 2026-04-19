@@ -4,7 +4,7 @@ info:
   name: Mastodon.chasedem.dev (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mastodon.chasedem.dev (Mastodon Instance) user name information check was conducted.
+  description: User names on this Mastodon instance are discoverable. This information could be used for targeted phishing or social engineering against staff. The IT team should review the instance's privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://mastodon.chasem.dev/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://mastodon.chasem.dev/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 490a00463044022068ac20112658aade6cc3974274b67f144f5d9829f26417011db6a3a3f0678c7f0220775e9768b50f7a8910231035b834cdc84a0c86c60aff8892d107efb0e7eb0ca2:922c64590222798bb761d5b6d8e72950

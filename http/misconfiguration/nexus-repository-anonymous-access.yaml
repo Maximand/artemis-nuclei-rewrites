@@ -4,11 +4,11 @@ info:
   name: Nexus Repository Manager - Anonymous Access Enabled
   author: 0x_Akoko
   severity: medium
-  description: |
-    Detected Nexus Repository Manager instance with anonymous access enabled, allowing unauthenticated users to list and browse repositories containing private artifacts including source code, packages, and Docker images.
+  description: |-
+    The Nexus Repository Manager allows anonymous users to view private artifacts like source code and packages. This exposes sensitive organizational data. The IT team should review and disable anonymous access to protect confidential information.
   reference:
-    - https://help.sonatype.com/en/anonymous-access.html
-    - https://help.sonatype.com/en/access-control.html
+  - https://help.sonatype.com/en/anonymous-access.html
+  - https://help.sonatype.com/en/access-control.html
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
     cvss-score: 6.5
@@ -21,21 +21,21 @@ info:
   tags: misconfig,nexus,sonatype,exposure,unauth
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/service/rest/v1/repositories"
+- method: GET
+  path:
+  - "{{BaseURL}}/service/rest/v1/repositories"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_all(body, "\"name\"", "\"format\"", "\"type\"")'
-          - 'contains_any(body, "maven", "npm", "docker", "nuget", "pypi", "raw", "apt", "yum")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_all(body, "\"name\"", "\"format\"", "\"type\"")'
+    - 'contains_any(body, "maven", "npm", "docker", "nuget", "pypi", "raw", "apt", "yum")'
+    condition: and
 
-    extractors:
-      - type: json
-        part: body
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    part: body
+    json:
+    - '.[].name'
 # digest: 470a00443042022000a3e782fea23e5d7dfe698e8b90b1af1157e782eb8e5126e3fe49eb576967d4021e1e72552826a2d77d48b207dec12d244455a8f0896581bead563ac6d7d885:922c64590222798bb761d5b6d8e72950

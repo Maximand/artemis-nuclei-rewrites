@@ -4,7 +4,7 @@ info:
   name: SkyCaiji Admin Panel - Detect
   author: princechaddha
   severity: info
-  description: SkyCaiji admin panel was detected.
+  description: An administrative panel for SkyCaiji software was identified. While not a direct vulnerability, exposed admin interfaces can be targeted by attackers. The IT team should confirm its purpose and secure it appropriately.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,27 +16,27 @@ info:
   tags: panel,tech,skycaiji,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/index.php?s=/admin/Index/index"
+- method: GET
+  path:
+  - "{{BaseURL}}/index.php?s=/admin/Index/index"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<p>Powered by <a href="https://www.skycaiji.com" target="_blank">'
-          - '<a href="/index.php?s=/Admin/Index/find_password">'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<p>Powered by <a href="https://www.skycaiji.com" target="_blank">'
+    - '<a href="/index.php?s=/Admin/Index/find_password">'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'com">SkyCaiji<\/a> ([A-Z0-9.]+) 后台管理<\/p>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'com">SkyCaiji<\/a> ([A-Z0-9.]+) 后台管理<\/p>'
 # digest: 490a0046304402207ad7ed0a5b30831b4001edf8359386890a42201f3a2cb175c6be872e9024fe20022009a3e9a2115e7449063a6c046af4ed85fa223b5c3d47eec87deb665225bf329f:922c64590222798bb761d5b6d8e72950

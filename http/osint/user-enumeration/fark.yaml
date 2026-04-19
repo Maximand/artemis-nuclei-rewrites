@@ -4,7 +4,7 @@ info:
   name: Fark User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Fark user name information check was conducted.
+  description: This finding indicates a username is publicly associated with an account on Fark.com. Such public information can be used for social engineering or targeted attacks. The IT team should review and manage the organization's public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.fark.com/users/{{user}}"
+- method: GET
+  path:
+  - "https://www.fark.com/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Fark account number"
+  - type: word
+    part: body
+    words:
+    - "Fark account number"
 # digest: 4b0a00483046022100fb8f28eb73a90d5b2701bb8805345794db4c058bea419609569b05046639d986022100d3bbd61667f486b897f5d1cb7bf2928976ac811f814c22d5687f9dedc177634c:922c64590222798bb761d5b6d8e72950

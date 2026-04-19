@@ -4,10 +4,10 @@ info:
   name: Proxmox Virtual Environment Login Panel - Detect
   author: lum8rjack
   severity: info
-  description: |
-    Proxmox Virtual Environment login panel was detected.
+  description: |-
+    A Proxmox Virtual Environment login panel is accessible. This reveals the presence of a critical virtualization system. The IT team should review its network accessibility and confirm robust security controls are in place.
   reference:
-    - https://www.proxmox.com/
+  - https://www.proxmox.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -22,27 +22,27 @@ info:
   tags: panel,proxmox,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Proxmox Virtual Environment</title>"
-          - "auth_cookie_name: 'PVEAuthCookie'"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Proxmox Virtual Environment</title>"
+    - "auth_cookie_name: 'PVEAuthCookie'"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - "(?:pvemanagerlib.js[?](ver=[0-9]{1}[.][0-9]{1,}[-][0-9]))"
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - "(?:pvemanagerlib.js[?](ver=[0-9]{1}[.][0-9]{1,}[-][0-9]))"
 # digest: 4a0a00473045022100c9f42cdd4493bdad151bc6b41f33b6961243eb457bc69875a5fe1a2caec0dfa3022016a4b06058ea5d43123eea74f6750610186b030b871bf514d98fd49ab23ffc91:922c64590222798bb761d5b6d8e72950

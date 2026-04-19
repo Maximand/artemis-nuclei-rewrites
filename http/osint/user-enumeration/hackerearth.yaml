@@ -4,7 +4,7 @@ info:
   name: Hackerearth User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Hackerearth user name information check was conducted.
+  description: Public Hackerearth profiles associated with your organization expose user names. This information can be used for targeted phishing or social engineering attacks. The IT team should review these profiles to assess exposed data and adjust privacy settings if needed.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.hackerearth.com/@{{user}}"
+- method: GET
+  path:
+  - "https://www.hackerearth.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Developer Profile on HackerEarth"
+  - type: word
+    part: body
+    words:
+    - "| Developer Profile on HackerEarth"
 # digest: 4b0a00483046022100c679a2f9e8673e42a31c938fa4dd4de406758d9e383ddca7cf085da6d7a71615022100a8c939d63a93ae95d5363db998c31a9a2c07d6dbb23b5f2bf22049852fead550:922c64590222798bb761d5b6d8e72950

@@ -8,23 +8,24 @@ info:
     max-request: 1
   tags: mongoshake,unauth,alibaba,misconfig,vuln
 
+  description: An Alibaba Mongoshake service is openly accessible without authentication. This allows unauthorized access to data replication, risking data exposure or manipulation. The IT team should review and secure this service.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/'
+- method: GET
+  path:
+  - '{{BaseURL}}/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '{"Uri":"/worker","Method":"GET"}'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '{"Uri":"/worker","Method":"GET"}'
 
-      - type: word
-        words:
-          - 'text/plain'
-        part: header
+  - type: word
+    words:
+    - 'text/plain'
+    part: header
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a004830460221008db9c0987b0c934847f4d68d53ba45f7e2463e0dfe1a6ac85ecc65a814ae8cb4022100f3bb20cf99fa921b0e714dbd530d35a079c1e6eb636f95475e9e2cb1619b3584:922c64590222798bb761d5b6d8e72950

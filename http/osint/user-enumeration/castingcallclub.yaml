@@ -4,7 +4,7 @@ info:
   name: CastingCallClub User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: CastingCallClub user name information check was conducted.
+  description: A user account associated with the organization was found on CastingCallClub. Publicly available information can be used for social engineering or targeted attacks. The IT team should be aware of this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.castingcall.club/{{user}}"
+- method: GET
+  path:
+  - "https://www.castingcall.club/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Casting Call Club"
+  - type: word
+    part: body
+    words:
+    - "| Casting Call Club"
 # digest: 4b0a0048304602210094a67a4c7aa29d9bdc76aa1e4a670c6411596800273d928aabde6396b33c3bca022100edbd70036e8b941c536e07ffb91db861c4de88b7d05c40833590977e73203159:922c64590222798bb761d5b6d8e72950

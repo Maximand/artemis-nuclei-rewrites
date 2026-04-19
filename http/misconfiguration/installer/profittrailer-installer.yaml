@@ -4,10 +4,10 @@ info:
   name: ProfitTrailer Setup Page - Exposure
   author: DhiyaneshDK
   severity: high
-  description: |
-    Detects exposed ProfitTrailer Setup page.
+  description: |-
+    The ProfitTrailer setup page is publicly accessible. This exposure could allow unauthorized individuals to configure or access the application, creating a security risk. The IT team should secure or remove this page immediately.
   reference:
-    - https://profittrailer.com/
+  - https://profittrailer.com/
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: misconfig,install,exposure,profittrailer,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/setup/license"
+- method: GET
+  path:
+  - "{{BaseURL}}/setup/license"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "ProfitTrailer Setup"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "ProfitTrailer Setup"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022069a21a8126e670fba6ba177f2ca6d7fcb745298056412671200ffe2c6222f6d702204caaa0da7f880f968051cae1ff6b5b63009b979dde0396c8b4d60a83d12d9de0:922c64590222798bb761d5b6d8e72950

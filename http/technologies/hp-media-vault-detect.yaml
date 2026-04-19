@@ -9,19 +9,20 @@ info:
     fofa-query: 'app="HP-Media-Vault-Media-Server"'
   tags: tech,hp,discovery
 
+  description: An HP Media Vault device was detected. Identifying all exposed systems is important for maintaining an accurate inventory and managing potential security risks. The IT team should verify if this device is authorized and properly managed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>HP Media Vault"
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>HP Media Vault"
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022074e7d0b878d9a8f6a1991e3eb598d74e22742b58e5d92300391ae168ef1d5730022010d2a57287ab122a0716ee7ccd71474e152b56b26ec45907ec253094bde07a40:922c64590222798bb761d5b6d8e72950

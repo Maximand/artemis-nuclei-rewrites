@@ -4,10 +4,10 @@ info:
   name: Wildix Collaboration Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    Wildix Collaboration login panel was detected.
+  description: |-
+    A Wildix Collaboration system's login page is accessible. This indicates an internet-facing system, which should be known and managed. The IT team should confirm this system is authorized and properly secured.
   reference:
-    - https://www.wildix.com/product/collaboration-ucc-platform/#
+  - https://www.wildix.com/product/collaboration-ucc-platform/#
   classification:
     cwe-id: CWE-200
   metadata:
@@ -17,16 +17,16 @@ info:
   tags: panel,login,wildix,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers:
-      - type: word
-        part: server
-        words:
-          - "wildix"
+  matchers:
+  - type: word
+    part: server
+    words:
+    - "wildix"
 # digest: 490a00463044022010f7fda2b1c71c89675b666829fc32a359c2d3aeeedd56d5957fe1bcb5bc02f502201b92f643404e06b1ff552b288fddd68c2223feebf34274666994333ce0e036e5:922c64590222798bb761d5b6d8e72950

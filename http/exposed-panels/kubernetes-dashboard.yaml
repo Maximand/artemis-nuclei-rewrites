@@ -4,7 +4,7 @@ info:
   name: Kubernetes Dashboard Panel - Detect
   author: pdteam
   severity: info
-  description: Kubernetes Dashboard panel was detected.
+  description: A Kubernetes Dashboard, a web interface for managing your cluster, was detected. Its presence should be noted for inventory and security review by the IT team to ensure proper access controls are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,12 +16,12 @@ info:
   tags: panel,kubernetes,devops,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        words:
-          - "Kubernetes Dashboard</title>"
+  matchers:
+  - type: word
+    words:
+    - "Kubernetes Dashboard</title>"
 # digest: 490a00463044022027d683603d009cb5e05d772b8e329260691374918a793e3026b939306dd24603022062c63d722e101e7626e13a99dfc9f52cee00f5dce000446b81de0aeb32af610f:922c64590222798bb761d5b6d8e72950

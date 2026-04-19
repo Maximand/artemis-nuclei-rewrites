@@ -13,20 +13,21 @@ info:
     shodan-query: "If you find a bug in this Lighttpd package, or in Lighttpd itself"
   tags: tech,lighttpd,discovery
 
+  description: This server is displaying a default Lighttpd placeholder page. This indicates the web server may not be fully configured or is not serving its intended content. The IT team should ensure the correct website content is deployed.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "If you find a bug in this Lighttpd package, or in Lighttpd itself"
-          - "<h1> Placeholder page </h1>"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "If you find a bug in this Lighttpd package, or in Lighttpd itself"
+    - "<h1> Placeholder page </h1>"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f438b47c956b738f0f9b2cf06a3fbc35ff517a727f3574aec01bfc11f81d2573022067b1e67247e11b99d428637cd91c862a787d4264e5d3e46f804c2b689684f59f:922c64590222798bb761d5b6d8e72950

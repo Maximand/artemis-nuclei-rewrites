@@ -4,7 +4,7 @@ info:
   name: Cracked io User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Cracked io user name information check was conducted.
+  description: A username linked to your organization was found on Cracked.io. This exposure could lead to targeted attacks or credential stuffing. The IT team should investigate this user's activity and review account security policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://cracked.io/{{user}}"
+- method: GET
+  path:
+  - "https://cracked.io/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Cracked.io - Profile of"
+  - type: word
+    part: body
+    words:
+    - "Cracked.io - Profile of"
 # digest: 4b0a00483046022100a3127ee1b295860f763822d2273860879737753676c1b7022144b43fde934e7f022100f273ad13a84909dcdf3aecee254b8035a50c27a6deea56cef85c4be63f1a300b:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: Kopano WebApp Login Panel - Detect
   author: righettod
   severity: info
-  description: Kopano WebApp login panel was detected.
+  description: A Kopano WebApp login panel has been identified. This indicates an application that could be targeted by unauthorized users. Your IT team should ensure all external-facing applications are properly secured and monitored.
   reference:
-    - https://kopano.com/
+  - https://kopano.com/
   classification:
     cpe: cpe:2.3:a:kopano:webapp:*:*:*:*:*:*:*:*
   metadata:
@@ -18,23 +18,23 @@ info:
   tags: panel,kopano,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/webapp/"
+- method: GET
+  path:
+  - "{{BaseURL}}/webapp/"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(body, "<title>Kopano WebApp", "content=\"Kopano WebApp")'
-        condition: and
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(body, "<title>Kopano WebApp", "content=\"Kopano WebApp")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '\?kv([0-9.]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '\?kv([0-9.]+)"'
 # digest: 4b0a00483046022100bb806cd7bb69b3f81016726634099c47ad1330af66aeb86342b09b66ae24a94a022100c075b833c8f2187bc76a3382304360094dc4b5c04a3fe4739b4bcf2b80164637:922c64590222798bb761d5b6d8e72950

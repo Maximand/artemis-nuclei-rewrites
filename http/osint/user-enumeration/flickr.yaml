@@ -4,7 +4,7 @@ info:
   name: Flickr User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Flickr user name information check was conducted.
+  description: Flickr usernames linked to your organization or staff are publicly visible. This information could be used for targeted attacks like phishing. Individuals should review their Flickr privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.flickr.com/photos/{{user}}/"
+- method: GET
+  path:
+  - "https://www.flickr.com/photos/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Flickr"
+  - type: word
+    part: body
+    words:
+    - "| Flickr"
 # digest: 4a0a0047304502200d99a7c69efbeed9fea750034814e21bef8347321a8488413d62b595490dcc170221008e37411de5bd1a614605955463ce78c5a3acd163e2556b25ce3d7be82afa29d0:922c64590222798bb761d5b6d8e72950

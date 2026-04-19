@@ -4,7 +4,7 @@ info:
   name: Flightradar24 User Name Information - Detect
   author: gl0bal01
   severity: info
-  description: Flightradar24 user name information check was conducted.
+  description: User names linked to your organization may be publicly visible on Flightradar24. This information could aid attackers in social engineering or credential guessing. Your IT team should review and limit public data exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,20 +17,20 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://my.flightradar24.com/{{user}}"
+- method: GET
+  path:
+  - "https://my.flightradar24.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>{{user}} |"
-          - "CONTINENTS"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>{{user}} |"
+    - "CONTINENTS"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402202527ac6ab27d58f373ea159c3f42934695e73077077157685f0ae569ff3a678102207b0f74dcb6357876f1936d06fc96fe69d06a5579b6f4dd6410434d4d6cdd3579:922c64590222798bb761d5b6d8e72950

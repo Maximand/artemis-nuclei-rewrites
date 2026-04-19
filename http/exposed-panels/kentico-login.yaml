@@ -4,9 +4,9 @@ info:
   name: Kentico Login Panel - Detect
   author: d4vy
   severity: info
-  description: Kentico login panel was detected.
+  description: A Kentico content management system login panel was found. Publicly accessible login pages can attract unauthorized access attempts. The IT team should ensure this system is adequately secured with strong authentication and access controls.
   reference:
-    - https://docs.xperience.io/k8/using-the-kentico-interface
+  - https://docs.xperience.io/k8/using-the-kentico-interface
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,18 +15,18 @@ info:
   tags: panel,login,kentico,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/CMSPages/logon.aspx"
+- method: GET
+  path:
+  - "{{BaseURL}}/CMSPages/logon.aspx"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code==200"
-          - "contains(tolower(body), 'cmspages/getresource.ashx')"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code==200"
+    - "contains(tolower(body), 'cmspages/getresource.ashx')"
+    condition: and
 # digest: 4a0a00473045022100e258b71be04b868281b5f921ac28f155d9eb19100c236915f3c8d50133974b230220471d8366ac14d472fbfe948d5bcf16fde5540acf3c1a95ab69119ec47c1ecea4:922c64590222798bb761d5b6d8e72950

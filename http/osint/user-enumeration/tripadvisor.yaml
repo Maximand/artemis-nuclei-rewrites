@@ -4,7 +4,7 @@ info:
   name: Tripadvisor User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Tripadvisor user name information check was conducted.
+  description: This finding indicates that a username associated with your organization was found on Tripadvisor. Publicly available usernames can be used for targeted phishing or social engineering attempts. The IT team should review what information is publicly linked to staff accounts on third-party platforms.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.tripadvisor.com/Profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.tripadvisor.com/Profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Contributions"
+  - type: word
+    part: body
+    words:
+    - "Contributions"
 # digest: 490a0046304402203bf6bcc6de7725fc6560d59e70a7d314abadd155b52a3fff744f0db5f064420202207d9fb560ac7054be85ccbcb3ca6e018b08ff5fca97ab918c05b8a49a7eb82eae:922c64590222798bb761d5b6d8e72950

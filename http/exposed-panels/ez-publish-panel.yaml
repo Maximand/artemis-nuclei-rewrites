@@ -4,7 +4,7 @@ info:
   name: eZ Publish Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: eZ Publish login panel was detected.
+  description: An eZ Publish login panel was detected. While not a vulnerability itself, exposed login pages can attract unauthorized access attempts. The IT team should review its purpose and ensure strong security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,23 +18,23 @@ info:
   tags: panel,ez,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'content="eZ Publish'
-        case-insensitive: true
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'content="eZ Publish'
+    case-insensitive: true
 
-      - type: word
-        part: header
-        words:
-          - 'eZ Publish'
+  - type: word
+    part: header
+    words:
+    - 'eZ Publish'
 # digest: 4a0a00473045022054ecd651936a57ebf07d813c7abd72a226330cf83fb8316c8a4f6d7940a332190221008fe1a06733e57f0c689d074d44bb680bb601dbf1862b653d62a8578c10297212:922c64590222798bb761d5b6d8e72950

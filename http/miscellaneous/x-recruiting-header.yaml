@@ -4,9 +4,9 @@ info:
   name: X-Recruiting Header
   author: geeknik
   severity: info
-  description: Websites that advertise jobs via HTTP headers
+  description: This website is publicly sharing job openings within its technical HTTP response headers. This publicly visible information could reveal internal staffing plans or attract unwanted attention. The IT team should review if this information should be publicly exposed and consider removing it if not intended.
   reference:
-    - https://webtechsurvey.com/response-header/x-recruiting
+  - https://webtechsurvey.com/response-header/x-recruiting
   metadata:
     verified: true
     max-request: 1
@@ -14,20 +14,20 @@ info:
   tags: miscellaneous,misc,hiring,jobs,employment,generic,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        part: header
-        words:
-          - 'X-Recruiting:'
+  redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    part: header
+    words:
+    - 'X-Recruiting:'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'x_recruiting'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'x_recruiting'
 # digest: 490a00463044022052f1f6cf78adcb44c073519179408fc211e98dccc4d44d091b719a551991709d0220304683ffb22e5f7a28f527878b940a9c12ef8d873b4ab7aa0c088bac3ebe536a:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Joplin Server Login - Panel
   author: pussycat0x
   severity: info
-  description: |
-    Joplin Server login panel detected.
+  description: |-
+    A Joplin Server login panel was found. This indicates an accessible service that should be secured with strong credentials and potentially restricted access. The IT team should review its exposure.
   metadata:
     verified: true
     shodan-query: 'title:"Joplin Server"'
@@ -13,18 +13,18 @@ info:
   tags: panel,joplin,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Joplin Server - Login</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Joplin Server - Login</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100b6675fb74a0d9b1eee2180f05f69f201e492346975d259fc39f48a4e901e804b022028291c691a730c02bf074f19d27c00363a5b40de3347755bb2ad2524ad9b62d7:922c64590222798bb761d5b6d8e72950

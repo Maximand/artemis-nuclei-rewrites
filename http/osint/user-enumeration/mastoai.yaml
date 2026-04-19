@@ -4,7 +4,7 @@ info:
   name: Masto.ai User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Masto.ai user name information check was conducted.
+  description: A Masto.ai user account was found to be publicly discoverable. This information could be used for social engineering or intelligence gathering. The IT team should review public profiles for sensitive data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://masto.ai/@{{user}}"
+- method: GET
+  path:
+  - "https://masto.ai/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "@masto.ai) - Mastodon</title>"
+  - type: word
+    part: body
+    words:
+    - "@masto.ai) - Mastodon</title>"
 # digest: 490a004630440220322e98f102bb07e4d819f9a77426bab402a1b0e22b973de8224e417a721b167302204b47ace7d16636438aaaf439ffeb2a958568cedd6339051d4b79fdc73f107d85:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: Codian MCU Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Codian MCU login panel was detected.
+  description: A login panel for a Codian MCU (Multipoint Control Unit) was identified. This indicates an internet-facing video conferencing system. Its presence should be acknowledged as a potential target. The IT team should confirm its intended exposure and ensure it is adequately secured.
   reference:
-    - https://www.exploit-db.com/ghdb/7404
+  - https://www.exploit-db.com/ghdb/7404
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,17 +17,17 @@ info:
   tags: iot,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login.html'
+- method: GET
+  path:
+  - '{{BaseURL}}/login.html'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Codian MCU - login:</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Codian MCU - login:</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220338a8fb52d5d3139895b41bf86b93ce63e04e2f1428c74e9ddc4160fd7a35fae02210090c155003aea978762f515aff9ddd61749ffca7a16c04787d3b623e62c589cb3:922c64590222798bb761d5b6d8e72950

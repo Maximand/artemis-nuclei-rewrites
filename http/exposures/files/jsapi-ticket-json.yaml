@@ -4,9 +4,9 @@ info:
   name: JsAPI Ticket Json
   author: DhiyaneshDK
   severity: low
-  description: JsAPI Ticket internal file is exposed.
+  description: An internal JsAPI Ticket file is publicly accessible. This exposure could reveal sensitive system details, increasing risk. The IT team should review and restrict access to this file.
   reference:
-    - https://www.exploit-db.com/ghdb/6070
+  - https://www.exploit-db.com/ghdb/6070
   metadata:
     verified: true
     max-request: 1
@@ -14,19 +14,19 @@ info:
   tags: exposure,jsapi,files,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/jsapi_ticket.json"
+- method: GET
+  path:
+  - "{{BaseURL}}/jsapi_ticket.json"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '"expire_time":'
-          - '"jsapi_ticket":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '"expire_time":'
+    - '"jsapi_ticket":'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ce44b96c83ffd2fe5c69d1ae96ee3cd323e02cf41d74cb9f998a30ec212d92bb0221009271ccadc9f3b9f603fa15212aa4f51dba1ff43aee484d7179b6f26b9a26dd10:922c64590222798bb761d5b6d8e72950

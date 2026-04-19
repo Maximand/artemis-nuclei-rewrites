@@ -4,11 +4,11 @@ info:
   name: LaunchDarkly - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detects the presence of LaunchDarkly, a feature management and feature flag platform.
+  description: |-
+    This finding indicates the use of LaunchDarkly, a feature management platform. Understanding all technologies in use is crucial for IT asset management and system architecture awareness. The IT team should verify this usage is documented.
   reference:
-    - https://launchdarkly.com/
-    - https://launchdarkly.com/docs/sdk/client-side/javascript
+  - https://launchdarkly.com/
+  - https://launchdarkly.com/docs/sdk/client-side/javascript
   metadata:
     verified: true
     max-request: 1
@@ -16,18 +16,18 @@ info:
   tags: tech,discovery,launchdarkly
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
+  redirects: true
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "LDClient.initialize"
-          - "ldclient.min.js"
-          - "launchdarkly-js-client-sdk"
-        condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "LDClient.initialize"
+    - "ldclient.min.js"
+    - "launchdarkly-js-client-sdk"
+    condition: or
 # digest: 4b0a00483046022100bd1cf54279b3fbf8eb583f4d4eef5f2ac8e69d493e3362da4a15c11000e582fa022100b7829276bcda635b3ac20449ea2aaff91f7a22009ace02e0c695bab6e66c0e44:922c64590222798bb761d5b6d8e72950

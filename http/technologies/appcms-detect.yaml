@@ -13,26 +13,27 @@ info:
     shodan-query: http.html:"Powerd by AppCMS"
   tags: tech,appcms,discovery
 
+  description: This system is running AppCms software. Identifying all software used is crucial for maintaining an accurate inventory and managing potential security risks. The IT team should ensure this application is properly documented.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - '<!-- Powerd by AppCMS (.*) -->'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - '<!-- Powerd by AppCMS (.*) -->'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<!-- Powerd by AppCMS (.*) -->'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<!-- Powerd by AppCMS (.*) -->'
 # digest: 4a0a0047304502210090c82947c9dab8eb8e3ddba03572dbd9a747d70ffe110b8a59d9db5099085b6102207f15de73fa404eeabb84b3488b939ca413341ac2e379d3b4d5c8b01e77fb4552:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Szmer.info User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Szmer.info user name information check was conducted.
+  description: User names were found publicly available on Szmer.info. This information could be used by attackers for social engineering or targeted attacks. The IT team should review these findings and assess the privacy implications.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://szmer.info/u/{{user}}"
+- method: GET
+  path:
+  - "https://szmer.info/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Joined"
+  - type: word
+    part: body
+    words:
+    - "Joined"
 # digest: 4a0a004730450220266d5ca7fd1b579884764c0bb49ef536cb54bd8e8a738bdff5a796df10394d37022100d61f97a31f740430f63286e8e760302b84d0051731aa53afd3362570dd0a58b8:922c64590222798bb761d5b6d8e72950

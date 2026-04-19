@@ -4,7 +4,7 @@ info:
   name: Reddit User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Reddit user name information check was conducted.
+  description: A Reddit username, potentially linked to an individual in your organization, was found publicly. This public information could be used for social engineering or reconnaissance. The individual or IT team should review the profile for any sensitive details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.reddit.com/user/{{user}}/about/.json"
+- method: GET
+  path:
+  - "https://www.reddit.com/user/{{user}}/about/.json"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "total_karma"
+  - type: word
+    part: body
+    words:
+    - "total_karma"
 # digest: 4b0a00483046022100d7ce6fa7aac6b95c6f0efae9de03901a90a86d728485130c6bf50252ce89c5df022100f94e95fe8072c34529f866ec6e7cb5b4fc8a91c80a07e751a16359bb06860848:922c64590222798bb761d5b6d8e72950

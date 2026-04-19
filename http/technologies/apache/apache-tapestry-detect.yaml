@@ -13,31 +13,32 @@ info:
     fofa-query: app="APACHE-Tapestry"
   tags: apache,tapestry,tech,discovery
 
+  description: The Apache Tapestry web framework was detected on your system. Identifying all active technologies is crucial for maintaining a complete asset inventory and managing potential security risks. Your IT team should verify its intended use and ensure it is properly managed and updated.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'content="Apache Tapestry Framework'
-          - 'content="Tapestry Application Framework'
-        condition: or
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'content="Apache Tapestry Framework'
+    - 'content="Tapestry Application Framework'
+    condition: or
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Tapestry Framework \(version ([0-9.]+)\)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Tapestry Framework \(version ([0-9.]+)\)'
 
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Tapestry Application Framework, version ([0-9.-A-Z]+)T" \/>'
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Tapestry Application Framework, version ([0-9.-A-Z]+)T" \/>'
 # digest: 4b0a00483046022100d66f819ea2838bd5e9beaf131658ef6b92ed7622f2de30fa4333fd1b12d24290022100f71f4e482a2a398e10791abd1fb688b4e059451c408b38e0effc364fd405e7e3:922c64590222798bb761d5b6d8e72950

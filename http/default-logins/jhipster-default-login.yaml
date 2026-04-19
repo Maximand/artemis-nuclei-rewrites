@@ -4,10 +4,10 @@ info:
   name: JHipster Platform - Default Login
   author: ritikchaddha
   severity: high
-  description: |
-    Detects the presence of JHipster application dashboard or API endpoints that allow authentication using default credentials. JHipster applications by default are often configured with the username "admin" and password "admin", potentially exposing application management interfaces or sensitive APIs if not changed after deployment.
+  description: |-
+    This system is using default login credentials for a JHipster application. This allows unauthorized access to critical application settings and data. The IT team should immediately change these default credentials.
   reference:
-    - https://www.jhipster.tech/security/
+  - https://www.jhipster.tech/security/
   metadata:
     verified: true
     max-request: 2
@@ -16,38 +16,38 @@ info:
   tags: jhipster,default-login,exposure,misconfig
 
 http:
-  - raw:
-      - |
-        POST /api/authenticate HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/json
+- raw:
+  - |
+    POST /api/authenticate HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
 
-        {"username":"{{username}}","password":"{{password}}","rememberMe":false}
+    {"username":"{{username}}","password":"{{password}}","rememberMe":false}
 
-    payloads:
-      username:
-        - "admin"
-        - "user"
-      password:
-        - "admin"
-        - "user"
-    attack: pitchfork
+  payloads:
+    username:
+    - "admin"
+    - "user"
+    password:
+    - "admin"
+    - "user"
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '{"id_token":"ey'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '{"id_token":"ey'
 
-      - type: word
-        part: header
-        words:
-          - "application/json"
-          - "Authorization: Bearer"
-        condition: and
+  - type: word
+    part: header
+    words:
+    - "application/json"
+    - "Authorization: Bearer"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502205c5728cd6a7d1ebae0abb0458e44dea19f478f49505da89a1975ca8247fe51af022100c0403bbf0005cd29111f67dba879191d33ce0926da3b0c2583df4e1b2892a68f:922c64590222798bb761d5b6d8e72950

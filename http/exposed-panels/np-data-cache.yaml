@@ -4,7 +4,7 @@ info:
   name: NP Data Cache Panel - Detect
   author: tess
   severity: info
-  description: NP Data Cache panel was detected.
+  description: An NP Data Cache panel was discovered. This panel might expose system information or cached data, which could be sensitive. The IT team should review its purpose and access restrictions.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,20 +15,20 @@ info:
   tags: np,panel,cache,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "NP Data Cache"
-          - "Server logs (if subscribed)"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "NP Data Cache"
+    - "Server logs (if subscribed)"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100d8ea523ace086971bd45f210ef3da6f0a5f436048ea252a18f737c5d3b23bd16022100bd637150d70e2a8f2ccbf90da11ab09f4a6b1a313856440651354bf9a8248ee6:922c64590222798bb761d5b6d8e72950

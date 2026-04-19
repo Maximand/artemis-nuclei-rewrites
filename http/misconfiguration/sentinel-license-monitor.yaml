@@ -14,21 +14,22 @@ info:
     shodan-query: html:"Sentinel License Monitor"
   tags: misconfig,sentinel,license,monitor,vuln
 
+  description: A Sentinel License Monitor is accessible, which could expose sensitive software license details. This unauthorized access might lead to information disclosure. The IT team should review and restrict network access to this monitor.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/keyinfo.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/keyinfo.html"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Sentinel License Monitor"
-          - "Licenses-in-use"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Sentinel License Monitor"
+    - "Licenses-in-use"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402207263be6b43b471ff217822b68a35d0d2576c13510006085b5f7a3b7a03eacbab022041659dda2c3174d147adb2fd78099d87605a9e56dfc7edf27f6150c8d693d400:922c64590222798bb761d5b6d8e72950

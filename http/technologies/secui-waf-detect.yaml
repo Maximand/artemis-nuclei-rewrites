@@ -4,9 +4,9 @@ info:
   name: SECUI WAF Panel - Detect
   author: gy741
   severity: info
-  description: SECUI WAF panel was detected.
+  description: A SECUI Web Application Firewall (WAF) management panel was detected. This reveals information about your security infrastructure, which could be useful to attackers. Your IT team should review if this panel's visibility should be restricted.
   reference:
-    - https://www.secui.com/en/network/bluemaxng
+  - https://www.secui.com/en/network/bluemaxng
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -18,12 +18,12 @@ info:
   tags: tech,panel,secui,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/static/login/favicon.ico"
+- method: GET
+  path:
+  - "{{BaseURL}}/static/login/favicon.ico"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code==200 && (\"-1101206929\" == mmh3(base64_py(body)))"
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code==200 && (\"-1101206929\" == mmh3(base64_py(body)))"
 # digest: 490a0046304402205a72844f6b1cf2075ed69222490d1b35778fa8f40066191479ff7762838117a902203696ef7977ba35489d3aed852abe94b38232cb7137d2326e4c107af78ec52884:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Pypi User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pypi user name information check was conducted.
+  description: This finding indicates that Pypi user names may be publicly discoverable. This information could be used by attackers to target accounts, increasing the risk of unauthorized access. The IT team should review Pypi account visibility settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://pypi.org/user/{{user}}/"
+- method: GET
+  path:
+  - "https://pypi.org/user/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Profile of"
+  - type: word
+    part: body
+    words:
+    - "Profile of"
 # digest: 4a0a0047304502202b0f1baec70b2a44e2b4773c948a7b66e858a414eac29ef3cfe59f6c38608086022100a539649a1c74ae7c919704f3decb35e3019c4d149d82ac2517c5804589cf6749:922c64590222798bb761d5b6d8e72950

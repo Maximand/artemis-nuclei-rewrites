@@ -4,7 +4,7 @@ info:
   name: Apache Airflow Configuration Page - Detect
   author: pdteam
   severity: medium
-  description: Apache Airflow configuration page was detected.
+  description: An Apache Airflow configuration page is accessible. This could expose sensitive system details, increasing risk of unauthorized access. The IT team should review and restrict access to this page.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -14,14 +14,14 @@ info:
   tags: exposure,config,airflow,apache,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/airflow.cfg'
+- method: GET
+  path:
+  - '{{BaseURL}}/airflow.cfg'
 
-    matchers:
-      - type: word
-        words:
-          - '[core]'
-          - '[api]'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - '[core]'
+    - '[api]'
+    condition: and
 # digest: 4a0a0047304502204d8cccb580841c6014222971057f9398bf577ab8add4879fdb32d0bc8c23a824022100d2cdfea832ef8859f90bbc372a7548bc4ab37c833c7b55d6b8133ca95f8f2b5d:922c64590222798bb761d5b6d8e72950

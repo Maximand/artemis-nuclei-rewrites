@@ -10,19 +10,20 @@ info:
     shodan-query: "RTM WEB"
   tags: panel,login,rtm-web,discovery
 
+  description: An RTM WEB login panel is publicly accessible. This panel could be targeted for unauthorized access attempts. The IT team should review its exposure and ensure proper access controls are in place.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/Login"
+- method: GET
+  path:
+  - "{{BaseURL}}/Login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>RTM WEB</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>RTM WEB</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502206100b43fe7c76e8e97e51823618827baf978185359d5cc2daa249c4e8fb01648022100fb3ffbd24bb299686418b8d96e9fa65afe5b107b3c3ac9117a9f19d064a391a1:922c64590222798bb761d5b6d8e72950

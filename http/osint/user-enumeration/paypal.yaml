@@ -4,7 +4,7 @@ info:
   name: Paypal User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Paypal user name information check was conducted.
+  description: A PayPal username was found to be publicly discoverable. This information could be used by attackers to identify valid accounts, making them targets for phishing or password guessing. Individuals should review their PayPal privacy settings; IT teams should note this for risk assessment.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.paypal.com/paypalme/{{user}}"
+- method: GET
+  path:
+  - "https://www.paypal.com/paypalme/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "userInfo"
+  - type: word
+    part: body
+    words:
+    - "userInfo"
 # digest: 490a004630440220705cb97125e08ea7fe84ae359c738f5158979f4f0fc44fd3680938f832c332f102201ca877a4b548992a38093fa02f0b113e64c148ff556c9b39081336d82e8924f0:922c64590222798bb761d5b6d8e72950

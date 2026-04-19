@@ -4,26 +4,26 @@ info:
   name: Sambar FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: |
-    The File Transfer Protocol (FTP) is a standard network protocol that transfers computer files between a client and server on a computer network.
+  description: |-
+    A Sambar FTP (File Transfer Protocol) service was detected. FTP is an older protocol that may transmit data insecurely, increasing risk if sensitive information is exchanged. The IT team should review if this service is required and ensure its secure configuration.
   metadata:
     max-request: 1
     shodan-query: "Sambar FTP Server"
   tags: network,ftp,sambar,detect,detection,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Sambar FTP Server"
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Sambar FTP Server"
 # digest: 4a0a00473045022100cb2e2ef38c3cbf6f16443d213a1c63e73fd86709ce99aa013a34ffd076b9998502205219121939e0185c9c3c1985a34d7604cdba656035d8031ff232fc82795ebd83:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Teamtreehouse User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Teamtreehouse user name information check was conducted.
+  description: Public information indicates if specific usernames exist on Teamtreehouse. This data could be used for social engineering or targeted attacks. The IT team should be aware of this potential information exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://teamtreehouse.com/{{user}}"
+- method: GET
+  path:
+  - "https://teamtreehouse.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Member Since"
+  - type: word
+    part: body
+    words:
+    - "Member Since"
 # digest: 4a0a00473045022100c64044c8679ebe35a59979478c75f21e253ef63148e07dec3ec830e071b58679022017f0396384ac8a0312850f01c55896db6f8a5cca0ef207e72b1000dfbdcdd5c9:922c64590222798bb761d5b6d8e72950

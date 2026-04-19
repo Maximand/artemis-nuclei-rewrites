@@ -4,10 +4,10 @@ info:
   name: Apache Allura - Detection
   author: icarot
   severity: info
-  description: |
-    Detects a Apache Allura server, a open source implementation of a software "forge".
+  description: |-
+    This system is running Apache Allura, a software development platform. Identifying all software components helps maintain an accurate inventory and manage security updates. The IT team should ensure this system is documented and kept up-to-date.
   reference:
-    - https://allura.apache.org/
+  - https://allura.apache.org/
   classification:
     cpe: cpe:2.3:a:apache:allura:*:*:*:*:*:*:*:*
   metadata:
@@ -19,19 +19,19 @@ info:
   tags: tech,allura,apache,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/neighborhood"
+- method: GET
+  path:
+  - "{{BaseURL}}/neighborhood"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>All Neighborhoods</title>'
-          - '>Apache Allura</a>'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>All Neighborhoods</title>'
+    - '>Apache Allura</a>'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a004830460221009b23c839f13347a16acddb8f409e24bf06268c61ae24fc2248f8546cd9673fd1022100d138651631dbf5449303bdbbdfe91ab156f878a1ce0359b41a935c16f4466224:922c64590222798bb761d5b6d8e72950

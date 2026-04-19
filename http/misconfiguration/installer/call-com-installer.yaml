@@ -4,10 +4,10 @@ info:
   name: Call.com Setup Page - Exposure
   author: DhiyaneshDK
   severity: high
-  description: |
-    Detects exposed Call.com  Setup page.
+  description: |-
+    The Call.com setup page is publicly accessible. This exposure could allow unauthorized individuals to configure or reconfigure the application, creating a security risk. The IT team should review and secure this page.
   reference:
-    - https://cal.com/
+  - https://cal.com/
   classification:
     cpe: cpe:2.3:a:cal:cal.com:*:*:*:*:*:*:*:*
   metadata:
@@ -19,20 +19,20 @@ info:
   tags: misconfig,install,exposure,cal,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/auth/setup"
+- method: GET
+  path:
+  - "{{BaseURL}}/auth/setup"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Setup | Cal.com"
-          - "Minimum 15 characters long</li>"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Setup | Cal.com"
+    - "Minimum 15 characters long</li>"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100c30ed6a0b20d066154ea15c0a398cfc95690f1fa61cffae1008bb7f99af3438b022100e27c9690ce7452f2a6d0f8dbdcdae700ac16305e047412266607b7c47856c07b:922c64590222798bb761d5b6d8e72950

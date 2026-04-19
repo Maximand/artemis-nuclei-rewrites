@@ -4,7 +4,7 @@ info:
   name: Gibbon Installer - Exposure
   author: DhiyaneshDK
   severity: high
-  description: Gibbon is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Gibbon installer page is publicly accessible due to a misconfiguration. This could allow unauthorized setup or compromise of the system. The IT team should secure or remove this page immediately.
   metadata:
     verified: true
     max-request: 1
@@ -15,23 +15,23 @@ info:
   tags: misconfig,gibbon,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/installer/install.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/installer/install.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Gibbon Installer</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Gibbon Installer</title>'
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100f8c591ccd3018d99f4cdadc42db6c5c248f337348e76f25e80273a32edc03db4022100f0a75942cf69b0cd6f587ffc0970ebc30d5b5921d987a77bf11b0984c5d1d1f1:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Weheartit User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Weheartit user name information check was conducted.
+  description: A public profile for a specific username was found on the WeHeartIt social media platform. This public information could be used by malicious actors for social engineering. Individuals should review their public social media presence and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://weheartit.com/{{user}}"
+- method: GET
+  path:
+  - "https://weheartit.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " on We Heart It</title>"
+  - type: word
+    part: body
+    words:
+    - " on We Heart It</title>"
 # digest: 490a004630440220384a64b66ec7fe0ff8faaa177af854e1a5645cdf159dc14e8a764716715cd95e0220345e00ab0262894e59cf7e9ac494f006295ac2e3c68818f5a37dfee870b48874:922c64590222798bb761d5b6d8e72950

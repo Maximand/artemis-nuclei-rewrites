@@ -4,7 +4,7 @@ info:
   name: Gist User Name Information - Detect
   author: philippedelteil
   severity: info
-  description: Gist user name information check was conducted.
+  description: Public Gist user name information was found. This data can be used by attackers for social engineering or targeted phishing. The IT team should review public information exposure and assess risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,18 +17,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://gist.github.com/{{user}}"
+- method: GET
+  path:
+  - "https://gist.github.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "p-nickname vcard-username d-block"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "p-nickname vcard-username d-block"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a88d9cedbdda51c9a96e3da1058ac1615facd397172006080e68948cd0cd1ff1022100fe13d81c557f3a6d0907a9dadd28742f13c1d207d6c4b2e6af4c1b3f8f8f99e0:922c64590222798bb761d5b6d8e72950

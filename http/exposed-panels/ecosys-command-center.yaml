@@ -4,7 +4,7 @@ info:
   name: ECOSYS Command Center RX Panel - Detect
   author: princechaddha
   severity: info
-  description: ECOSYS Command Center RX panel was detected.
+  description: An ECOSYS Command Center RX panel, used for managing a printer or IoT device, was detected. Its presence could allow unauthorized access to device settings or sensitive information. The IT team should review and restrict access to this panel.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,18 +13,18 @@ info:
   tags: panel,printer,ecosys,iot,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Command Center RX</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Command Center RX</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220646bee8b07dd7125d01f62c23ac9e83c796de912e582c9ba6b141d67b9527d840221009b2f5c9c5c279ae2d2dd908ad6d443b17cbfd8c26ea9dea5dba463409e80950a:922c64590222798bb761d5b6d8e72950

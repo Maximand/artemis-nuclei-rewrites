@@ -4,7 +4,7 @@ info:
   name: Giters User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Giters user name information check was conducted.
+  description: Publicly available user names linked to your organization were identified on the Giters platform. This information can be used by attackers for reconnaissance or targeted phishing. The IT team should review these profiles and advise staff on managing public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://giters.com/{{user}}"
+- method: GET
+  path:
+  - "https://giters.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " - Giters</title>"
+  - type: word
+    part: body
+    words:
+    - " - Giters</title>"
 # digest: 4a0a00473045022100cdbf36b5151009e439824b1f8e993ff3eb10a0990b8f83180606e4dbef9df9c602204c659037e8e6633c5155def8fb0a10a8194b56ec962bfb5bf9e9c6c821377c78:922c64590222798bb761d5b6d8e72950

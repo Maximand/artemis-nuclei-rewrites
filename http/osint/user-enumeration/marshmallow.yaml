@@ -4,7 +4,7 @@ info:
   name: Marshmallow User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Marshmallow user name information check was conducted.
+  description: User account names associated with the 'Marshmallow' platform may be discoverable. This information could help attackers guess passwords or target staff with phishing. The IT team should review and restrict the exposure of user account details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://marshmallow-qa.com/{{user}}"
+- method: GET
+  path:
+  - "https://marshmallow-qa.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "さんにメッセージをおくる"
+  - type: word
+    part: body
+    words:
+    - "さんにメッセージをおくる"
 # digest: 4a0a00473045022100fb5a18fbec153589971d54f22d93bce3126844aada482c6341d0950de08359bd02206fe3dd34850a2e3d2a7f3518edadc553a93780fb20504c8ab480b8d82e5ab3db:922c64590222798bb761d5b6d8e72950

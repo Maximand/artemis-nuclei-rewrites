@@ -4,27 +4,27 @@ info:
   name: SAP Dispatcher - Detect
   author: pussycat0x
   severity: info
-  description: |
-    The SAP Dispatcher is the central process that manages communication between user requests and work processes.
+  description: |-
+    An SAP Dispatcher, a core component of SAP systems, was identified. This indicates the presence of SAP infrastructure, which is critical for managing user requests and business processes. The IT team should ensure this system is documented, monitored, and secured according to organizational policies.
   metadata:
     verified: true
     shodan-query: "DPTMMSG"
   tags: network,tcp,sap,tech,discovery
 
 tcp:
-  - inputs:
-      - data: "00000000"
-        type: hex
+- inputs:
+  - data: "00000000"
+    type: hex
 
-    host:
-      - "{{Hostname}}"
+  host:
+  - "{{Hostname}}"
 
-    port: 3200
-    read-size: 1024
+  port: 3200
+  read-size: 1024
 
-    matchers:
-      - type: word
-        part: raw
-        words:
-          - "DPTMMSG"
+  matchers:
+  - type: word
+    part: raw
+    words:
+    - "DPTMMSG"
 # digest: 490a0046304402207b6700621ef63a4d22b99e34d6473278cbc983054ae31706566a7a4908a1322502201f275f60019b01cb8cc0ee23e65323f31a8f180f207f09c2437c7530ab5b5cfa:922c64590222798bb761d5b6d8e72950

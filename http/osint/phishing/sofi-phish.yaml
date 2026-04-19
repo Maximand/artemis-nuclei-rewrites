@@ -4,34 +4,34 @@ info:
   name: SoFi phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A SoFi phishing website was detected
+  description: |-
+    A website impersonating SoFi, likely for phishing, has been detected. This poses a risk of credential theft and financial fraud for staff. The IT security team should investigate this finding and consider reporting the site.
   reference:
-    - https://sofi.com
+  - https://sofi.com
   metadata:
     max-request: 1
   tags: phishing,sofi,fintech,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'SoFi'
-          - '<title>SoFi: Banking, Loans, Invest, Credit Card, &amp; Mortgages'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'SoFi'
+    - '<title>SoFi: Banking, Loans, Invest, Credit Card, &amp; Mortgages'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"sofi.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"sofi.com")'
 # digest: 4a0a0047304502205c64bd9685eefd8481c0855ecc9fb49b0c56207cc15bd9075fcee5c7d0004005022100938cae28c256b81a4a827c194fa23aef320693c839e88d4fbd73583e76262208:922c64590222798bb761d5b6d8e72950

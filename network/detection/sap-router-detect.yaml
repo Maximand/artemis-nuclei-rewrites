@@ -4,34 +4,34 @@ info:
   name: SAProuter - Detect
   author: pussycat0x
   severity: info
-  description: |
-    The SAProuter is a proxy program that controls and secures communication between SAP systems and external networks.
+  description: |-
+    This system has an SAProuter, which manages connections for SAP systems. Its presence means SAP systems are connected to external networks, requiring careful security management. The IT team should confirm its intended use and ensure it is securely configured.
   metadata:
     verified: true
     shodan-query: product:"SAProuter"
   tags: network,tcp,sap,tech,discovery
 
 tcp:
-  - inputs:
-      - data: "00000000"
-        type: hex
+- inputs:
+  - data: "00000000"
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 3200
+  host:
+  - "{{Hostname}}"
+  port: 3200
 
-    read-size: 1024
+  read-size: 1024
 
-    matchers:
-      - type: word
-        part: raw
-        words:
-          - "SAProuter"
-          - "network interface"
-        condition: and
+  matchers:
+  - type: word
+    part: raw
+    words:
+    - "SAProuter"
+    - "network interface"
+    condition: and
 
-    extractors:
-      - type: regex
-        regex:
-          - "SAProuter ([0-9.]+)"
+  extractors:
+  - type: regex
+    regex:
+    - "SAProuter ([0-9.]+)"
 # digest: 4a0a0047304502204ee92b7e0b901ce3a8f6b7d79e1c38970cdca7e587c2e4f1df9f5a745a22236c022100def425430e4f16827dc806adb7a61bcf385d2128831546c21a7fc8626a24a459:922c64590222798bb761d5b6d8e72950

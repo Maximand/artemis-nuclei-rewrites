@@ -10,19 +10,20 @@ info:
     shodan-query: http.html:"VSG1432-B101"
   tags: tech,zyxel,modem,router,panel,discovery
 
+  description: A Zyxel VSG1432-B101 device's login panel has been identified. This panel provides administrative access to a network device. Unauthorized access could compromise network security. The IT team should verify this device is authorized and properly secured with strong credentials and network access controls.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Welcome to ZyXEL VSG1432-B101::"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Welcome to ZyXEL VSG1432-B101::"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022055152dd05e08ff47444a45a8f26d5f69335f4ee0888f8a5701596efbebdd7d7d02203bf9aa2acd9ec8d51f462d677ecba976dd6b7a8198cf5630bdc0a21f12fe0ae1:922c64590222798bb761d5b6d8e72950

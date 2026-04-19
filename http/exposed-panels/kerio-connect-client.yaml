@@ -4,7 +4,7 @@ info:
   name: Kerio Connect Login Panel - Detect
   author: dhiyaneshDk
   severity: info
-  description: Kerio Connect login panel was detected.
+  description: A Kerio Connect login panel is publicly accessible. This means the service is exposed to the internet, which could be targeted by attackers. The IT team should be aware of this exposure and ensure appropriate security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,18 +17,18 @@ info:
   tags: panel,kerio,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/webmail/login/"
+- method: GET
+  path:
+  - "{{BaseURL}}/webmail/login/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Kerio Connect Client</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Kerio Connect Client</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022029685816e05311c2ea202395ab2b5d2045e5e0304765543999d1344983418cce022100da5329646b900a075aa8495504c16936c6aaae5b351609240b848a4653d7d0dd:922c64590222798bb761d5b6d8e72950

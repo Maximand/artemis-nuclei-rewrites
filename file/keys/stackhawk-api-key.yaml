@@ -5,16 +5,17 @@ info:
   author: hazana
   severity: medium
   reference:
-    - https://docs.stackhawk.com/apidocs.html
+  - https://docs.stackhawk.com/apidocs.html
   metadata:
     verified: true
   tags: file,keys,token
+  description: A StackHawk API key was found in a publicly accessible file. This key could grant unauthorized access to your security scan data, increasing risk of exposure for application vulnerabilities. The IT security team should revoke this key and secure its storage.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        regex:
-          - "hawk\\.[0-9A-Za-z\\-_]{20}\\.[0-9A-Za-z\\-_]{20}"
+  extractors:
+  - type: regex
+    regex:
+    - "hawk\\.[0-9A-Za-z\\-_]{20}\\.[0-9A-Za-z\\-_]{20}"
 # digest: 4a0a004730450220297d107d0c827409fd554ec8e76b0ad34a267639a803ea3084ddbf4722600d11022100c77296c021e944b229f3d0da74d8811dca14b047780ec3886e7feb4e73451532:922c64590222798bb761d5b6d8e72950

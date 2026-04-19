@@ -15,29 +15,30 @@ info:
     fofa-query: icon_hash=762074255
   tags: panel,qdpm,login,discovery
 
+  description: A login panel for the qdPM project management system was detected. This identifies an exposed application that could be a target if not properly managed. The IT team should confirm this system is authorized, actively used, and kept up-to-date with security patches.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/index.php/login'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/index.php/login'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'qdPM'
-          - '/index.php/login/restorePassword'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'qdPM'
+    - '/index.php/login/restorePassword'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022055b0c4d12ec6010500a1cf8dbf51d4d990fd81a9339d165f191bea0eeb60bab402202752127ec41eb4ec2ac2864eee2718266da8d8d6d14b9750cca8d3cc87d8e659:922c64590222798bb761d5b6d8e72950

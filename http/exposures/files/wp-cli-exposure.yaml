@@ -14,20 +14,21 @@ info:
     shodan-query: html:"wp-cli.yml"
   tags: config,exposure,wp-cli,files,vuln
 
+  description: A WP-CLI configuration file is exposed. This could reveal internal settings of your WordPress site, potentially aiding unauthorized access. Your IT team should review and restrict access to this file.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-cli.yml"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-cli.yml"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "apache_modules:"
-          - "mod_rewrite"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "apache_modules:"
+    - "mod_rewrite"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220755b373370c6658916cfa5b06bd7a2612a3e6802606556aba7df149a3d6976780220254e21ab4b61a43210ee3ecca9247250221e095aa4c04ac4fad855b99a8e938b:922c64590222798bb761d5b6d8e72950

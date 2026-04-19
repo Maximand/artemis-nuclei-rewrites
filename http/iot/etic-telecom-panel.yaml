@@ -4,8 +4,8 @@ info:
   name: ETIC Telecom Device Login - Panel
   author: biero-el-corridor
   severity: info
-  description: |
-    ETIC Telecom device login panel was discovered
+  description: |-
+    A login page for an ETIC Telecom device was discovered. This panel could be targeted for unauthorized access. The IT team should review its network exposure and access controls.
   metadata:
     verified: true
     max-request: 1
@@ -13,21 +13,21 @@ info:
   tags: etic,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login.htm"
-      - "{{BaseURL}}/common.etic_cgi_portal/login.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/login.htm"
+  - "{{BaseURL}}/common.etic_cgi_portal/login.html"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Please identify yourself"
-          - "ETIC Telecom device login"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Please identify yourself"
+    - "ETIC Telecom device login"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100d5b6de294c70d5d5b4e76015bc466f49646996fb75a1acbcca2674e722d6f0ac0221008d1759d9515d38b08e62247f9789a959e8231175bc96b7057ec899e74561ab42:922c64590222798bb761d5b6d8e72950

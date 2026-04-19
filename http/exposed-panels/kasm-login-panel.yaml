@@ -4,10 +4,10 @@ info:
   name: Kasm Login Panel - Detect
   author: lum8rjack
   severity: info
-  description: |
-    Kasm workspaces login panel was detected.
+  description: |-
+    A Kasm Workspaces login panel was identified. This indicates an accessible Kasm system, which should be known and managed. The IT team should verify if this system is authorized and properly secured.
   reference:
-    - https://kasmweb.com/
+  - https://kasmweb.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,31 +18,31 @@ info:
   tags: panel,kasm,login,detect,discovery
 
 http:
-  - raw:
-      - |
-        GET /#/login HTTP/1.1
-        Host: {{Hostname}}
-      - |
-        POST /api/login_settings HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/json
+- raw:
+  - |
+    GET /#/login HTTP/1.1
+    Host: {{Hostname}}
+  - |
+    POST /api/login_settings HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
 
-        {"token":null,"username":null}
+    {"token":null,"username":null}
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Kasm</title>'
-          - 'content="Kasm Server'
-          - 'content="Kasm Technologies'
-          - '"html_title": "Kasm'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Kasm</title>'
+    - 'content="Kasm Server'
+    - 'content="Kasm Technologies'
+    - '"html_title": "Kasm'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221009aaf200009b19d4101304f512dbd534f869c5a0a4719c1944e31bfc374d4672202206c748df096c7dc0c77ea6f7e9af49efc8fcc9de68116414b4b1402a8cb3ddda2:922c64590222798bb761d5b6d8e72950

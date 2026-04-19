@@ -4,10 +4,10 @@ info:
   name: YOURLS - Detection
   author: lstatro
   severity: info
-  description: |
-    Detects if the target is running a YOURLS (Your Own URL Shortener) server
+  description: |-
+    This system is running YOURLS, a custom URL shortening service. Identifying all active software is crucial for maintaining an accurate asset inventory and understanding the overall security landscape. The IT team should review this finding.
   reference:
-    - https://github.com/YOURLS/YOURLS
+  - https://github.com/YOURLS/YOURLS
   classification:
     cpe: cpe:2.3:a:yourls:yourls:*:*:*:*:*:*:*:*
   metadata:
@@ -20,33 +20,33 @@ info:
   tags: tech,yourls,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
-    max-redirects: 3
+  redirects: true
+  max-redirects: 3
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>YOURLS'
-          - 'content="YOURLS'
-          - 'alt="YOURLS'
-          - '/yourls-logo'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>YOURLS'
+    - 'content="YOURLS'
+    - 'alt="YOURLS'
+    - '/yourls-logo'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'YOURLS<\/a>([ a-z0-9.-]+)'
-          - 'content="YOURLS([ 0-9.]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'YOURLS<\/a>([ a-z0-9.-]+)'
+    - 'content="YOURLS([ 0-9.]+)"'
 # digest: 4a0a00473045022100e0287541cdc4e7ff3f10a75b508cd8ea5ce60e233e6ac1f31ae31613eb436ab60220421e6bdf28212631f8f513b1b667b4098fb2b465f9acf45e090f64bb8cf369bf:922c64590222798bb761d5b6d8e72950

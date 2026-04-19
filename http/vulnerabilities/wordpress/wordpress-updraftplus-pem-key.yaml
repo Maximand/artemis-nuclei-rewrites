@@ -4,29 +4,29 @@ info:
   name: UpdraftPlus Plugin Pem Key
   author: dhiyaneshDk
   severity: info
-  description: UpdraftPlus wordpress plugin private key leaked with directory listing.
+  description: A private key from the UpdraftPlus WordPress plugin is exposed due to directory listing. This could allow unauthorized access to your website backups or cloud storage, increasing data breach risks. The IT team should secure this key and disable directory listings.
   reference:
-    - https://www.exploit-db.com/ghdb/6437
+  - https://www.exploit-db.com/ghdb/6437
   metadata:
     max-request: 1
   tags: wp-plugin,edb,wordpress,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/wp-content/plugins/updraftplus/includes/'
+- method: GET
+  path:
+  - '{{BaseURL}}/wp-content/plugins/updraftplus/includes/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Index of /"
-          - ".pem"
-          - "updraftplus"
-        condition: and
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Index of /"
+    - ".pem"
+    - "updraftplus"
+    condition: and
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100e0124a4428a3d6badb43de40ee528ca54830e064a0176a0063fcaa48fd8370f50220189e708b55b5175b6e87032ef45551fed1216fa98668a0edce7d7a30e5401e0b:922c64590222798bb761d5b6d8e72950

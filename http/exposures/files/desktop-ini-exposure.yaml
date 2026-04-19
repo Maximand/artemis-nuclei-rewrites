@@ -9,30 +9,31 @@ info:
     shodan-query: 'html:"desktop.ini"'
   tags: exposure,config,files,vuln
 
+  description: A `desktop.ini` file, which configures folder views, is publicly accessible. This exposure could reveal minor internal system details. The IT team should review and restrict access to this file.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/desktop.ini"
+- method: GET
+  path:
+  - "{{BaseURL}}/desktop.ini"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: header
-        negative: true
-        words:
-          - "application/json"
-          - "application/html"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    negative: true
+    words:
+    - "application/json"
+    - "application/html"
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - "[.ShellClassInfo]"
-          - "[LocalizedFileNames]"
-          - "[ViewState]"
-        condition: or
+  - type: word
+    part: body
+    words:
+    - "[.ShellClassInfo]"
+    - "[LocalizedFileNames]"
+    - "[ViewState]"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100cacb589a2291610793ae681c125d810923604f6123de0e67bc3101d7662efc96022100ce48f111ac850b24ec61b58094912c7db48399033b905ea59009a4273f91cfdb:922c64590222798bb761d5b6d8e72950

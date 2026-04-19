@@ -4,10 +4,10 @@ info:
   name: Secnet Intelligent Routing System actpt_5g.data - Information Leak
   author: DhiyaneshDk
   severity: high
-  description: Secnet Intelligent Routing System is exposed.
+  description: A Secnet Intelligent Routing System component (`actpt_5g.data`) is publicly accessible, potentially exposing sensitive network routing data. This could allow unauthorized parties to view critical network configurations. The IT team should review and restrict access to this component.
   reference:
-    - https://mp.weixin.qq.com/s/lNlI5ZtUJG50ipS0WfytUw
-    - https://github.com/gobysec/GobyVuls/blob/master/secnet_Intelligent_Router_actpt_5g.data_Infoleakage.md
+  - https://mp.weixin.qq.com/s/lNlI5ZtUJG50ipS0WfytUw
+  - https://github.com/gobysec/GobyVuls/blob/master/secnet_Intelligent_Router_actpt_5g.data_Infoleakage.md
   metadata:
     verified: true
     max-request: 1
@@ -15,28 +15,28 @@ info:
   tags: info-leak,secnet,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/actpt_5g.data"
+- method: GET
+  path:
+  - "{{BaseURL}}/actpt_5g.data"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"http_username":'
-          - '"http_passwd":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"http_username":'
+    - '"http_passwd":'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '"http_username":"([a-z]+)"'
-          - '"http_passwd":"([a-z]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '"http_username":"([a-z]+)"'
+    - '"http_passwd":"([a-z]+)"'
 # digest: 4a0a00473045022100ec96f1c10bbbaefdc5252cd0b08921d06c991ee8f542c0a63cce04ea856677cb022069f78d1100c54365d156d6105caac7b525862fd63a3409e16c2f17b0c17d6582:922c64590222798bb761d5b6d8e72950

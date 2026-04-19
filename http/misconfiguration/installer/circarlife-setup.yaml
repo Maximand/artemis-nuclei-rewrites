@@ -4,9 +4,9 @@ info:
   name: CirCarLife - Installer
   author: geeknik
   severity: critical
-  description: A CirCarLife admin panel was accessed. CirCarLife is an internet-connected electric vehicle charging station
+  description: An administrative panel for CirCarLife electric vehicle charging stations was found accessible. Unauthorized access could allow control over critical infrastructure. The IT team should immediately secure this panel to prevent disruption or misuse.
   reference:
-    - https://circontrol.com/
+  - https://circontrol.com/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H
     cvss-score: 9.4
@@ -21,26 +21,26 @@ info:
   tags: scada,circontrol,circarlife,setup,exposure,panel,installer,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/html/setup.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/html/setup.html"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: header
-        words:
-          - "CirCarLife Scada"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    words:
+    - "CirCarLife Scada"
 
-      - type: word
-        words:
-          - "<title>- setup</title>"
-          - "Network setup"
-          - "Modem setup"
-          - "Security setup"
-        condition: and
+  - type: word
+    words:
+    - "<title>- setup</title>"
+    - "Network setup"
+    - "Modem setup"
+    - "Security setup"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ffc9850e9819a8e00100e37efca8f74b55188091bf53b728f2d96febdcac431d0220584392b95cc16714ba3176e330dc116496284611cfeaa50c9e198fa0ead6c7ea:922c64590222798bb761d5b6d8e72950

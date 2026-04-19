@@ -4,12 +4,12 @@ info:
   name: 360 Xintianqing - SQL Injection
   author: SleepingBag945
   severity: high
-  description: |
-    The Tianqing Terminal Security Management System, designed for government and enterprise use, faces a SQL injection vulnerability. This flaw could enable attackers to access sensitive database information.
+  description: |-
+    A SQL injection vulnerability was found in the Tianqing Terminal Security Management System. This could allow unauthorized access to sensitive database information. The IT team should apply vendor security patches immediately.
   reference:
-    - https://blog.51cto.com/u_9691128/4295047
-    - https://www.cnvd.org.cn/patchInfo/show/270651
-    - https://github.com/zan8in/afrog/blob/main/v2/pocs/afrog-pocs/CNVD/2021/CNVD-2021-32799.yaml
+  - https://blog.51cto.com/u_9691128/4295047
+  - https://www.cnvd.org.cn/patchInfo/show/270651
+  - https://github.com/zan8in/afrog/blob/main/v2/pocs/afrog-pocs/CNVD/2021/CNVD-2021-32799.yaml
   metadata:
     verified: true
     max-request: 1
@@ -17,27 +17,27 @@ info:
   tags: cnvd2021,cnvd,360,xintianqing,sqli,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/api/dp/rptsvcsyncpoint?ccid=1'
+- method: GET
+  path:
+  - '{{BaseURL}}/api/dp/rptsvcsyncpoint?ccid=1'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"reason":'
-          - '"success"'
-          - '"antiadwa":'
-          - '"clientupgrade":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"reason":'
+    - '"success"'
+    - '"antiadwa":'
+    - '"clientupgrade":'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'application/json'
+  - type: word
+    part: header
+    words:
+    - 'application/json'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220352cd7233936b7f3141b908be0873ec48037c0e56e71f2a391687cef7dba2dde02202f9a3137073a9f1195ebcfbe2755f7c1ee97c3709d3ae0c093c5fa14a29fe4d1:922c64590222798bb761d5b6d8e72950

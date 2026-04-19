@@ -4,7 +4,7 @@ info:
   name: Vertex Tax Installer Panel - Detect
   author: ritikchaddha
   severity: info
-  description: Vertex Tax Installer panel was detected.
+  description: An accessible Vertex Tax installer panel was detected. Such panels can expose system configuration or allow unauthorized changes if not properly secured. The IT team should review its accessibility and secure it.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,18 +15,18 @@ info:
   tags: panel,vertex,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Vertex Tax Installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Vertex Tax Installer'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220252efef68ddf6b8521607417f514c2b56fa684a86fc056bf2e391117f96ed798022031348174903e7629482a21e82b77c18176dd017aa710b246670fe644719e4b14:922c64590222798bb761d5b6d8e72950

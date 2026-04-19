@@ -4,7 +4,7 @@ info:
   name: Nutanix Web Console Login Panel - Detect
   author: gy741
   severity: info
-  description: Nutanix Web Console login panel was detected.
+  description: The Nutanix Web Console login panel was detected. This means the system is accessible, which is a potential entry point for unauthorized access. The IT team should confirm its intended network exposure and implement appropriate access restrictions and strong authentication.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,17 +13,17 @@ info:
   tags: panel,nutanix,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/console/'
+- method: GET
+  path:
+  - '{{BaseURL}}/console/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>Nutanix Web Console</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>Nutanix Web Console</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220674aaf3d45567cb5031e4f58302117a644cc0538a3cf933c9768e98376dd5aa702207eb8d0b348e011bf94a7d2c66d8c43d6e4527dbeefd8b37958499a52c2fc3cf2:922c64590222798bb761d5b6d8e72950

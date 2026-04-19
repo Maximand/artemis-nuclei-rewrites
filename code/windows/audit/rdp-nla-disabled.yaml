@@ -4,7 +4,7 @@ info:
   name: Network Level Authentication for RDP Disabled
   author: princechaddha
   severity: high
-  description: Checks if Network Level Authentication (NLA) for Remote Desktop Protocol is disabled, increasing the risk of unauthorized access.
+  description: Network Level Authentication (NLA) for Remote Desktop (RDP) is disabled. This makes systems more vulnerable to unauthorized access attempts. The IT team should enable NLA for RDP.
   impact: |
     Disabling NLA for RDP exposes the system to potential unauthorized remote access and brute force attacks.
   remediation: |
@@ -14,20 +14,20 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name 'UserAuthentication'
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name 'UserAuthentication'
 
-    matchers:
-      - type: word
-        words:
-          - "UserAuthentication : 0"
+  matchers:
+  - type: word
+    words:
+    - "UserAuthentication : 0"
 # digest: 4a0a00473045022100c672fc3e3cf375ae4e1433961ce0415a469e3d0a75794d319c67c7c7ada0325d02207266cbbe50f25750e2a6e188396638919544e85e612d5a74217be7c45928ebcf:922c64590222798bb761d5b6d8e72950

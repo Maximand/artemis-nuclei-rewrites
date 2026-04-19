@@ -4,7 +4,7 @@ info:
   name: Nostromo Web Server
   author: Shivam Kamboj
   severity: info
-  description: Detected servers running the Nostromo web server by identifying the Server header in HTTP responses.
+  description: This system is using the Nostromo web server, which is an outdated and unsupported software. Running unsupported software can expose the system to known security vulnerabilities. The IT team should review this server and replace it with a modern, supported alternative.
   metadata:
     max-request: 1
     verified: true
@@ -13,20 +13,20 @@ info:
   tags: tech,nostromo,server,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains(header, "nostromo")'
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(header, "nostromo")'
 
-    extractors:
-      - type: regex
-        name: nostromo_version
-        part: header
-        group: 1
-        regex:
-          - 'nostromo\s*([0-9.]+)'
+  extractors:
+  - type: regex
+    name: nostromo_version
+    part: header
+    group: 1
+    regex:
+    - 'nostromo\s*([0-9.]+)'
 # digest: 4b0a004830460221008737d9d4702d379eb3faabb793338077d65db3e39b02b437539900d8b8c05516022100d4757c9b16618a446ca0bb6eefab0c9a8370696e3588cc1e13fcb3ebcbfb108f:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Xing User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Xing user name information check was conducted.
+  description: Publicly available Xing profiles for individuals associated with the organization were identified. This information can be used by attackers for social engineering or targeted phishing attempts. The IT security team and HR should review policies on public professional profiles and inform staff about associated risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.xing.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.xing.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " | XING</title>"
+  - type: word
+    part: body
+    words:
+    - " | XING</title>"
 # digest: 490a00463044022028135171d9c863ccf4340ae07945db34986a1d202fd11995c120491528c3374e022071911a7eaa229638ca5e6a629d44c4bcb2eb6f9901224f6a45bf6859af1d3bf8:922c64590222798bb761d5b6d8e72950

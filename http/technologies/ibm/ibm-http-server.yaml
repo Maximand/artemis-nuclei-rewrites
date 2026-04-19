@@ -13,24 +13,25 @@ info:
     shodan-query: http.title:"IBM-HTTP-Server"
   tags: tech,ibm,discovery
 
+  description: An IBM HTTP Server has been identified. Knowing all active services is crucial for managing security and ensuring proper maintenance. The IT team should confirm this server's purpose and ensure it is authorized and securely configured.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>IBM HTTP Server</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>IBM HTTP Server</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "IBM HTTP Server ([0-9.]+)"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "IBM HTTP Server ([0-9.]+)"
 # digest: 4a0a0047304502205bfe3130ab4cd60ca2846b7b4422825beb6755e9a3f1c2fd3c86c916029dd624022100c87de3f7ad534b3bfe9bd72b03b58a1a92eafa557943e26c6b5b88857c67b542:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Lansweeper Login Panel - Detect
   author: divya_mudgal
   severity: info
-  description: Lansweeper login panel was detected.
+  description: A Lansweeper login panel was found accessible. This system manages IT assets, and its public exposure could provide information to potential attackers. The IT team should review if this panel requires public access and restrict it if not.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,32 +15,32 @@ info:
     vendor: lansweeper
     product: lansweeper
     shodan-query:
-      - title:"Lansweeper - Login"
-      - http.title:"lansweeper - login"
+    - title:"Lansweeper - Login"
+    - http.title:"lansweeper - login"
     fofa-query: title="lansweeper - login"
     google-query: intitle:"lansweeper - login"
   tags: lansweeper,tech,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login.aspx"
+- method: GET
+  path:
+  - "{{BaseURL}}/login.aspx"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        name: login
-        words:
-          - "Lansweeper - Login"
+  matchers-condition: and
+  matchers:
+  - type: word
+    name: login
+    words:
+    - "Lansweeper - Login"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '"\/js\/CustomControls\.js\?([0-9.]+)" type="text\/javascript"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '"\/js\/CustomControls\.js\?([0-9.]+)" type="text\/javascript"'
 # digest: 4a0a00473045022100bd79a629defcda77e34dfb49ed4dfdad67b4c22bbc249f56b5d818be858311d70220745b4649ee31d29dcda069d2997a20be5044bff0d38b8aba51e2a81cca9483e3:922c64590222798bb761d5b6d8e72950

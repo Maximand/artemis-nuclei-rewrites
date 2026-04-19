@@ -4,7 +4,7 @@ info:
   name: ThinkPHP - Detect
   author: pwnhxl
   severity: info
-  description: ThinkPHP was detected.
+  description: The ThinkPHP web framework was detected. Identifying software components helps the IT team maintain an accurate inventory and plan for necessary updates or security assessments.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -20,25 +20,25 @@ info:
   tags: thinkphp,tech,detect,intrusive,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/?s={{randstr}}&c={{randstr}}&a={{randstr}}&m={{randstr}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/?s={{randstr}}&c={{randstr}}&a={{randstr}}&m={{randstr}}"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '/Library/Think/'
-          - '{ Fast & Simple OOP PHP Framework } -- [ WE CAN DO IT JUST THINK ]'
-          - '/thinkphp/library/think/'
-        condition: or
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '/Library/Think/'
+    - '{ Fast & Simple OOP PHP Framework } -- [ WE CAN DO IT JUST THINK ]'
+    - '/thinkphp/library/think/'
+    condition: or
 
-      - type: word
-        part: header
-        words:
-          - 'X-Powered-By: ThinkPHP'
+  - type: word
+    part: header
+    words:
+    - 'X-Powered-By: ThinkPHP'
 # digest: 4a0a00473045022100c7c0b29941c26ce0d20e7459de2408f420990fa020fa2aef3bd2d777ff949f490220415e76c8019b79b0530ec8de0c513fce44814a5f2a15748435cc2822ae0fdce7:922c64590222798bb761d5b6d8e72950

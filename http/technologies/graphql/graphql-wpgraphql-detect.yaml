@@ -4,30 +4,31 @@ info:
   author: princechaddha
   severity: info
   reference:
-    - https://github.com/dolevf/graphw00f/blob/main/graphw00f/lib.py
+  - https://github.com/dolevf/graphw00f/blob/main/graphw00f/lib.py
   tags: tech,graphql,wordpress
 
+  description: The WPGraphQL plugin is active on this WordPress site, exposing a GraphQL API. This makes the site's data accessible via a structured query language, which could be misused if not properly secured. The IT team should confirm its intended use and ensure appropriate access controls are in place.
 http:
-  - method: POST
-    path:
-      - "{{BaseURL}}/graphql"
-      - "{{BaseURL}}/api/graphql"
-      - "{{BaseURL}}/query"
-      - "{{BaseURL}}/"
-    body: '{"query":"query { alias1$1:__typename }"}'
-    headers:
-      Content-Type: application/json
-    redirects: true
+- method: POST
+  path:
+  - "{{BaseURL}}/graphql"
+  - "{{BaseURL}}/api/graphql"
+  - "{{BaseURL}}/query"
+  - "{{BaseURL}}/"
+  body: '{"query":"query { alias1$1:__typename }"}'
+  headers:
+    Content-Type: application/json
+  redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
-          - 400
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
 
-      - type: word
-        words:
-          - 'Syntax Error: Expected Name, found $'
-        part: body
+  - type: word
+    words:
+    - 'Syntax Error: Expected Name, found $'
+    part: body
 # digest: 4a0a00473045022100b95c1eb3d7f7b7dd0d05b404f411b7c74454f4bcaa364e1f0fc8d0f747e1e5ac02204a58586f68555c5dd4ecafe11abf96af5c3181f8366318120db608116c9a8e1a:922c64590222798bb761d5b6d8e72950

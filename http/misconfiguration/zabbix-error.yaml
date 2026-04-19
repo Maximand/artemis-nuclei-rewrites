@@ -4,7 +4,7 @@ info:
   name: Zabbix Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Zabbix panel was detected.
+  description: A Zabbix monitoring system panel was identified. Zabbix often contains sensitive infrastructure information, so its presence requires review to ensure it is securely configured and not publicly exposed. The IT team should verify access controls.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -18,17 +18,17 @@ info:
   tags: zabbix,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Warning [refreshed every 30 sec.]</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Warning [refreshed every 30 sec.]</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100a8ab9310cc6c9681e8beffffe726f44361e5b0f2f09a11e48d321df76fa04bc1022049b2cf9b0958a3c7701196cc4d80673123f5996f038bd0a31d7e75fc04969bbd:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Smelsy User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Smelsy user name information check was conducted.
+  description: Usernames associated with your organization may be publicly discoverable via the Smelsy platform. This information could aid attackers in targeting accounts. The IT team should review Smelsy settings to restrict public exposure of user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.smelsy.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.smelsy.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Smelsy -"
+  - type: word
+    part: body
+    words:
+    - "Smelsy -"
 # digest: 4a0a0047304502203098bd944fc574b97e4e49ac160e5ee25859b83a937661aa1215fe18da55a33d022100e5e58fd9fc82fe41c168ae8577c4757335235731be3cec125c2f14d3c4b9ad0f:922c64590222798bb761d5b6d8e72950

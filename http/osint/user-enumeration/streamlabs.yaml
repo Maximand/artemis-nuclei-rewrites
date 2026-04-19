@@ -4,7 +4,7 @@ info:
   name: StreamLabs User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: StreamLabs user name information check was conducted.
+  description: Publicly discoverable StreamLabs user names were identified. This information could be used for targeted phishing or social engineering. The IT team should review what user information is publicly accessible and assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://streamlabs.com/api/v6/user/{{user}}"
+- method: GET
+  path:
+  - "https://streamlabs.com/api/v6/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a0047304502201ae3046f9f99c1f4479981703d5ce17782a5cfd5ef39fb0e921cadf482b7ffef022100f05dc02257f02f244049e9dce0e270bdcaa99bf5c9f057e25c32863cbd32ce88:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: Flock Safety Camera Admin Panel - Detect
   author: inokii
   severity: info
-  description: |
-    Detected the Flock Safety camera admin panel.
+  description: |-
+    A Flock Safety camera administration panel was detected. This panel manages camera settings and data, and its presence should be known to ensure it is properly secured and monitored by the IT team.
   reference:
-    - https://www.flocksafety.com/products/video-cameras
+  - https://www.flocksafety.com/products/video-cameras
   metadata:
     verified: true
     max-request: 1
@@ -15,21 +15,21 @@ info:
   tags: panel,iot,camera,flock-safety,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Flock Admin</title>"
-          - "com.flocksafety.android.cameraconfig"
-          - "com.flocksafety.android.videorecording"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Flock Admin</title>"
+    - "com.flocksafety.android.cameraconfig"
+    - "com.flocksafety.android.videorecording"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220472022e3127cd944154f77bb72ed2473b0c62435ffac1645a7b304a7ad3299b9022100dee9cd489acf5465d880c99f898ab11b9a726bdafc93ea07d7f10dcfb8891c8c:922c64590222798bb761d5b6d8e72950

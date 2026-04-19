@@ -4,8 +4,8 @@ info:
   name: AdGuard Panel - Detect
   author: ritikchaddha
   severity: info
-  description: |
-    AdGuard panel has been detected.
+  description: |-
+    An AdGuard administration panel was detected. This indicates a system running AdGuard is accessible, which should be part of the organization's asset inventory. The IT team should verify its intended purpose and ensure it is securely configured and necessary.
   classification:
     cpe: cpe:2.3:a:adguard:adguard:*:*:*:*:*:*:*:*
   metadata:
@@ -17,21 +17,21 @@ info:
   tags: adguard,panel,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'AdGuard Home</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'AdGuard Home</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210094b1bd9313eb9bff0292e2c464cbc84b5810c82a2059cd670beb7f1836163bd00220525752ed0644939674a506a01b7d71a24405f90a7f370e60bb71cc95225aff95:922c64590222798bb761d5b6d8e72950

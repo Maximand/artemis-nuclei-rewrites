@@ -4,26 +4,26 @@ info:
   name: Havoc C2 - Detect
   author: pussycat0x
   severity: info
-  description: |
-    Havoc is a modern and malleable post-exploitation command and control framework,
+  description: |-
+    This system appears to be communicating with a Havoc Command and Control (C2) server. This type of server is used by attackers to manage compromised systems, indicating a potential security incident. The IT security team or an external specialist should investigate this finding immediately.
   reference:
-    - https://github.com/HavocFramework/Havoc
-    - https://github.com/montysecurity/C2-Tracker
+  - https://github.com/HavocFramework/Havoc
+  - https://github.com/montysecurity/C2-Tracker
   metadata:
     verified: "true"
     max-request: 1
     shodan-query: 'ssl:postalCode=3540 ssl.jarm:3fd21b20d00000021c43d21b21b43de0a012c76cf078b8d06f4620c2286f5e'
   tags: c2,ssl,tls,ir,osint,malware,havoc,discovery
 ssl:
-  - address: "{{Host}}:{{Port}}"
-    matchers:
-      - type: word
-        part: subject_dn
-        words:
-          - "postalCode=3540"
+- address: "{{Host}}:{{Port}}"
+  matchers:
+  - type: word
+    part: subject_dn
+    words:
+    - "postalCode=3540"
 
-    extractors:
-      - type: json
-        json:
-          - ".issuer_dn"
+  extractors:
+  - type: json
+    json:
+    - ".issuer_dn"
 # digest: 4b0a00483046022100d85243fa30a5e879730352608a8933de2f5f8d1cca9619cffbfffd6e6038f9b1022100f37bcad0101e604141e9c896f99bd0cb95df8c7460becef4040c5c58ce93e27e:922c64590222798bb761d5b6d8e72950

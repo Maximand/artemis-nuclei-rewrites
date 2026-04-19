@@ -4,32 +4,32 @@ info:
   name: costa phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A costa phishing website was detected
+  description: |-
+    A website impersonating 'costa' was identified, which could be a phishing attempt. Such sites aim to trick users into revealing sensitive information. The IT team or security specialist should investigate this finding and consider reporting it.
   reference:
-    - https://costa.co.uk
+  - https://costa.co.uk
   metadata:
     max-request: 1
   tags: phishing,costa,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'The Nation&#x27;s Favourite Coffee Shop | Costa Coffee'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'The Nation&#x27;s Favourite Coffee Shop | Costa Coffee'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"costa.co.uk")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"costa.co.uk")'
 # digest: 490a0046304402201fbd953d807eacf5b4d4eb04a3107b1213da631e533afacefac1db274367a297022066dd1bd1f4b350cc07911c84c6ba893bba6cafaea4f5b965feba86e55f0a7a81:922c64590222798bb761d5b6d8e72950

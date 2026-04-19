@@ -4,7 +4,7 @@ info:
   name: Adult Forum User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Adult Forum user name information check was conducted.
+  description: A username potentially linked to your organization was found on an adult-themed forum. This could pose a reputational risk or indicate policy violations. HR and IT teams should investigate the user and context.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://adultforum.gr/{{user}}-glamour-escorts/"
+- method: GET
+  path:
+  - "https://adultforum.gr/{{user}}-glamour-escorts/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Glamour Escorts "
+  - type: word
+    part: body
+    words:
+    - "Glamour Escorts "
 # digest: 4a0a004730450220633ece21564093d3756bdb7fd977f94b5dc29623407028a54ae3ae8336d127c0022100fc03dc8c220b1c90cf93d6129cde27daa960c03f6fa92540cb197ef24a894375:922c64590222798bb761d5b6d8e72950

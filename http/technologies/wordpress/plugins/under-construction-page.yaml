@@ -5,45 +5,46 @@ info:
   author: ricardomaia
   severity: info
   reference:
-    - https://wordpress.org/plugins/under-construction-page/
+  - https://wordpress.org/plugins/under-construction-page/
   metadata:
     plugin_namespace: under-construction-page
     wpscan: https://wpscan.com/plugin/under-construction-page
   tags: tech,wordpress,wp-plugin,top-100,top-200,discovery
 
+  description: This WordPress site is displaying an 'Under Construction' page. This indicates the site may not be fully operational or is undergoing updates. The web administration team should verify if this status is intentional and temporary, ensuring public access to critical information.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/under-construction-page/readme.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/under-construction-page/readme.txt"
 
-    payloads:
-      last_version: helpers/wordpress/plugins/under-construction-page.txt
+  payloads:
+    last_version: helpers/wordpress/plugins/under-construction-page.txt
 
-    extractors:
-      - type: regex
-        part: body
-        internal: true
-        name: internal_detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  extractors:
+  - type: regex
+    part: body
+    internal: true
+    name: internal_detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-      - type: regex
-        part: body
-        name: detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    name: detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        name: "outdated_version"
-        dsl:
-          - compare_versions(internal_detected_version, concat("< ", last_version))
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    name: "outdated_version"
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
 
-      - type: regex
-        part: body
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 # digest: 4a0a0047304502204e53d7b410f044333c1886e530d02f56c567cc71cb47186c4b6b9adc8c238aeb022100fc459a24707c751b9fe1c229827a66ca412beb49825c1404b19e091f31e7319c:922c64590222798bb761d5b6d8e72950

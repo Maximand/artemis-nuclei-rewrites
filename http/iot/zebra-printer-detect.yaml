@@ -4,9 +4,9 @@ info:
   name: Zebra Printer Detect
   author: gy741
   severity: info
-  description: Zebra Printer panel was detected.
+  description: A Zebra printer's management interface was detected on the network. Identifying all connected devices is crucial for maintaining a secure inventory. The IT team should ensure this device is properly managed.
   reference:
-    - https://www.zebra.com/kr/ko/products/printers.html
+  - https://www.zebra.com/kr/ko/products/printers.html
   classification:
     cpe: cpe:2.3:o:zebra:zt220_firmware:*:*:*:*:*:*:*:*
   metadata:
@@ -18,20 +18,20 @@ info:
   tags: iot,zebra,printer,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Zebra Technologies'
-          - 'PrintServer'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Zebra Technologies'
+    - 'PrintServer'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220641747410229285a1c141190782a06626952b316f0780f87dc3958d5c7dcf289022100e219f5a557de76e5f5d69169c50ab5bac0f7811e2e88163d48fa680112275b0e:922c64590222798bb761d5b6d8e72950

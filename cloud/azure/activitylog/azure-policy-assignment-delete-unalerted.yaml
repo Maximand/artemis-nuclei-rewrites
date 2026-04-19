@@ -3,14 +3,14 @@ info:
   name: Azure Policy Assignment Delete Alert Not Configured
   author: princechaddha
   severity: high
-  description: |
-    Ensure that an Azure activity log alert is used to detect "Delete Policy Assignment" events within your Microsoft Azure cloud account. Activity log alerts get activated when a new activity log event that matches the condition specified in the alert occurs. In this case, the condition used is 'Whenever the Policy Activity Log "Delete policy assignment (policyAssignments)" has "any" level, with "any" status and event is initiated by "any"'.
+  description: |-
+    No alert is configured to detect when Azure policy assignments are deleted. This means critical security or compliance rules could be removed without notice, increasing risk. The IT team should configure an activity log alert for these events.
   impact: |
     Failing to monitor "Delete Policy Assignment" events can lead to unauthorized policy changes that could affect resource compliance and security without notice.
   remediation: |
     Configure alert rules to monitor and notify on "Delete Policy Assignment" events by setting the alert condition to "Microsoft.Authorization/policyAssignments/delete" and ensuring that an action group is attached for notifications.
   reference:
-    - https://docs.microsoft.com/en-us/azure/azure-monitor/platform/alerts-activity-log
+  - https://docs.microsoft.com/en-us/azure/azure-monitor/platform/alerts-activity-log
   tags: cloud,devops,azure,microsoft,policy-assignment,azure-cloud-config
 
 flow: |
@@ -22,38 +22,38 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      az monitor activity-log alert list --output json --query '[?(enabled==`true`)].id'
+- engine:
+  - sh
+  - bash
+  source: |
+    az monitor activity-log alert list --output json --query '[?(enabled==`true`)].id'
 
-    extractors:
-      - type: json
-        name: alertList
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: alertList
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az monitor activity-log alert show --ids "$id" --query 'condition'
+- engine:
+  - sh
+  - bash
+  source: |
+    az monitor activity-log alert show --ids "$id" --query 'condition'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '"field": "operationName"'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '"field": "operationName"'
 
-      - type: word
-        words:
-          - "Microsoft.Authorization/policyAssignments/delete"
-        negative: true
+  - type: word
+    words:
+    - "Microsoft.Authorization/policyAssignments/delete"
+    negative: true
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'id + " does not have the correct alert configuration for Delete Policy Assignment events"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'id + " does not have the correct alert configuration for Delete Policy Assignment events"'
 # digest: 4b0a00483046022100a352128a09f7396a4e8c1f2856b63b542cbbf164e1ed0644bb1f0687af35d452022100b725f82f43effbac428173c9878644416cdd3f75a799a9a576bbd09b0b933ab7:922c64590222798bb761d5b6d8e72950

@@ -14,30 +14,31 @@ info:
     shodan-query: http.component:"Drupal"
   tags: drupal,misconfig,vuln
 
+  description: This Drupal website allows user accounts to be identified, making it easier for attackers to guess valid usernames. This increases the risk of unauthorized access attempts. The IT team should review and configure Drupal to prevent user enumeration.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/user/0"
-      - "{{BaseURL}}/user/1"
-      - "{{BaseURL}}/user/2"
-      - "{{BaseURL}}/user/3"
+- method: GET
+  path:
+  - "{{BaseURL}}/user/0"
+  - "{{BaseURL}}/user/1"
+  - "{{BaseURL}}/user/2"
+  - "{{BaseURL}}/user/3"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        regex:
-          - '(?i)Location: https?:\/\/[\w\.\-]+[:\/\w-]*\/users\/\w+'
-        part: header
+  matchers-condition: and
+  matchers:
+  - type: regex
+    regex:
+    - '(?i)Location: https?:\/\/[\w\.\-]+[:\/\w-]*\/users\/\w+'
+    part: header
 
-      - type: status
-        status:
-          - 301
+  - type: status
+    status:
+    - 301
 
-    extractors:
-      - type: regex
-        part: header
-        regex:
-          - 'users\/\w+'
+  extractors:
+  - type: regex
+    part: header
+    regex:
+    - 'users\/\w+'
 # digest: 4a0a00473045022100f0d170e3adc468975b95995fdfe7765a8532cdfe7b5d15d7d58504ce9b5c2d550220577fc118cc1f1017f4c7b020b53a82c7a2979a0b2f227302989b42e188208aba:922c64590222798bb761d5b6d8e72950

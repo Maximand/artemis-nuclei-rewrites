@@ -4,32 +4,32 @@ info:
   name: Calendly phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Calendly phishing website was detected
+  description: |-
+    An external website mimicking Calendly has been found. Such sites aim to trick staff into revealing sensitive information, risking account compromise. The IT team should assess this threat and consider user advisories or reporting the site.
   reference:
-    - https://calendly.com
+  - https://calendly.com
   metadata:
     max-request: 1
   tags: phishing,calendly,scheduling,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Calendly is the modern scheduling platform that makes “finding time” a breeze. When connecting is easy, your teams can get more done.'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Calendly is the modern scheduling platform that makes “finding time” a breeze. When connecting is easy, your teams can get more done.'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"calendly.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"calendly.com")'
 # digest: 4b0a004830460221009ce4bb5a97fd2f07ae4c12dd46530a28f7973aced68bac1622558fc6cf3f68fd02210098a29c7e18cb0b4265ce77fa02b39340455de1f60f227ad23a97a97549c02cba:922c64590222798bb761d5b6d8e72950

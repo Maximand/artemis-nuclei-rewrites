@@ -4,10 +4,10 @@ info:
   name: Blitapp API Test
   author: daffainfo
   severity: info
-  description: Schedule screenshots of web pages and sync them to your cloud storage
+  description: The Blitapp API endpoint has been identified. This helps your IT team map external services. It's crucial to ensure any associated API keys are properly secured to prevent unauthorized access. Your IT team should review its use and secure any API keys.
   reference:
-    - https://blitapp.com/api/
-    - https://github.com/daffainfo/all-about-apikey/tree/main/blitapp
+  - https://blitapp.com/api/
+  - https://github.com/daffainfo/all-about-apikey/tree/main/blitapp
   metadata:
     max-request: 1
   tags: token-spray,blitapp
@@ -15,19 +15,19 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        GET https://blitapp.com/api/scheduledcapture HTTP/1.1
-        Host: blitapp.com
-        Accept: application/json
-        Api-key: {{token}}
+- raw:
+  - |
+    GET https://blitapp.com/api/scheduledcapture HTTP/1.1
+    Host: blitapp.com
+    Accept: application/json
+    Api-key: {{token}}
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"id"'
-          - '"name"'
-          - '"apps"'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"id"'
+    - '"name"'
+    - '"apps"'
+    condition: and
 # digest: 4a0a004730450220313d416321a90f04b246ea5cc02c25c3ffb63ec8a60ad81c360fc04fbddb9c23022100a2897008622815c759f7589d408ce32a039579865fbcd36c03878319f3e7f73c:922c64590222798bb761d5b6d8e72950

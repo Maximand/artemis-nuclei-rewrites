@@ -4,7 +4,7 @@ info:
   name: Getmonero User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Getmonero user name information check was conducted.
+  description: This finding indicates that a specific username was identified as existing on the Getmonero platform. Such public information can be used for social engineering or reconnaissance. Organizations should be aware of their public digital footprint.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://forum.getmonero.org/user/{{user}}"
+- method: GET
+  path:
+  - "https://forum.getmonero.org/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Monero | User"
+  - type: word
+    part: body
+    words:
+    - "Monero | User"
 # digest: 4a0a00473045022100cd91238db022bd5b52771120c1934b8997d718824af24388c918be788a4f80210220658740e771b55814d43a0aab3aab4d6502a13e5c2d820db72452280d3af3d7b8:922c64590222798bb761d5b6d8e72950

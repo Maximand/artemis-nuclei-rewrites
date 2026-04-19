@@ -4,7 +4,7 @@ info:
   name: Olx User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Olx user name information check was conducted.
+  description: This finding indicates that user names associated with your organization or its personnel are publicly visible on the OLX platform. Such information can be used by malicious actors for social engineering or targeted phishing attempts. The IT or security team should review this exposure to understand potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.olx.pl/oferty/uzytkownik/{{user}}/"
+- method: GET
+  path:
+  - "https://www.olx.pl/oferty/uzytkownik/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Obserwuj wyszukiwanie"
+  - type: word
+    part: body
+    words:
+    - "Obserwuj wyszukiwanie"
 # digest: 490a0046304402200813d20fb294e047e6fc3370631f48d590e33b1d1c947bff9dbe0a26ae16c7dd0220617adf41178f3b34dc0b99feae6de63d96903f833eeb71764b4a9d72dcda5cc1:922c64590222798bb761d5b6d8e72950

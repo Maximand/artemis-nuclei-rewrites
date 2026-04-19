@@ -4,11 +4,11 @@ info:
   name: LocalAI - Detect
   author: s4e-io
   severity: info
-  description: |
-    An instance running LocalAI was detected.
+  description: |-
+    A LocalAI server was detected in your environment. Knowing all active services helps maintain an accurate inventory and manage potential risks. The IT team should verify if this service is authorized and properly configured.
   reference:
-    - https://github.com/mudler/LocalAI
-    - https://localai.io/
+  - https://github.com/mudler/LocalAI
+  - https://localai.io/
   metadata:
     verified: true
     max-request: 1
@@ -19,15 +19,15 @@ info:
   tags: localai,tech,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains_all(body, "alt=\"LocalAI Logo\"", "<title>LocalAI")'
-          - 'status_code == 200'
-        condition: and
+  host-redirects: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_all(body, "alt=\"LocalAI Logo\"", "<title>LocalAI")'
+    - 'status_code == 200'
+    condition: and
 # digest: 490a004630440220254af285ca63aee8815a892b6ab8ab611c470c1ffddd9c07f91f14546b14d8fd0220536f17b491ce6df474e3ecd696e4555b37fd87c62abdd85bf1d1802859799cdc:922c64590222798bb761d5b6d8e72950

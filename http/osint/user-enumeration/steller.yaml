@@ -4,7 +4,7 @@ info:
   name: Steller User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Steller user name information check was conducted.
+  description: User names on the Steller platform appear to be publicly discoverable. This information could be used by attackers for targeted phishing or account takeover attempts. The IT team should review Steller's privacy settings to restrict user name visibility.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://steller.co/{{user}}"
+- method: GET
+  path:
+  - "https://steller.co/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " on Steller</title>"
+  - type: word
+    part: body
+    words:
+    - " on Steller</title>"
 # digest: 4b0a00483046022100a358d09b57170ea49834b8839fadaa4135d6d8dd89d61a6debd893a4f5b9e941022100ade0b74cf77a05ca90c6f8b24827edc85f6017c87fc9f1cc656e6a9e05705115:922c64590222798bb761d5b6d8e72950

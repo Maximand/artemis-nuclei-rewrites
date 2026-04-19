@@ -4,7 +4,7 @@ info:
   name: Bblog ru User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Bblog ru user name information check was conducted.
+  description: Usernames may be publicly discoverable on bblog.ru. This exposure can simplify targeted phishing or password guessing attacks against your staff. Your IT team should review public information exposure related to organizational accounts.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.babyblog.ru/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.babyblog.ru/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "@"
+  - type: word
+    part: body
+    words:
+    - "@"
 # digest: 4a0a0047304502205cb7602e69daec5a810612fa311fc41bdd1a9aa4fdf03d010d9e699ff9c9111f022100cdf716fe7d49bd8c9688f11e6c1b9e692c43b4bc41df536d357515fd484df638:922c64590222798bb761d5b6d8e72950

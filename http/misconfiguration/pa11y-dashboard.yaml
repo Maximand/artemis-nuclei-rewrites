@@ -4,7 +4,7 @@ info:
   name: Pa11y Dashboard Exposure
   author: tess
   severity: low
-  description: Pa11y Dashboard is exposed.
+  description: The Pa11y Dashboard, an accessibility testing tool, is publicly accessible. This exposure could unintentionally reveal details about your web applications' accessibility issues or internal testing environment. The IT team should review and restrict access to this dashboard.
   metadata:
     verified: true
     max-request: 1
@@ -12,25 +12,25 @@ info:
   tags: misconfig,exposure,pa11y,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Pa11y Dashboard"
-          - "Add new URL"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Pa11y Dashboard"
+    - "Add new URL"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100bd3ca3492a3218ecc34074e0c157c5f70396635ab6ff06186b3e0db662581cb6022100edfdba5b1b9c2182e4bbecee46f0d816f7c9f5d8bdb4528620e42fa138d41356:922c64590222798bb761d5b6d8e72950

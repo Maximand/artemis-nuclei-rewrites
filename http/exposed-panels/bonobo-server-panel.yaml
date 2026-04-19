@@ -4,8 +4,8 @@ info:
   name: Bonobo Git Server Login Panel - Detect
   author: bhutch
   severity: info
-  description: |
-    Bonobo Git Server login panel was detected.
+  description: |-
+    A login page for Bonobo Git Server was found. This indicates a system managing your code is publicly accessible. The IT team should review its configuration to ensure proper access controls are in place.
   classification:
     cpe: cpe:2.3:a:bonobogitserver:bonobo_git_server:*:*:*:*:*:*:*:*
   metadata:
@@ -17,29 +17,29 @@ info:
   tags: panel,bonobo,git,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/git"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/git"
 
-    host-redirects: true
-    max-redirects: 2
-    stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<a href="https://github.com/jakubgarfield/Bonobo-Git-Server">'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<a href="https://github.com/jakubgarfield/Bonobo-Git-Server">'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?i)bonobo git server \((.*)\)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?i)bonobo git server \((.*)\)'
 # digest: 4b0a00483046022100a6d04d30775a9837702a750a0114882f79c2613d46a73bb22ca0fd90bb23486b022100a15e42d44ab5c5f5194d12e9fcd2963ab15473196291cc6ab2b48455f00907dd:922c64590222798bb761d5b6d8e72950

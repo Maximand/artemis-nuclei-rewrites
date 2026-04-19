@@ -4,7 +4,7 @@ info:
   name: CudaTel Login Panel - Detect
   author: arafatansari
   severity: info
-  description: CudaTel login panel was detected.
+  description: A CudaTel login panel has been identified, which could be a target for unauthorized access attempts. The IT team should review its public accessibility and security configuration.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,19 +15,19 @@ info:
   tags: panel,cudatel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'CudaTel Communications Server'
-          - 'alt="CudaTel'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'CudaTel Communications Server'
+    - 'alt="CudaTel'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100930382a96fe8a89947dd683081f7ec002d89ccbc7f219a3bb97c910333ed09040221009d049c48c47f4ba3a284e7c8e3747a92848c89f4d9f1706a9b79a0d3c7542ee8:922c64590222798bb761d5b6d8e72950

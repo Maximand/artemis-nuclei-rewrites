@@ -12,34 +12,35 @@ info:
     vendor: misp
     product: misp
     shodan-query:
-      - http.title:"Users - MISP"
-      - http.title:"users - misp"
-      - http.title:"Errors - MISP"
-      - http.title:"errors - misp"
-      - http.favicon.hash:-137577333
+    - http.title:"Users - MISP"
+    - http.title:"users - misp"
+    - http.title:"Errors - MISP"
+    - http.title:"errors - misp"
+    - http.favicon.hash:-137577333
     fofa-query:
-      - title="users - misp"
-      - title="errors - misp"
-      - icon_hash="-137577333"
+    - title="users - misp"
+    - title="errors - misp"
+    - icon_hash="-137577333"
     google-query: intitle:"users - misp"
   tags: panel,misp,discovery
 
+  description: A MISP (Malware Information Sharing Platform) panel was detected. This system is used for sharing critical threat intelligence. Its accessibility should be carefully managed. The IT team should confirm its intended exposure and ensure appropriate access controls are in place.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/users/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/users/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "https://github.com/MISP/MISP"
-          - "<title>Users - MISP</title>"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "https://github.com/MISP/MISP"
+    - "<title>Users - MISP</title>"
+    condition: or
 
-      - type: status
-        status:
-          - 200
-          - 500
-        condition: or
+  - type: status
+    status:
+    - 200
+    - 500
+    condition: or
 # digest: 4a0a004730450220336fca3ff0e46262293ccb050cef74a130fb526a24e767ec99d4b8c736d1797f022100f5b4d4180db990ec24814d3482f7127152a9a3f1dc985f56573e78b266e662d7:922c64590222798bb761d5b6d8e72950

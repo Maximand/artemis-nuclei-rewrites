@@ -4,7 +4,7 @@ info:
   name: Verizon Router Panel - Detect
   author: theamanrawat
   severity: info
-  description: Verizon router panel was detected.
+  description: A Verizon router administration panel was found. While not a direct vulnerability, exposed panels can be targeted by attackers. The IT team should verify its security, including strong passwords and restricted access.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,18 +18,18 @@ info:
   tags: panel,verizon,router,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Verizon Router</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Verizon Router</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221009c10e831c0453933adf56f83171c32b47e871a08f11070413f6b9cd0cf9527af022009898b259524dccf8c4ce9f708f0a2fef545e8b5ee13458d472acd789028297c:922c64590222798bb761d5b6d8e72950

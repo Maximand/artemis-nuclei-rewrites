@@ -4,9 +4,9 @@ info:
   name: Geoserver Admin - Default Login
   author: For3stCo1d,professorabhay,ritikchaddha
   severity: high
-  description: Geoserver default admin credentials were discovered.
+  description: A Geoserver instance is using default administrator credentials. This allows unauthorized access, risking data manipulation or service disruption. The IT team should immediately change these default credentials.
   reference:
-    - http://geoserver.org/
+  - http://geoserver.org/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L
     cvss-score: 8.3
@@ -21,30 +21,30 @@ info:
   tags: geoserver,default-login,vuln
 
 http:
-  - raw:
-      - |
-        POST /geoserver/j_spring_security_check HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded
+- raw:
+  - |
+    POST /geoserver/j_spring_security_check HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
 
-        username={{user}}&password={{pass}}
-      - |
-        GET /geoserver/web/ HTTP/1.1
-        Host: {{Hostname}}
+    username={{user}}&password={{pass}}
+  - |
+    GET /geoserver/web/ HTTP/1.1
+    Host: {{Hostname}}
 
-    attack: pitchfork
-    payloads:
-      user:
-        - admin
-      pass:
-        - geoserver
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: dsl
-        dsl:
-          - "contains(tolower(location_1), '/geoserver/web') && contains(body_2, '<span>admin</span>')"
-          - "!contains(tolower(location_1), 'error=true')"
-          - 'status_code_1 == 302'
-        condition: and
+  attack: pitchfork
+  payloads:
+    user:
+    - admin
+    pass:
+    - geoserver
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: dsl
+    dsl:
+    - "contains(tolower(location_1), '/geoserver/web') && contains(body_2, '<span>admin</span>')"
+    - "!contains(tolower(location_1), 'error=true')"
+    - 'status_code_1 == 302'
+    condition: and
 # digest: 4b0a0048304602210097696ea05121d6da25d5352300273d57fb3efaeb60975c3ecbafc96efefbd804022100ec11644d8cbd8fefa22ba1b3a5b7abd09ffb1c156b8869b18ea02e7d522bfb09:922c64590222798bb761d5b6d8e72950

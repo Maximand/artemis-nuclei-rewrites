@@ -4,8 +4,8 @@ info:
   name: Yacht Login Panel - Detect
   author: Fur1na
   severity: info
-  description: |
-    Yacht is a web management platform for managing Docker containers.
+  description: |-
+    A Yacht login panel, used for managing Docker containers, is accessible. Publicly exposed management interfaces increase the risk of unauthorized access to critical systems. The IT team should review its accessibility and security.
   metadata:
     verified: true
     max-request: 1
@@ -13,23 +13,23 @@ info:
   tags: panel,yacht,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Yacht</title>"
-          - "but Yacht do"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Yacht</title>"
+    - "but Yacht do"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022011833f4ca2df0be3cea8e8371c6ad997f95afba624837cdb6c2262df0116c9bd0220737bb567c9b2411a8f5cec49b69330c860d0e1340809d752f2bd62c47bc2416c:922c64590222798bb761d5b6d8e72950

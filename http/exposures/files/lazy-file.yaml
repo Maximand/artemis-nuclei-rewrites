@@ -4,23 +4,23 @@ info:
   name: Lazy File Manager
   author: amsda
   severity: medium
-  description: lfm.php file in exposed in Lazy File Manager.
+  description: The 'lfm.php' file for Lazy File Manager is publicly accessible. This exposure could allow unauthorized file access or management, risking data breaches. The IT team should review and restrict access to this file immediately.
   metadata:
     max-request: 1
   tags: exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/lfm.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/lfm.php"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - Lazy File Manager
+  - type: word
+    words:
+    - Lazy File Manager
 # digest: 490a0046304402206ad9c2105689713bac3bf22c7925f17edff6f738ee6c9529570665650b6b3868022027abf9f29d4aef9af338d52cd1bdc8ffd20709c3f81bb0dd9124edfccd77f893:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: V2X Control - Dashboard Exposure
   author: DhiyaneshDk
   severity: low
-  description: V2X Control Dashboard is exposed.
+  description: A V2X Control Dashboard is publicly accessible. This exposure could allow unauthorized access to critical infrastructure controls, risking operational disruption. The IT team should review and restrict public access to this dashboard.
   reference:
-    - https://www.facebook.com/photo/?fbid=606940284809828&set=a.467014098802448
+  - https://www.facebook.com/photo/?fbid=606940284809828&set=a.467014098802448
   metadata:
     verified: true
     max-request: 1
@@ -14,20 +14,20 @@ info:
   tags: misconfig,exposure,v2x,control,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>V2X control</title>'
-          - 'Chemtronics'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>V2X control</title>'
+    - 'Chemtronics'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220411c65b622bcf4295982f22e7983aa766c9f8b6167a24a8796c08c06f665b76302205e13160d2df36328944b088dd2e1d7e972ecc51676e49cb4a1943af574a1df44:922c64590222798bb761d5b6d8e72950

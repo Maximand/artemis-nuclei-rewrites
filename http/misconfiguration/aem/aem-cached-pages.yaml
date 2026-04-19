@@ -4,9 +4,9 @@ info:
   name: Invalidate / Flush Cached Pages on AEM
   author: hetroublemakr
   severity: low
-  description: Cached Pages on AEM can be Flushed.
+  description: The AEM system allows cached pages to be flushed, which could be misused to disrupt website performance or increase server load. The IT team should review and restrict access to this function.
   reference:
-    - https://twitter.com/AEMSecurity/status/1244965623689609217
+  - https://twitter.com/AEMSecurity/status/1244965623689609217
   classification:
     cpe: cpe:2.3:a:adobe:experience_manager:*:*:*:*:*:*:*:*
   metadata:
@@ -17,22 +17,22 @@ info:
   tags: aem,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/dispatcher/invalidate.cache"
+- method: GET
+  path:
+  - "{{BaseURL}}/dispatcher/invalidate.cache"
 
-    headers:
-      CQ-Handle: /content
-      CQ-Path: /content
+  headers:
+    CQ-Handle: /content
+    CQ-Path: /content
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<H1>OK</H1>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<H1>OK</H1>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100fc50a19f9059e6dcba12cb34ec59bb67eae82829d20cf18170ff14367ab9cb88022077396adba3ad63981f7e25fce85385eb8c2418c76a284f55fab4c53009a52c57:922c64590222798bb761d5b6d8e72950

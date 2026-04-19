@@ -4,9 +4,9 @@ info:
   name: Cisco Webex Meetings - Panel
   author: Eyonn
   severity: info
-  description: Detects Cisco Webex Meetings panel by requesting the modern Webex dashboard and matching unique Webex HTML markers.
+  description: A Cisco Webex Meetings panel was detected. This indicates an accessible system that could be a target for unauthorized access if not properly secured. The IT team should review its configuration and ensure appropriate access controls are in place.
   reference:
-    - https://www.webex.com/
+  - https://www.webex.com/
   metadata:
     verified: true
     max-request: 1
@@ -17,24 +17,24 @@ info:
   tags: panel,cisco,webex,detect,discovery,login
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
+  redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Cisco Webex Meetings"
-          - 'content="Cisco Webex Site'
-          - 'webexTimezoneId":'
-          - 'webexClientId":'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Cisco Webex Meetings"
+    - 'content="Cisco Webex Site'
+    - 'webexTimezoneId":'
+    - 'webexClientId":'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402200d9a9ce2ccd63515fa8bfbbde3844233bb592d59aa66a95ff0f3dd429f6ccc1d02200a55b128c16535d83c28d78f51aaf98c06244ae0059a099555abf97d367a2871:922c64590222798bb761d5b6d8e72950

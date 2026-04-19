@@ -4,7 +4,7 @@ info:
   name: Drum User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Drum user name information check was conducted.
+  description: Usernames for the 'Drum' platform were found publicly accessible. This exposure could aid attackers in guessing passwords or targeting staff with phishing. The IT team should review why this information is public and limit its visibility to reduce unauthorized access risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://drum.io/{{user}}/"
+- method: GET
+  path:
+  - "https://drum.io/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "firstName"
+  - type: word
+    part: body
+    words:
+    - "firstName"
 # digest: 4b0a00483046022100874ede6adda61134d36bd75f3fd7eb17ddcd37059abf10a047a50932b7c4993b022100f65759154fc40c3ee5b047be7873d72ab3cfa6bdaa05bceb0c7c21c8199057d1:922c64590222798bb761d5b6d8e72950

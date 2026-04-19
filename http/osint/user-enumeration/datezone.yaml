@@ -4,7 +4,7 @@ info:
   name: Datezone User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Datezone user name information check was conducted.
+  description: User names associated with your organization were found on the Datezone platform. This public information could be used for social engineering or targeted attacks. Your IT or HR team should review this exposure to assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.datezone.com/users/{{user}}/"
+- method: GET
+  path:
+  - "https://www.datezone.com/users/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "profile_status"
+  - type: word
+    part: body
+    words:
+    - "profile_status"
 # digest: 4a0a00473045022100f7cec44d125c24ad91167111faca295506a61f7161d216d61f7274d8a231dd3002203e9cb86301354de4fe356ce8911c11da0de1cc3f54b812be18e7885433302697:922c64590222798bb761d5b6d8e72950

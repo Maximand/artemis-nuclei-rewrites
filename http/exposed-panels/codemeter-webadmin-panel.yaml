@@ -4,7 +4,7 @@ info:
   name: CodeMeter - WebAdmin Panel Access
   author: Techryptic (@Tech)
   severity: info
-  description: CodeMeter WebAdmin panel was accessed.
+  description: The CodeMeter WebAdmin panel is accessible. This administrative interface could be a target for unauthorized access or information gathering. The IT team should review its purpose and ensure it is securely configured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-668
@@ -16,19 +16,19 @@ info:
   tags: codemeter,webadmin,panel,wibu,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Set-Cookie: CmWebAdminSession"
-        part: header
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Set-Cookie: CmWebAdminSession"
+    part: header
 
-      - type: status
-        status:
-          - 301
-          - 302
+  - type: status
+    status:
+    - 301
+    - 302
 # digest: 4a0a00473045022100ca50b4f604e363007636499e2fef27ae6164394dea89fc99e7ae3937e60b206c02200952a9c2f8cf9ffdc170be420b4278a06f779520cb012bd51be2dbf9228a1c06:922c64590222798bb761d5b6d8e72950

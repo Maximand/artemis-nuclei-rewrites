@@ -5,22 +5,23 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/shopify.yml
-    - https://shopify.dev/apps/auth
-    - https://shopify.dev/changelog/app-secret-key-length-has-increased
+  - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/shopify.yml
+  - https://shopify.dev/apps/auth
+  - https://shopify.dev/changelog/app-secret-key-length-has-increased
   metadata:
     verified: true
     max-request: 1
   tags: shopify,token,exposure,vuln
 
+  description: A legacy Shopify private app access token was found. This token could grant unauthorized access to your store's data and functions. Your IT team should revoke this token and transition to modern, secure authentication methods.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - '\b(shppa_[a-fA-F0-9]{32})\b'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - '\b(shppa_[a-fA-F0-9]{32})\b'
 # digest: 4b0a00483046022100ad0222a43b9d8648add4bde8886ef04e9f6aceee2eae92a0ac23ef152a4840c8022100a6d50a07814e94ea701336da5778ef0a90a5436925da697a72b251455072b854:922c64590222798bb761d5b6d8e72950

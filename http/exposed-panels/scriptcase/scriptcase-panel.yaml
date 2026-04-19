@@ -5,8 +5,8 @@ info:
   author: Ricardo Maia (Brainfork)
   severity: info
   reference:
-    - https://www.scriptcase.com.br
-    - https://www.scriptcase.net
+  - https://www.scriptcase.com.br
+  - https://www.scriptcase.net
   classification:
     cpe: cpe:2.3:a:scriptcase:scriptcase:*:*:*:*:*:*:*:*
   metadata:
@@ -17,32 +17,33 @@ info:
     shodan-query: title:"ScriptCase"
   tags: panel,scriptcase,discovery
 
+  description: A ScriptCase development and administration panel has been identified. If exposed without proper security, this could allow unauthorized access to application development tools or configurations. The IT team should review its accessibility and restrict it as needed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/devel/iface/"
-      - "{{BaseURL}}/scriptcase/devel/iface/"
+- method: GET
+  path:
+  - "{{BaseURL}}/devel/iface/"
+  - "{{BaseURL}}/scriptcase/devel/iface/"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        regex:
-          - '(?i)(ScriptCase)'
-          - '(?i)(NetMake)'
-          - '(?i)(Login)'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: regex
+    regex:
+    - '(?i)(ScriptCase)'
+    - '(?i)(NetMake)'
+    - '(?i)(Login)'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        name: version
-        part: body
-        group: 2
-        regex:
-          - '(Vers&atilde;o|Version|Versão)\b.*\s(\d.*\d)'
+  extractors:
+  - type: regex
+    name: version
+    part: body
+    group: 2
+    regex:
+    - '(Vers&atilde;o|Version|Versão)\b.*\s(\d.*\d)'
 # digest: 4a0a0047304502205d29d08bee727635a8417ae9528a7c49c68fc0a858e687ba939ca542cfbf3874022100c1c5ec326a267d98f53502bd96ca8e678bae193e9a262679dc7937361b42e510:922c64590222798bb761d5b6d8e72950

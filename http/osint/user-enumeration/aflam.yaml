@@ -4,7 +4,7 @@ info:
   name: Aflam User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Aflam user name information check was conducted.
+  description: This finding indicates that user names or related information associated with Aflam are publicly discoverable. This information could be used by attackers for targeted phishing or to guess credentials. The IT team should review Aflam's privacy settings to limit public exposure of user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.aflam4you.net/profile.html?u={{user}}"
+- method: GET
+  path:
+  - "https://www.aflam4you.net/profile.html?u={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ") on بث حي و مباشر"
+  - type: word
+    part: body
+    words:
+    - ") on بث حي و مباشر"
 # digest: 490a0046304402207261512af0ebd15aedefc514609e5f57ffc58876a1d810d448fbadd4b464868b022075a2f70e8d4d713e0da47d78a8203f4e41d6a0bf30b226f99be96acf949707a5:922c64590222798bb761d5b6d8e72950

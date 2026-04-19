@@ -4,9 +4,9 @@ info:
   name: HomeWorks Illumination Web Keypad
   author: geeknik
   severity: low
-  description: HomeWorks Illumination Web Keypad panel was detected.
+  description: A HomeWorks Illumination Web Keypad, an IoT device, is openly accessible. This exposure could allow unauthorized individuals to view or control building systems, posing a security risk. The IT team should review network settings and restrict access to internal networks.
   reference:
-    - https://www.lutron.com
+  - https://www.lutron.com
   metadata:
     verified: true
     max-request: 1
@@ -14,19 +14,19 @@ info:
   tags: misconfig,iot,homeworks,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "HomeWorks Illumination Web Keypad"
-          - "Lutron HomeWorks"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "HomeWorks Illumination Web Keypad"
+    - "Lutron HomeWorks"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220259a9f170af44e4844e34f9187a3ad26313c0821d5609dc1bba23c5571e341d7022044d19e3d786e330441dd97682415efb5081a7e6a3d2e55d6fe5ba50223eee7a1:922c64590222798bb761d5b6d8e72950

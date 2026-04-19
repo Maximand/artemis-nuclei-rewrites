@@ -4,7 +4,7 @@ info:
   name: Oracle PeopleSoft Enterprise Login Panel - Detect
   author: dhiyaneshDk
   severity: info
-  description: Oracle PeopleSoft Enterprise login panel detected.
+  description: An Oracle PeopleSoft Enterprise login panel was found. This indicates a publicly accessible system that could be a target for unauthorized access attempts. The IT team should confirm its intended exposure and ensure it is properly secured with strong access controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -14,26 +14,26 @@ info:
     vendor: oracle
     product: peoplesoft_enterprise
     shodan-query:
-      - http.title:"Oracle Peoplesoft Enterprise"
-      - http.title:"oracle peoplesoft enterprise"
+    - http.title:"Oracle Peoplesoft Enterprise"
+    - http.title:"oracle peoplesoft enterprise"
     fofa-query: title="oracle peoplesoft enterprise"
     google-query: intitle:"oracle peoplesoft enterprise"
   tags: oracle,login,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        condition: and
-        words:
-          - "/signon.html"
-          - "<meta HTTP-EQUIV='Refresh' CONTENT='1"
+  matchers-condition: and
+  matchers:
+  - type: word
+    condition: and
+    words:
+    - "/signon.html"
+    - "<meta HTTP-EQUIV='Refresh' CONTENT='1"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100b844a46a98f18b2bece0d82b9dddcd638756ff73e8401abb63a3296bce56a17a022050939757192089862315f4349a14f130cff4563fdebed93cf2adc5e0f1669e8b:922c64590222798bb761d5b6d8e72950

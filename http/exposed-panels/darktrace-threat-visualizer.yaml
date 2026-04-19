@@ -4,7 +4,7 @@ info:
   name: Darktrace Threat Visualizer Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: Darktrace Threat Visualizer login panel was detected.
+  description: A Darktrace Threat Visualizer login panel is accessible. As a critical security monitoring tool, its internet exposure should be reviewed by the IT team to confirm it is intentional and adequately secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,24 +15,24 @@ info:
     vendor: darktrace
     product: threat_visualizer
     shodan-query:
-      - html:"Darktrace Threat Visualizer"
-      - http.html:"darktrace threat visualizer"
+    - html:"Darktrace Threat Visualizer"
+    - http.html:"darktrace threat visualizer"
     fofa-query: body="darktrace threat visualizer"
   tags: panel,darktrace,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Login | Darktrace Threat Visualizer</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Login | Darktrace Threat Visualizer</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402202f98190988705a330bc0b41da3790cb0a82085fc2aede524c983c031cff229ff022011ec0cf5f93a2e424e90db9d8accfdc1692bf9da52a7f56c115dda414ba60444:922c64590222798bb761d5b6d8e72950

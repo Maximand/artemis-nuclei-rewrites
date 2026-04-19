@@ -4,7 +4,7 @@ info:
   name: PatientsLikeMe User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: PatientsLikeMe user name information check was conducted.
+  description: A username was found on PatientsLikeMe, a health-related social platform. This public information could be used for targeted attacks or to compromise privacy. The IT team should review this finding and consider advising individuals on privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.patientslikeme.com/members/{{user}}"
+- method: GET
+  path:
+  - "https://www.patientslikeme.com/members/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s profile | PatientsLikeMe</title>"
+  - type: word
+    part: body
+    words:
+    - "s profile | PatientsLikeMe</title>"
 # digest: 4b0a00483046022100be09351f3b53b24c9f1e45d29e87408d36f69128c3c4ce77c99eee39868e4e03022100f921a96e972ea1977666e6127a7c39fbc788d9aeea2af1f4fbd062adaa0cba1a:922c64590222798bb761d5b6d8e72950

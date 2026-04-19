@@ -4,8 +4,8 @@ info:
   name: macOS Automatic Login Enabled
   author: geeknik
   severity: high
-  description: |
-    Checks if automatic login is enabled on macOS, allowing users to log in to the system without entering a password upon startup.
+  description: |-
+    Automatic login is enabled on this macOS device. This allows anyone with physical access to bypass the password screen, increasing the risk of unauthorized data access. The IT team should review and disable this setting.
   impact: |
     Enabling automatic login can lead to unauthorized access to the user's account and data if the device is physically accessed.
   remediation: |
@@ -15,20 +15,20 @@ info:
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser 2>&1
+- engine:
+  - sh
+  - bash
+  source: |
+    defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser 2>&1
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 0
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 0
 
-      - type: word
-        words:
-          - "does not exist"
-        negative: true
+  - type: word
+    words:
+    - "does not exist"
+    negative: true
 # digest: 4a0a0047304502206e4abbed2d196fdcfbec430b63cb79ec4c970a766ae1dfa5699ed88c1df29841022100be4e6fe238b571547044d2a5d05526f69078c3f5536e4702b018e13149db8a7a:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: PostHog Login Panel - Detect
   author: theabhinavgaur
   severity: info
-  description: PostHog login panel was detected.
+  description: A PostHog login panel was detected, indicating an administrative interface is publicly accessible. This exposure could attract unauthorized access attempts. The IT team should review its configuration and ensure appropriate access restrictions are applied.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -20,21 +20,21 @@ info:
   tags: panel,posthog,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login?next=/"
+- method: GET
+  path:
+  - "{{BaseURL}}/login?next=/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>PostHog</title>'
-          - 'content="PostHog'
-          - 'POSTHOG_HOST'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>PostHog</title>'
+    - 'content="PostHog'
+    - 'POSTHOG_HOST'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100aec216736113016c69dfed00427be1a8ab410ff9678f25a00524019528a545de022069c39cfdf953138f757ae34705ada95c6b926e2a5743337f8275c53670a8c929:922c64590222798bb761d5b6d8e72950

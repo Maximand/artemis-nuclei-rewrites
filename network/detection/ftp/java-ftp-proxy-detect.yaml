@@ -3,7 +3,7 @@ info:
   name: Java FTP Proxy Service - Detect
   author: pussycat0x
   severity: info
-  description: Java FTP Proxy service was detected.
+  description: A Java FTP Proxy service was identified. These services can introduce security risks if not intentionally deployed and properly secured. The IT team should confirm its purpose and ensure it is authorized and configured securely.
   metadata:
     verified: true
     shodan-query: "Java FTP Proxy Server"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,java,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "Java FTP Proxy Server"
+  matchers:
+  - type: word
+    words:
+    - "Java FTP Proxy Server"
 # digest: 4b0a00483046022100f389c2fa7f96e074340d389183fdc51e58d5ba2503d09937b98c03be29d12c03022100c4370a4cfefb259e72f7a08a6658f8ae366e551f2884a6cc900ba4a1859ec9a5:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Datadog Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: Datadog login panel was detected.
+  description: A Datadog login panel has been identified, indicating an internet-accessible entry point to your monitoring system. The IT team should confirm if this access is intended and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,18 +15,18 @@ info:
   tags: panel,datadog,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/account/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/account/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Datadog: Log In</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Datadog: Log In</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402202ea89cbffe9906d00d1e7ef957bf986a0f8d0528fbd4447f07c7127a465789ed02202945c4186b7816d95dc5c338b1cebba5f2dcf0b54784ef6158dbf9752c6d9e20:922c64590222798bb761d5b6d8e72950

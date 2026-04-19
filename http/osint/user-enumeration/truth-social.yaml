@@ -4,7 +4,7 @@ info:
   name: Truth Social User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Truth Social user name information check was conducted.
+  description: A Truth Social account with a specific username was found. This public information could be used for targeted social engineering or phishing. The IT team should review public digital footprints of key personnel.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://truthsocial.com/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://truthsocial.com/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 490a0046304402201737053fa8df4acb91d38bf5247cae3c26445db9de417ca8ae859516e2fd657b02207fb7a852c07f06d6cffc88995571139513848147dbbc79a2d2df07d9c7ecf449:922c64590222798bb761d5b6d8e72950

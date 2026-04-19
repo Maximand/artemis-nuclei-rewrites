@@ -8,24 +8,25 @@ info:
     max-request: 1
   tags: tech,pega,discovery
 
+  description: Pega Infinity software was detected on this system. This identifies an application that the IT team should include in their asset inventory for proper management and security oversight.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/prweb/PRRestService/unauthenticatedAPI/v1/docs"
+- method: GET
+  path:
+  - "{{BaseURL}}/prweb/PRRestService/unauthenticatedAPI/v1/docs"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"description" :"The Pega API'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"description" :"The Pega API'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: header
-        words:
-          - 'application/json'
+  - type: word
+    part: header
+    words:
+    - 'application/json'
 # digest: 4b0a00483046022100f969aecdaa720297de218fb4ce832beb20ffadf5b10bc586683b18b75102d1ac0221009b86d2aed5f079ddb8c11caf2459f745591c640fe2071c4a8000e22b4e8b9e19:922c64590222798bb761d5b6d8e72950

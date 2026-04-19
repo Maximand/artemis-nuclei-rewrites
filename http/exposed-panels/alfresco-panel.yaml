@@ -4,8 +4,8 @@ info:
   name: Alfresco Content App Panel - Detect
   author: Splint3r7
   severity: info
-  description: |
-    Alfresco Content App panel was detected.
+  description: |-
+    An Alfresco Content App login panel was detected as publicly accessible. This exposure reveals an internal system, which could potentially aid attackers in reconnaissance. The IT team should verify if this access is intentional and adequately secured.
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,14 +14,14 @@ info:
   tags: panel,alfresco,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains(body, "<title>Alfresco Content App")'
-          - 'status_code == 200'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(body, "<title>Alfresco Content App")'
+    - 'status_code == 200'
+    condition: and
 # digest: 4a0a00473045022100a69d62abc0bae8c63e1058bb5b71d8214a2d571f9ceb4198934aaebe11732eb5022038c707be83aeaae3bca4bead63b17e97c838ee60cbdcbce2604f39b65b259b8b:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Producthunt User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Producthunt user name information check was conducted.
+  description: User names potentially linked to your organization or staff were found on Producthunt. This public information could be used for targeted phishing or social engineering. The IT team should review public data sharing policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.producthunt.com/@{{user}}"
+- method: GET
+  path:
+  - "https://www.producthunt.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s profile on Product Hunt"
+  - type: word
+    part: body
+    words:
+    - "s profile on Product Hunt"
 # digest: 490a0046304402206e75053d2ba911c4b0785bdaddd054b007ea5f71d73f986d81427e6847da213d02201fac559ce38f432fb68ff753490c20296b30f9b1fe5946596998fb3b15be0ea0:922c64590222798bb761d5b6d8e72950

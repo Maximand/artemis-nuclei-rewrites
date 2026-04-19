@@ -4,10 +4,10 @@ info:
   name: Tiny RSS Panel - Detect
   author: userdehghani
   severity: info
-  description: |
-    Tiny Tiny RSS is a free RSS feed reader
+  description: |-
+    A Tiny Tiny RSS web application was found. This tool, if not properly secured and updated, could pose a security risk. The IT team should verify its purpose, ensure it's authorized, and confirm it's kept up-to-date.
   reference:
-    - https://tt-rss.org/
+  - https://tt-rss.org/
   classification:
     cpe: cpe:2.3:a:tt-rss:tiny_tiny_rss:*:*:*:*:*:*:*:*
   metadata:
@@ -19,14 +19,14 @@ info:
   tags: panel,tiny-rss,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code==200'
-          - 'contains_any(body, "Tiny Tiny RSS", "ttrss_login", "ttrss_utility")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code==200'
+    - 'contains_any(body, "Tiny Tiny RSS", "ttrss_login", "ttrss_utility")'
+    condition: and
 # digest: 490a00463044022044bedbff679c38df33d4591c04e94b9eb5cda5b1bd4afa8ca2610f78987910040220284069af2fa1e5d6b821389de77f21b8a91a6c52250184ed859a0cbd620cb156:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: RethinkDB Administration Console - Detect
   author: tess
   severity: medium
-  description: RethinkDB Administration Console was detected.
+  description: A RethinkDB Administration Console has been found. This console allows management of your database, and if unsecured, could expose sensitive data to unauthorized users. Your IT team should review its accessibility and ensure it is properly secured.
   reference:
-    - https://rethinkdb.com/
+  - https://rethinkdb.com/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -18,18 +18,18 @@ info:
   tags: misconfig,rethinkdb,console,dashboard,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/#dashboard'
+- method: GET
+  path:
+  - '{{BaseURL}}/#dashboard'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'RethinkDB Administration Console'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'RethinkDB Administration Console'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022008bee8257de471c86c12cfd8340f16d07c510ff2503b59b96de7816db1463d0c0220763644e436821f2f652108613ff1e889ff301ed6cc739bea2a93958d0bfa34cf:922c64590222798bb761d5b6d8e72950

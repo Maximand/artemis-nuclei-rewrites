@@ -4,7 +4,7 @@ info:
   name: Eventum Login Panel - Detect
   author: princechaddha
   severity: info
-  description: Eventum login panel was detected.
+  description: An Eventum login panel, used for helpdesk or issue tracking, was detected. This indicates the system is accessible. The IT team should confirm this system is authorized, necessary, and properly secured to prevent unauthorized access or information exposure.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,27 +19,26 @@ info:
   tags: panel,eventum,mysql,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Login - Eventum</title>'
-          - 'title="Eventum Issues search"'
-        condition: or
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Login - Eventum</title>'
+    - 'title="Eventum Issues search"'
+    condition: or
 
-      - type: word
-        part: body
-        words:
-          - 'Database Error:'
-          - 'There seems to be a problem connecting to the database server specified
-            in your configuration file'
-        condition: and
+  - type: word
+    part: body
+    words:
+    - 'Database Error:'
+    - 'There seems to be a problem connecting to the database server specified in your configuration file'
+    condition: and
 # digest: 490a004630440220261c373ede512cfcc24eb5ff4b39b8bfe533ea82686b9d5c8eb2aa986e811f9b02205e61dbb5a912d0516e4d7001393f593c7b347c84ca11568e66c4f6061d4d13ce:922c64590222798bb761d5b6d8e72950

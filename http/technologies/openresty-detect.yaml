@@ -4,26 +4,26 @@ info:
   name: OpenResty detection
   author: jcockhren
   severity: info
-  description: Some deployments of OpenResty spill their version numbers.
+  description: The OpenResty web server is configured to display its version number. This information could potentially assist attackers in identifying known vulnerabilities. The IT team should review and configure the server to hide this detail.
   metadata:
     max-request: 1
     shodan-query: product:"OpenResty"
   tags: tech,openresty,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: server
-        words:
-          - "openresty"
+  matchers:
+  - type: word
+    part: server
+    words:
+    - "openresty"
 
-    extractors:
-      - type: regex
-        part: header
-        regex:
-          - 'openresty/[0-9.]+'
+  extractors:
+  - type: regex
+    part: header
+    regex:
+    - 'openresty/[0-9.]+'
 # digest: 4b0a004830460221009fa9da73cd2b6f35fe239fb116234fb2a913a8b4e33c618c29d27f8ed510b3a902210085ee1cbbe6120577284484da1c3bedb68dec7401c1e0d7e332962506f18c71e9:922c64590222798bb761d5b6d8e72950

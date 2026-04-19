@@ -4,7 +4,7 @@ info:
   name: MCUUID (Minecraft) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: MCUUID (Minecraft) user name information check was conducted.
+  description: Minecraft user names linked to individuals may be publicly discoverable. This information could be used in social engineering. The IT or security team should be aware of this public data and its potential implications.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://playerdb.co/api/player/minecraft/{{user}}"
+- method: GET
+  path:
+  - "https://playerdb.co/api/player/minecraft/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Successfully found player by given ID."
+  - type: word
+    part: body
+    words:
+    - "Successfully found player by given ID."
 # digest: 490a0046304402201be1c76bc5582c324be85ad6175a8cc6bb6b351a03d4b10358775581820bcfbb0220226360ff220f05a3c243b93dfdb08596b6c2e43fcf19709e72bcf80ab1174dff:922c64590222798bb761d5b6d8e72950

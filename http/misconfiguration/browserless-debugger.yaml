@@ -4,9 +4,9 @@ info:
   name: Exposed Browserless debugger
   author: ggranjus
   severity: medium
-  description: Browserless instance can be used to make web requests. May worth checking /workspace for juicy files.
+  description: An exposed Browserless debugger allows unauthorized web requests and potential access to sensitive system files. This could compromise data or system integrity. The IT team should secure or restrict access to this instance.
   reference:
-    - https://docs.browserless.io/docs/docker.html#securing-your-instance
+  - https://docs.browserless.io/docs/docker.html#securing-your-instance
   classification:
     cpe: cpe:2.3:a:browserless:chrome:*:*:*:*:node.js:*:*:*
   metadata:
@@ -17,20 +17,20 @@ info:
   tags: browserless,unauth,debug,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>browserless debugger</title>"
-          - "<code>Click the ► button to run your code.</code>"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>browserless debugger</title>"
+    - "<code>Click the ► button to run your code.</code>"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220355ea6546f125195121a6d12bf275f86a3afc5dfbb50cbd506ed4b2d5e309e720221008e501da5d1d6a7c994ade9beca024cc3dc52e34a3b57f9b8f4f093fbe2033160:922c64590222798bb761d5b6d8e72950

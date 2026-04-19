@@ -4,7 +4,7 @@ info:
   name: VMware vCenter Converter Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: VMware vCenter Converter panel was detected.
+  description: The VMware vCenter Converter management interface is accessible. While not a direct vulnerability, exposed management interfaces can increase the risk of unauthorized access. The IT team should review its exposure and restrict access to authorized personnel.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,25 +15,25 @@ info:
     vendor: vmware
     product: vcenter_converter_standalone
     shodan-query:
-      - title:"VMware vCenter Converter Standalone"
-      - http.title:"vmware vcenter converter standalone"
+    - title:"VMware vCenter Converter Standalone"
+    - http.title:"vmware vcenter converter standalone"
     fofa-query: title="vmware vcenter converter standalone"
     google-query: intitle:"vmware vcenter converter standalone"
   tags: panel,vmware,vcenter,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'VMware vCenter Converter Standalone'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'VMware vCenter Converter Standalone'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a604cc1e0f7780b8c59c99a63a89d2564dd554e240849f34c788d7a621299d2c022100e63eecfbc07a4801c8d021a04a524632e2b37536192f8745d5ed2abfeaf94832:922c64590222798bb761d5b6d8e72950

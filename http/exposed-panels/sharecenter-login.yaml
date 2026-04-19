@@ -4,9 +4,9 @@ info:
   name: ShareCenter Login Panel - Detect
   author: dhiyaneshDk
   severity: info
-  description: ShareCenter login panel was detected.
+  description: A ShareCenter login panel was found to be publicly accessible. This means the system is exposed to the internet, which could be an unintended risk. The IT team should review and confirm if this public exposure is necessary and properly secured.
   reference:
-    - https://www.exploit-db.com/ghdb/6892
+  - https://www.exploit-db.com/ghdb/6892
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,14 +15,14 @@ info:
   tags: edb,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - "ShareCenter"
-          - "Please Select Your Account"
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - "ShareCenter"
+    - "Please Select Your Account"
+    condition: and
 # digest: 490a0046304402202f78ac4b679d942f01ac63cd86fd8e255fbc90d946976e13fd2bd236c7324e3d02205d0ad576f4decfcfffccde6fe8ad63d6d9507fc85b9105163119cbc163429c83:922c64590222798bb761d5b6d8e72950

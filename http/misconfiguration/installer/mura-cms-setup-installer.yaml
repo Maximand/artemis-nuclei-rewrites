@@ -4,10 +4,10 @@ info:
   name: Mura CMS Setup Page - Exposure
   author: DhiyaneshDK
   severity: high
-  description: |
-    Detects exposed Mura CMS Setup page.
+  description: |-
+    The Mura CMS setup page is exposed. This could allow unauthorized users to configure or reconfigure the system, leading to compromise. The IT team should secure or remove this page.
   reference:
-    - https://www.murasoftware.com/mura-cms/
+  - https://www.murasoftware.com/mura-cms/
   classification:
     cpe: cpe:2.3:a:murasoftware:mura_cms:*:*:*:*:*:*:*:*
   metadata:
@@ -19,18 +19,18 @@ info:
   tags: misconfig,install,exposure,mura-cms,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Mura CMS - Setup"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Mura CMS - Setup"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022053bef74dcab16338e3e7635663354bb86235e5cf5664ff8f7e67d6700ddb33f702210098969d2058fa95a70c5fab8ae466ff111f3a6a013b430cf2a9b5817cb040eefb:922c64590222798bb761d5b6d8e72950

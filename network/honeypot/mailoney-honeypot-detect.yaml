@@ -4,9 +4,8 @@ info:
   name: Mailoney Honeypot - Detect
   author: UnaPibaGeek
   severity: info
-  description: |
-    A Mailoney (SMTP) honeypot has been identified.
-    The response to the 'HELP' command differs from real installations, signaling a possible deceptive setup.
+  description: |-
+    An email server (SMTP) appears to be a honeypot, a system designed to deceive attackers. This could be an intentional security measure or a misconfiguration. The IT team should verify if this honeypot is authorized and properly configured.
   metadata:
     max-request: 1
     vendor: mailoney
@@ -14,17 +13,17 @@ info:
     shodan-query: cpe:"cpe:2.3:a:exim:exim"
   tags: mailoney,exim,smtp,honeypot,ir,cti,network,tcp,discovery
 tcp:
-  - inputs:
-      - data: "HELP\r\n"
-        read: 1024
+- inputs:
+  - data: "HELP\r\n"
+    read: 1024
 
-    host:
-      - "{{Hostname}}"
-    port: 25
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 25
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "502 Error: command \"HELP\" not implemented"
+  matchers:
+  - type: word
+    words:
+    - "502 Error: command \"HELP\" not implemented"
 # digest: 480a00453043021f3931103504a2f7393ff60051e6fafeabf7acbfa821b8057311d19e2041136202201c0b3b0f282fa273dd28a3bf192c42853bb63c2e38af76aab4de373d984113ed:922c64590222798bb761d5b6d8e72950

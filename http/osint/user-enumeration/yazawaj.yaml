@@ -4,7 +4,7 @@ info:
   name: Yazawaj User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Yazawaj user name information check was conducted.
+  description: User names associated with your organization's presence on Yazawaj are publicly discoverable. This could aid attackers in targeting individuals or guessing credentials. The IT team should review user privacy settings on Yazawaj.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.yazawaj.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.yazawaj.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "أنا"
+  - type: word
+    part: body
+    words:
+    - "أنا"
 # digest: 4a0a00473045022029dbf04e9cd38fa9fcec720e60cb433da5df51077f26e90b61ebf375233854d3022100ff788e2378918e3f2a35afe88ac915760e7a202f9771990fff70c2b1554104ba:922c64590222798bb761d5b6d8e72950

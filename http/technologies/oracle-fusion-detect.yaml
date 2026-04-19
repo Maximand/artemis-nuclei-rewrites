@@ -4,8 +4,8 @@ info:
   name: Oracle Fusion Middleware - Detect
   author: rxerium
   severity: info
-  description: |
-    Oracle Fusion Middleware was detected.
+  description: |-
+    Oracle Fusion Middleware has been identified on your network. This information is important for maintaining an accurate inventory of your organization's software assets. Your IT team should ensure this system is properly documented.
   metadata:
     verified: true
     max-request: 1
@@ -13,18 +13,18 @@ info:
   tags: oracle,middleware,detect,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Welcome to Oracle Fusion Middleware"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Welcome to Oracle Fusion Middleware"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e48cfbf0631a49b09400f9a433554629ad5498395ebf459ab8508648678f7ecf022100a871fd1da5ff7aa27673570c4bd4ebc9d2303295bdb6c3f1238267e400ce6d05:922c64590222798bb761d5b6d8e72950

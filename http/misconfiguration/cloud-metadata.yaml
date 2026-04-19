@@ -4,9 +4,9 @@ info:
   name: GCP/AWS Metadata Disclosure
   author: DhiyaneshDk
   severity: low
-  description: GCP/AWS Metadata is exposed.
+  description: Cloud metadata, containing information about your cloud environment (GCP/AWS), is openly accessible. This could expose sensitive system details, increasing risk. Your IT team should review and restrict access to this information.
   reference:
-    - https://www.facebook.com/ExWareLabs/photos/pcb.5605494709514357/5605493856181109/
+  - https://www.facebook.com/ExWareLabs/photos/pcb.5605494709514357/5605493856181109/
   metadata:
     verified: true
     max-request: 1
@@ -14,27 +14,27 @@ info:
   tags: misconfig,exposure,devops,cloud,aws,gcp,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"instance_metadata":'
-          - '"cloud":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"instance_metadata":'
+    - '"cloud":'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '"cloud":"([A-Z]+)",'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '"cloud":"([A-Z]+)",'
 # digest: 4a0a0047304502203de23208d11d97e5882564993fdcd515107eed8b61e5492265f758fec9a319330221009acb24bd412bc5a777274553da061df5bdc3dc1fc814459ef1dbe233229c563c:922c64590222798bb761d5b6d8e72950

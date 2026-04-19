@@ -13,14 +13,15 @@ info:
     shodan-query: http.title:"Apache2 Debian Default Page:"
   tags: tech,apache,discovery
 
+  description: An Apache web server is displaying its default test page. This indicates the server may not be fully configured or is not serving its intended content, potentially exposing server details. The IT team should ensure the correct content is deployed or the server is secured.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - "<title>Apache2 Debian Default Page: It works</title>"
-        part: body
+  matchers:
+  - type: word
+    words:
+    - "<title>Apache2 Debian Default Page: It works</title>"
+    part: body
 # digest: 4a0a0047304502210090907d2ca8ebc5cd3a1d0da99210923aaf5f62a757e9f959c5c0da5ec0dd8cc2022075d90a17fdf60f7030c40f89d8094a9da0476b0921dd7bca7476cba4d4322f4b:922c64590222798bb761d5b6d8e72950

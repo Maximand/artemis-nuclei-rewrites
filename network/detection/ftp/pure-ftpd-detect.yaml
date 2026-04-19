@@ -3,7 +3,7 @@ info:
   name: Pure-FTPd Service - Detect
   author: pussycat0x
   severity: info
-  description: Pure-FTPd FTP service was detected.
+  description: The Pure-FTPd service was detected. FTP services often transmit data without encryption, which can expose sensitive information. The IT team should review if this service is necessary and ensure it's securely configured.
   metadata:
     verified: true
     shodan-query: "Welcome to Pure-FTPd"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,pure-ftpd,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "Welcome to Pure-FTPd"
+  matchers:
+  - type: word
+    words:
+    - "Welcome to Pure-FTPd"
 # digest: 4a0a00473045022100bd1af4044dfda0145d9036f10ab6b1f08f14d40bda505a13c17288de45c922f90220079cc067bf322c28f48d0d6ef0dac1591074524bcc4ee4a469489a845c974dc2:922c64590222798bb761d5b6d8e72950

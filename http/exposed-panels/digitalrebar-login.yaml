@@ -4,10 +4,10 @@ info:
   name: RackN Digital Rebar Login Panel - Detect
   author: c-sh0
   severity: info
-  description: RackN Digital Rebar login panel was detected.
+  description: A RackN Digital Rebar login panel was identified. This is an administrative interface that, if not properly secured, could be a target for unauthorized access. The IT team should ensure this panel is protected with strong authentication and access controls.
   reference:
-    - https://docs.rackn.io/
-    - https://docs.rackn.io/en/latest/doc/server.html#ports
+  - https://docs.rackn.io/
+  - https://docs.rackn.io/en/latest/doc/server.html#ports
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,23 +19,23 @@ info:
   tags: rackn,digitalrebar,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/ui"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/ui"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - 'Digital Rebar'
+  - type: word
+    part: body
+    words:
+    - 'Digital Rebar'
 # digest: 490a004630440220755d37b88dbbc5f42972bec3649e637eda7d329e7c1b57705d6c8eef86f478d102206c439a0c7379d2c6e99c019bc60c2fc5d76177c4cf032b287280e9e963e72561:922c64590222798bb761d5b6d8e72950

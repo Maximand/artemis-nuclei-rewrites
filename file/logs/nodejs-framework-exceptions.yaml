@@ -4,30 +4,30 @@ info:
   name: Node.js Framework Exceptions
   author: Aayush Dhakal
   severity: info
-  description: Detects suspicious Node.js framework exceptions that could indicate exploitation attempts
+  description: Unusual Node.js application errors were detected. These errors could indicate an attempt to exploit a vulnerability. The IT team should investigate these exceptions.
   reference:
-    - https://expressjs.com/en/guide/error-handling.html
-    - https://nodejs.org/en/docs/guides
+  - https://expressjs.com/en/guide/error-handling.html
+  - https://nodejs.org/en/docs/guides
   tags: file,logs,nodejs
 
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        name: exception
-        part: body
-        regex:
-          - 'TypeError'
-          - 'ReferenceError'
-          - 'SyntaxError'
-          - 'ValidationError'
-          - 'UnauthorizedError'
-          - 'ForbiddenError'
-          - 'NotFoundError'
-          - 'InternalServerError'
-          - 'BadRequestError'
-          - 'MongoError'
-          - 'SequelizeDatabaseError'
+  extractors:
+  - type: regex
+    name: exception
+    part: body
+    regex:
+    - 'TypeError'
+    - 'ReferenceError'
+    - 'SyntaxError'
+    - 'ValidationError'
+    - 'UnauthorizedError'
+    - 'ForbiddenError'
+    - 'NotFoundError'
+    - 'InternalServerError'
+    - 'BadRequestError'
+    - 'MongoError'
+    - 'SequelizeDatabaseError'
 # digest: 490a0046304402200fc783dd301ef9385e7c7264003fbc5642229361c76f2703a5941c9386f7a9f402204063ca15f41f5a77d4177ef15da40745838bcff32a2a474a50031f4fc58f4add:922c64590222798bb761d5b6d8e72950

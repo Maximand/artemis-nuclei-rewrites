@@ -4,7 +4,7 @@ info:
   name: cAdvisor - Detect
   author: DhiyaneshDk
   severity: medium
-  description: cAdvisor page was detected.
+  description: A cAdvisor monitoring interface is publicly accessible. This reveals detailed server performance and resource usage, which could help attackers. The IT team should review and restrict access to this page.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -16,23 +16,23 @@ info:
   tags: exposure,misconfig,dashboard,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/containers/'
+- method: GET
+  path:
+  - '{{BaseURL}}/containers/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>cAdvisor - /</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>cAdvisor - /</title>"
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220246f74d3be9e69dde02395c31bc76dfdee725817aef991e18da2dce7f73dbbc2022026032582321acadd237a5508c3d8b475933c184fc63cb6a2fda54682a7b31d70:922c64590222798bb761d5b6d8e72950

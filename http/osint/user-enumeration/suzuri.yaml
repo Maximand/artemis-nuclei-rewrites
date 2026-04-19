@@ -4,7 +4,7 @@ info:
   name: Suzuri User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Suzuri user name information check was conducted.
+  description: A Suzuri user name was found to be publicly discoverable. This public information could be used by attackers for targeted social engineering or phishing attempts. The IT team should review this exposure and its potential implications.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://suzuri.jp/{{user}}"
+- method: GET
+  path:
+  - "https://suzuri.jp/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Items"
+  - type: word
+    part: body
+    words:
+    - "Items"
 # digest: 4b0a00483046022100892ea72140b586ba477fbd99d8565eaad29da205bbaeabd84c49245a184310ea022100cee49515fa20ef5ca5b4b678449836a4fd08cddbee6c9d729c2ae8f5a9e7030f:922c64590222798bb761d5b6d8e72950

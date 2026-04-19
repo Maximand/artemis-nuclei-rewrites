@@ -4,7 +4,7 @@ info:
   name: LibreNMS Login Panel - Detect
   author: pikpikcu
   severity: info
-  description: LibreNMS login panel was detected.
+  description: A LibreNMS network monitoring login panel was identified. As a management interface, it could be targeted by unauthorized users. The IT team should verify its purpose and ensure it is properly secured and monitored.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,18 +17,18 @@ info:
   tags: librenms,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>LibreNMS</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>LibreNMS</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220232bdc55fd6a0ba141eb5726ba0c1ef0f4a05bbfc5393cb0434f36fa49258643022100e431bb4cce064900a36bad28d29fe085e84dc85c2c3575a619eb3d4803587cc4:922c64590222798bb761d5b6d8e72950

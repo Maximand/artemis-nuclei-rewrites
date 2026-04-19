@@ -13,18 +13,19 @@ info:
     shodan-query: http.title:"XAMPP"
   tags: tech,php,xampp,apache,discovery
 
+  description: This server is displaying the default XAMPP welcome page. This indicates a development environment or an unconfigured server, potentially exposing system details to the public. The IT team should review this server's purpose and restrict access if it's not intended for public use.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/dashboard/'
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Welcome to XAMPP</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Welcome to XAMPP</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100dd5e5ff8eac0966b0cea68bf20ba0580a111dbad454a67ffa165fe8082008bbd022100f3c0817ed43f689abc80e97ad3a0e025809b330ac2e3318fd149a3337f04d124:922c64590222798bb761d5b6d8e72950

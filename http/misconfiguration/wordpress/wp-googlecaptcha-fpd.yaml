@@ -4,10 +4,10 @@ info:
   name: WordPress Plugin reCaptcha by BestWebSoft (google-captcha) - Full Path Disclosure
   author: DhiyaneshDk
   severity: low
-  description: |
-    WordPress ManageWP Worker plugin files are publicly accessible without ABSPATH protection, exposing sensitive server path information through PHP error messages when accessed directly.
+  description: |-
+    A WordPress plugin (reCaptcha) is revealing the full path to its files on the server. This information could help attackers understand your system's structure. Your IT team should review and secure plugin file access.
   reference:
-    - https://wordpress.org/plugins/google-captcha/
+  - https://wordpress.org/plugins/google-captcha/
   metadata:
     max-request: 1
     verified: true
@@ -15,15 +15,15 @@ info:
   tags: debug,wordpress,fpd,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/google-captcha/includes/captcha-for-formidable.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/google-captcha/includes/captcha-for-formidable.php"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains(body, "/plugins/google-captcha")'
-          - 'contains_all(body, "Fatal error", "Uncaught Error:")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains(body, "/plugins/google-captcha")'
+    - 'contains_all(body, "Fatal error", "Uncaught Error:")'
+    condition: and
 # digest: 4a0a00473045022100de7654d9299006d419944607bb74c5548fb47422db131ffce2acc28777d50aec022077c2d6b2f4c908f51a66ae70b3d8dc18aed207830e5ae58a4e95e2109fdaf5ac:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Karma Configuration File - Detect
   author: DhiyaneshDk
   severity: medium
-  description: Karma configuration file was detected.
+  description: A Karma configuration file is publicly accessible. This exposure could reveal internal project details or sensitive development settings, which might assist attackers. The IT or development team should review its contents and restrict public access.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -19,22 +19,22 @@ info:
   tags: config,exposure,devops,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/.config/karma.conf.js"
-      - "{{BaseURL}}/karma.conf.js"
+- method: GET
+  path:
+  - "{{BaseURL}}/.config/karma.conf.js"
+  - "{{BaseURL}}/karma.conf.js"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "// Karma configuration"
-          - "module.exports"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "// Karma configuration"
+    - "module.exports"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ed90c6d48f08f66956141f444ffc0c65409c110a4e6af4a508323794b102d08d02202a12fea3e9aeebf532aa5b2d31c86935c8fee790908f617a8d72cf6db164afdb:922c64590222798bb761d5b6d8e72950

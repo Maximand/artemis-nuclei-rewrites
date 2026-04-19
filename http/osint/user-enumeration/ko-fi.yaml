@@ -4,7 +4,7 @@ info:
   name: Ko-Fi User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Ko-Fi user name information check was conducted.
+  description: A public Ko-Fi profile was identified for a specific username. This public information, while often intentional, could be used in social engineering. Individuals should be mindful of their public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://ko-fi.com/{{user}}"
+- method: GET
+  path:
+  - "https://ko-fi.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ">  Buy a Coffee for"
+  - type: word
+    part: body
+    words:
+    - ">  Buy a Coffee for"
 # digest: 4b0a00483046022100c38c2eabe4515d6bc967d1948a5eaec4a19e64c4abb797ac3a33479c598a0f7b022100eb16b554b4065bad0660b7c7fb1f39055997802a519262d9b8261ccc0ada9497:922c64590222798bb761d5b6d8e72950

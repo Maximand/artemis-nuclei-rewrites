@@ -4,7 +4,7 @@ info:
   name: Oxid EShop Installer Exposure
   author: ritikchaddha
   severity: high
-  description: Oxid EShop is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Oxid EShop installation page is exposed, which could allow unauthorized setup or compromise of the system. The IT team should secure or remove this page immediately to prevent potential data or service disruption.
   classification:
     cpe: cpe:2.3:a:oxid-esales:eshop:*:*:*:*:*:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: misconfig,oxid,eshop,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/Setup/index.php/'
+- method: GET
+  path:
+  - '{{BaseURL}}/Setup/index.php/'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'OXID eShop installation'
-          - 'System Requirements'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'OXID eShop installation'
+    - 'System Requirements'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204ca807bb4dded054a0d81bc0dc254e8133f3a6fabfefcd4b18f20c9076f593d8022007e723952dc39023aac9f1a7f432c3accffc0528978b383893b375887334129b:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Artists & Clients User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Artists & Clients user name information check was conducted.
+  description: Usernames on the Artists & Clients platform are publicly discoverable. This information could be used by attackers to guess passwords or launch targeted phishing campaigns. The IT team should review platform settings to restrict username enumeration.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://artistsnclients.com/people/{{user}}"
+- method: GET
+  path:
+  - "https://artistsnclients.com/people/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Member Since"
+  - type: word
+    part: body
+    words:
+    - "Member Since"
 # digest: 490a004630440220560584b221b1dfcf89f78e7db5b8dfaa1b039039492066ec5609873c7e1ce1d102207dbc3fc115e60b99664869c72a5e457892254e8169ffa7829dabed6fd524ef73:922c64590222798bb761d5b6d8e72950

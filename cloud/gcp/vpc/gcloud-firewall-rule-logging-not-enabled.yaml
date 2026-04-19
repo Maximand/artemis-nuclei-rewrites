@@ -4,14 +4,14 @@ info:
   name: Enable Logging for VPC Firewall Rules
   author: princechaddha
   severity: medium
-  description: |
-    Enable Virtual Private Cloud (VPC) firewall rule logging for each firewall rule whose connections you need to log. Firewall rule logging provides valuable insights into the source and destination of traffic, protocols, ports, and actions taken by the rules.
+  description: |-
+    GCP firewall rule logging is not enabled. This makes it difficult to monitor network traffic, identify security threats, or investigate incidents. The IT team should enable logging for critical firewall rules to improve visibility.
   impact: |
     Without firewall rule logging, it is difficult to analyze and monitor network traffic, making it challenging to troubleshoot and ensure compliance with security policies.
   remediation: |
     Enable logging for your VPC firewall rules to capture connection details, including traffic source, destination, and actions taken by the rules.
   reference:
-    - https://cloud.google.com/vpc/docs/using-firewall-rules-logging
+  - https://cloud.google.com/vpc/docs/using-firewall-rules-logging
   tags: cloud,devops,gcp,gcloud,google-cloud-vpc,firewall-logging,security,gcp-cloud-config
 
 flow: |
@@ -28,47 +28,47 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud compute networks list --project $projectId --format="json(name)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud compute networks list --project $projectId --format="json(name)"
 
-    extractors:
-      - type: json
-        name: networks
-        internal: true
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    name: networks
+    internal: true
+    json:
+    - '.[].name'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud compute firewall-rules list --filter="network=$networkName" --sort-by="priority" --format="json(name,disabled,direction,logConfig)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud compute firewall-rules list --filter="network=$networkName" --sort-by="priority" --format="json(name,disabled,direction,logConfig)"
 
-    matchers:
-      - type: word
-        words:
-          - '"enable": false'
-          - '"disabled": false'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - '"enable": false'
+    - '"disabled": false'
+    condition: and
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The firewall rule " + name + " in network " + networkName + " in project " + projectId + " does not have logging enabled."'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"The firewall rule " + name + " in network " + networkName + " in project " + projectId + " does not have logging enabled."'
 # digest: 4b0a00483046022100d5031c3dce754710cfcafe6f799a9421188b95c712f5d77b1b35c6783f1e22ad022100f9a2fbc7b3b8384572f1e2885ea08397e6567d15ead3f3208344aa4884d56f45:922c64590222798bb761d5b6d8e72950

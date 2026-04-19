@@ -4,9 +4,9 @@ info:
   name: Harbor Login Panel - Detect
   author: daffainfo,righettod
   severity: info
-  description: Harbor login panel was detected.
+  description: A Harbor container registry login panel was detected. This indicates a critical system for software deployment is accessible. The IT team should verify its intended exposure and ensure it is properly secured.
   reference:
-    - https://github.com/goharbor/harbor
+  - https://github.com/goharbor/harbor
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -21,25 +21,25 @@ info:
   tags: panel,harbor,linuxfoundation,detect,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/api/v2.0/systeminfo'
-      - '{{BaseURL}}/api/systeminfo'
-      - '{{BaseURL}}/account/sign-in'
-      - '{{BaseURL}}/harbor/sign-in'
+- method: GET
+  path:
+  - '{{BaseURL}}/api/v2.0/systeminfo'
+  - '{{BaseURL}}/api/systeminfo'
+  - '{{BaseURL}}/account/sign-in'
+  - '{{BaseURL}}/harbor/sign-in'
 
-    stop-at-first-match: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(to_lower(body), "<title>harbor</title>", "<harbor-app>", "harbor_version")'
-        condition: and
+  stop-at-first-match: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(to_lower(body), "<title>harbor</title>", "<harbor-app>", "harbor_version")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?i)"harbor_version":\s*"([a-z0-9.\-]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?i)"harbor_version":\s*"([a-z0-9.\-]+)"'
 # digest: 4a0a00473045022051ebf02e5d694b84f43fc9ea8cc6a87e074e9a9d7186ac6f5bf37672edfc565802210097579cf9da3d9fabfb2294e9846ec66f5bcc8469bae269e954276da22baf1d16:922c64590222798bb761d5b6d8e72950

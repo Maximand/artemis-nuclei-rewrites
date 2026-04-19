@@ -4,10 +4,10 @@ info:
   name: Hotjar RUM - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detects Hotjar Web Analytics & Session Recording artifacts.
+  description: |-
+    Hotjar, a web analytics and session recording tool, was detected. This tool can capture detailed user interactions, raising privacy and data security concerns for sensitive information. The IT and legal teams should review its use and ensure compliance with privacy regulations.
   reference:
-    - https://www.hotjar.com/
+  - https://www.hotjar.com/
   metadata:
     max-request: 1
     verified: true
@@ -16,28 +16,28 @@ info:
   tags: tech,discovery,rum,hotjar
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
-    max-redirects: 3
+  redirects: true
+  max-redirects: 3
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code == 200 || status_code == 400"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code == 200 || status_code == 400"
+    condition: and
 
-      - type: regex
-        part: body
-        regex:
-          - "h\\._hjSettings\\s*=\\s*\\{\\s*hjid\\s*:"
-          - "_hjSettings\\s*=\\s*\\{\\s*hjid\\s*:"
-          - "<script[^>]*src=['\"][^'\"]*static\\.hotjar\\.com[^'\"]*['\"]"
-          - "<script[^>]*src=['\"][^'\"]*script\\.hotjar\\.com[^'\"]*['\"]"
-          - "window\\.hj\\s*=\\s*window\\.hj\\s*\\|\\|"
-          - "\\(function\\s*\\([^)]*\\)\\s*\\{[^}]*hotjar[^}]*hjid"
-        condition: or
+  - type: regex
+    part: body
+    regex:
+    - "h\\._hjSettings\\s*=\\s*\\{\\s*hjid\\s*:"
+    - "_hjSettings\\s*=\\s*\\{\\s*hjid\\s*:"
+    - "<script[^>]*src=['\"][^'\"]*static\\.hotjar\\.com[^'\"]*['\"]"
+    - "<script[^>]*src=['\"][^'\"]*script\\.hotjar\\.com[^'\"]*['\"]"
+    - "window\\.hj\\s*=\\s*window\\.hj\\s*\\|\\|"
+    - "\\(function\\s*\\([^)]*\\)\\s*\\{[^}]*hotjar[^}]*hjid"
+    condition: or
 # digest: 4a0a00473045022100c8e636665e759407af827f9d2570ef23b8eba46ef37de7c7ebb5ffada5fd3281022005b0adbb51012cffbe8508c55acf8b3348732d4ff6bc30c88e730b6642a862ce:922c64590222798bb761d5b6d8e72950

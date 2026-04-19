@@ -4,7 +4,7 @@ info:
   name: Hanime User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Hanime user name information check was conducted.
+  description: A specific username was found to exist on the Hanime platform. This Open Source Intelligence (OSINT) can be used to build profiles or for social engineering. The security team should be aware of such external data points.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://hanime.tv/channels/{{user}}"
+- method: GET
+  path:
+  - "https://hanime.tv/channels/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Channel Views"
+  - type: word
+    part: body
+    words:
+    - "Channel Views"
 # digest: 4b0a00483046022100d79c03ddcb3f3ed3cfccdfcfc60c9efaf7bc174e017505a74d88c634b044ebb3022100a85d490ac735c098b47b059bf90041799825353ecbac7bc7b95fe925067adf7d:922c64590222798bb761d5b6d8e72950

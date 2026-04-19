@@ -4,9 +4,9 @@ info:
   name: ActiveAdmin Admin Dasboard Exposure
   author: pdteam
   severity: info
-  description: An ActiveAdmin Admin dashboard was discovered.
+  description: An ActiveAdmin dashboard was found. This panel often contains sensitive data and controls, so its accessibility should be reviewed by the IT team to ensure it is properly secured.
   reference:
-    - https://activeadmin.info/
+  - https://activeadmin.info/
   classification:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:activeadmin:activeadmin:*:*:*:*:ruby:*:*:*
@@ -17,14 +17,14 @@ info:
   tags: panel,activeadmin,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/admin/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/login'
 
-    matchers:
-      - type: word
-        words:
-          - "active_admin_content"
-          - "active_admin-"
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - "active_admin_content"
+    - "active_admin-"
+    condition: and
 # digest: 490a004630440220057f6605497325b761a1f084979dfbcf6ea9512c5eb96793002a3a539437d435022007164d98d3cdc5885cda69f935f800784efae1f635b8ab2fe1ab2f60cb782404:922c64590222798bb761d5b6d8e72950

@@ -3,9 +3,9 @@ id: phoenix-contact-workflow
 info:
   name: Phoenix Contact Security Checks
   author: inokii
-  description: A simple workflow that runs all Phoenix Contact related nuclei templates on a given target.
+  description: This scan checks Phoenix Contact systems for various security weaknesses. Identifying these helps prevent unauthorized access or operational disruption. The IT team should investigate any reported findings to secure these systems.
 
 workflows:
-  - template: http/exposed-panels/phoenix-contact-charx-panel.yaml
-    subtemplates:
-      - tags: phoenix-contact
+- template: http/exposed-panels/phoenix-contact-charx-panel.yaml
+  subtemplates:
+  - tags: phoenix-contact

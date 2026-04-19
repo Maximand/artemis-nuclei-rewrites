@@ -4,11 +4,11 @@ info:
   name: GoCd Encryption Key
   author: dhiyaneshDk
   severity: low
-  description: GoCd Encryption Key is exposed.
+  description: The GoCD encryption key is exposed, which could allow unauthorized parties to access or decrypt sensitive data. The IT team should review and secure this key to prevent data breaches.
   reference:
-    - https://attackerkb.com/assessments/9101a539-4c6e-4638-a2ec-12080b7e3b50
-    - https://blog.sonarsource.com/gocd-pre-auth-pipeline-takeover
-    - https://twitter.com/wvuuuuuuuuuuuuu/status/1456316586831323140
+  - https://attackerkb.com/assessments/9101a539-4c6e-4638-a2ec-12080b7e3b50
+  - https://blog.sonarsource.com/gocd-pre-auth-pipeline-takeover
+  - https://twitter.com/wvuuuuuuuuuuuuu/status/1456316586831323140
   classification:
     cpe: cpe:2.3:a:thoughtworks:gocd:*:*:*:*:*:*:*:*
   metadata:
@@ -19,27 +19,27 @@ info:
   tags: go,gocd,exposure,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/go/add-on/business-continuity/api/cipher.aes"
+- method: GET
+  path:
+  - "{{BaseURL}}/go/add-on/business-continuity/api/cipher.aes"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: regex
-        regex:
-          - "([a-z0-9]){32}"
+  - type: regex
+    regex:
+    - "([a-z0-9]){32}"
 
-      - type: word
-        part: header
-        words:
-          - "text/plain"
+  - type: word
+    part: header
+    words:
+    - "text/plain"
 
-    extractors:
-      - type: regex
-        regex:
-          - "([a-z0-9]){32}"
+  extractors:
+  - type: regex
+    regex:
+    - "([a-z0-9]){32}"
 # digest: 490a004630440220430ebc1e9681c84a0dd0b760d23703a90ded3004b1c673146994f6933fef52ae022075163d88466410da0cd1837307f1cefec5ba7879401107ffa809f5846ae59569:922c64590222798bb761d5b6d8e72950

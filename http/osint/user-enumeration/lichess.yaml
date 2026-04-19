@@ -4,7 +4,7 @@ info:
   name: Lichess User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Lichess user name information check was conducted.
+  description: Public Lichess user information was detected. This data is openly accessible and could be used for social engineering or profiling. The IT team should review if this public presence aligns with organizational policy.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://lichess.org/@/{{user}}"
+- method: GET
+  path:
+  - "https://lichess.org/@/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Activity"
+  - type: word
+    part: body
+    words:
+    - "Activity"
 # digest: 4b0a00483046022100b9ea152222252f7dfdb338d90e0778e065637ef17863087d14cb6b38c3468aa7022100810f6214bbfd04b25869faca6406ca26e3f7fff7a737552614a216b04e5661d4:922c64590222798bb761d5b6d8e72950

@@ -4,11 +4,11 @@ info:
   name: Yonyou UFIDA NC - Information Exposure
   author: SleepingBag945
   severity: medium
-  description: |
-    After logging in and visiting the address where the information was leaked, you will have permission to upload files. Then just go back to the homepage and view the published content directly.
+  description: |-
+    The Yonyou UFIDA NC system is exposing sensitive information. This could allow unauthorized access to internal data or system details. The IT team should review and secure the system's configuration to prevent information leakage.
   reference:
-    - https://mp.weixin.qq.com/s/Lu6Zd9LP3PQsb8uzTIcANQ
-    - https://github.com/zhangzhenfeng/AnyScan/blob/master/AnyScanUI/AnyPoc/data/poc/bugscan/exp%EF%BC%8D2311.py
+  - https://mp.weixin.qq.com/s/Lu6Zd9LP3PQsb8uzTIcANQ
+  - https://github.com/zhangzhenfeng/AnyScan/blob/master/AnyScanUI/AnyPoc/data/poc/bugscan/exp%EF%BC%8D2311.py
   classification:
     cpe: cpe:2.3:a:yonyou:ufida-nc:*:*:*:*:*:*:*:*
   metadata:
@@ -20,19 +20,19 @@ info:
   tags: yonyou,nc,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/service/~iufo/com.ufida.web.action.ActionServlet?TableSelectedID&TreeSelectedID&action=nc.ui.iufo.release.InfoReleaseAction&method=createBBSRelease"
+- method: GET
+  path:
+  - "{{BaseURL}}/service/~iufo/com.ufida.web.action.ActionServlet?TableSelectedID&TreeSelectedID&action=nc.ui.iufo.release.InfoReleaseAction&method=createBBSRelease"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "iufo/web/images/usericon.gif"
-          - "/iufo/web/images/tree/tree_plus.gif"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "iufo/web/images/usericon.gif"
+    - "/iufo/web/images/tree/tree_plus.gif"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220159153cf34b5a9dab3bd0d3bb0675de82b7f7eebd1dac287f500d01fb3de305d022100f50b5a5dec72d6148fd98c0556df2fae26b23d8ff7c03166dd069ab9bd07a806:922c64590222798bb761d5b6d8e72950

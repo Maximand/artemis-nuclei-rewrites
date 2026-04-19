@@ -4,9 +4,9 @@ info:
   name: AChecker Login - Panel Detect
   author: princechaddha
   severity: info
-  description: AChecker login panel was detected.
+  description: An AChecker login panel has been detected. Its presence means an administrative interface is accessible, which could be a target for unauthorized access if not adequately protected. The IT team should review its purpose and security.
   reference:
-    - https://achecker.achecks.ca/checker/index.php
+  - https://achecker.achecks.ca/checker/index.php
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,20 +15,20 @@ info:
   tags: panel,achecker,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/checker/login.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/checker/login.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - ": Web Accessibility Checker</title>"
-          - "AChecker - Copyright"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - ": Web Accessibility Checker</title>"
+    - "AChecker - Copyright"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100dddfaf1cfb1099b88d299cbf795a23f9c504773feda7515b4c91d50283235609022100f84a474a74b692eca5cacdac6fd922a80b8754fafcb7dec261e51ff89a67500c:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Thinfinity VirtualUI Panel - Detect
   author: princechaddha
   severity: info
-  description: Thinfinity VirtualUI panel was detected.
+  description: A Thinfinity VirtualUI management panel was detected. Exposing such interfaces can increase the risk of unauthorized access if not properly secured. The IT team should review its necessity and ensure robust security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -14,25 +14,25 @@ info:
     vendor: cybelesoft
     product: thinfinity_virtualui
     shodan-query:
-      - http.title:"Thinfinity VirtualUI"
-      - http.title:"thinfinity virtualui"
+    - http.title:"Thinfinity VirtualUI"
+    - http.title:"thinfinity virtualui"
     fofa-query: title="thinfinity virtualui"
     google-query: intitle:"thinfinity virtualui"
   tags: panel,thinfinity,virtualui,cybelesoft,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Thinfinity VirtualUI</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Thinfinity VirtualUI</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f366a8ef5d954cc67e17446ce67d4f4eefd13f01a56ba9191f1fdcc432c0ebee02202ce2f26d97f9d1df84b4fcdd3c00399d06e2ac69c2f08e6cef4192080e95409e:922c64590222798bb761d5b6d8e72950

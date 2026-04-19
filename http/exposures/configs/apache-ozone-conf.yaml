@@ -4,8 +4,8 @@ info:
   name: Apache Ozone - Exposure
   author: icarot
   severity: info
-  description: |
-    Detects if path /conf of Apache Ozone web application is exposed.
+  description: |-
+    The Apache Ozone web application is exposing its configuration path (/conf). This could reveal sensitive system details, potentially aiding unauthorized access. The IT team should review and restrict access to this path.
   classification:
     cpe: cpe:2.3:a:apache:ozone:-:*:*:*:*:*:*:*
   metadata:
@@ -16,25 +16,25 @@ info:
   tags: tech,ozone,apache,detect,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/conf"
+- method: GET
+  path:
+  - "{{BaseURL}}/conf"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<source>ozone-default.xml</source>'
-          - 'ozone'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<source>ozone-default.xml</source>'
+    - 'ozone'
+    condition: and
 
-      - type: word
-        part: content_type
-        words:
-          - 'text/xml'
+  - type: word
+    part: content_type
+    words:
+    - 'text/xml'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502201eeb047b0a32bd8968ff761dd0faad06582db051d0368a8b1953534b2984cbe302210080d9783d680fb14c74b18ade099a8901fa3b47366fffc55802ba18e7832f8f2e:922c64590222798bb761d5b6d8e72950

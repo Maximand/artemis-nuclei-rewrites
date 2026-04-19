@@ -4,7 +4,7 @@ info:
   name: NoEscape Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: NoEscape login panel was detected.
+  description: A NoEscape login panel was detected. This panel provides an access point to a system. Its presence should be reviewed by the IT team to confirm its purpose and ensure it is properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,14 +15,14 @@ info:
   tags: panel,noescape,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'NoEscape - Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'NoEscape - Login'
 # digest: 4a0a00473045022006ae0b04a18f3426e7a79a45990459aa21f7c233562fb7a4bb5c732ef616bd20022100fc341202c0d24b36c9fe5f3cd97f76d83fe0cf01d3534ebe7e55ec80bab43312:922c64590222798bb761d5b6d8e72950

@@ -4,34 +4,34 @@ info:
   name: Caviar phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Caviar phishing website was detected
+  description: |-
+    A website impersonating Caviar, designed to trick users into revealing personal information, has been identified. This poses a risk of credential theft or fraud for staff and customers. The IT team should investigate and block access to this site.
   reference:
-    - https://trycaviar.com
+  - https://trycaviar.com
   metadata:
     max-request: 1
   tags: phishing,caviar,food-delivery,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Caviar'
-          - 'et food, grocery, and retail essentials delivered fast. Shop same-day delivery from local stores and restaurants near you.'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Caviar'
+    - 'et food, grocery, and retail essentials delivered fast. Shop same-day delivery from local stores and restaurants near you.'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"trycaviar.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"trycaviar.com")'
 # digest: 4a0a00473045022044a55396923579a6087b91b3cd48ae3384ae8e2eb4679f300a7dbac3e45d1809022100ab24f0b43fb554b191788bc0eb2a0b9ac3224981df17f7411de5d77ec0e8f3d7:922c64590222798bb761d5b6d8e72950

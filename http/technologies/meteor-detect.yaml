@@ -4,11 +4,11 @@ info:
   name: Meteor.js Framework - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detects the presence of Meteor.js, an open-source isomorphic JavaScript web framework written using Node.js.
+  description: |-
+    This system uses the Meteor.js web framework. Identifying technologies helps with IT asset management and security planning. The IT team should ensure this framework is documented as part of the system's inventory.
   reference:
-    - https://www.meteor.com/
-    - https://docs.meteor.com/
+  - https://www.meteor.com/
+  - https://docs.meteor.com/
   metadata:
     verified: true
     max-request: 1
@@ -16,17 +16,17 @@ info:
   tags: tech,discovery,meteor
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
+  redirects: true
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "__meteor_runtime_config__"
-          - "__meteor-css__"
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "__meteor_runtime_config__"
+    - "__meteor-css__"
+    condition: and
 # digest: 490a00463044022028f663ce62de5d7464f9bdc80fd936b6516539a7f87e299c6684f3556338171b02206bcc3650deb11d8a975d8ca971ef0c52ce2de8bb346bfe5e22427dded9308301:922c64590222798bb761d5b6d8e72950

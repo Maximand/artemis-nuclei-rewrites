@@ -4,7 +4,7 @@ info:
   name: Vmst.io (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Vmst.io (Mastodon Instance) user name information check was conducted.
+  description: Publicly discoverable user names were identified on this Vmst.io Mastodon instance. This information can be used by attackers for targeted social engineering. Platform administrators should review and adjust user privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://vmst.io/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://vmst.io/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a004730450221009e4fb9dcb57554113a7a9d2ff51afb67cbaeb4f98ac57b03fff2f1c67054e60102205f3318063684720f7635227bf036d509bab903617de63bc0940f2bab317e6448:922c64590222798bb761d5b6d8e72950

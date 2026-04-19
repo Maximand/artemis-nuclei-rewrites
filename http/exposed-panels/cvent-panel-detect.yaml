@@ -4,7 +4,7 @@ info:
   name: Cvent Login Panel - Detect
   author: tess
   severity: info
-  description: Cvent login panel was detected.
+  description: A Cvent login panel is publicly accessible. While not a vulnerability itself, any exposed login interface can be a target for unauthorized access attempts. The IT team should ensure it is properly secured and monitored.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,22 +15,22 @@ info:
   tags: panel,cvent,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/Login.aspx'
-      - '{{BaseURL}}/manager/login.aspx'
-      - '{{BaseURL}}/GDSHost/Default.aspx'
-      - '{{BaseURL}}/events/EventRsvp.aspx'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/Login.aspx'
+  - '{{BaseURL}}/manager/login.aspx'
+  - '{{BaseURL}}/GDSHost/Default.aspx'
+  - '{{BaseURL}}/events/EventRsvp.aspx'
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Cvent Inc"
-          - "Cvent, Inc."
-        condition: or
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Cvent Inc"
+    - "Cvent, Inc."
+    condition: or
 # digest: 490a0046304402203aa528993266a61d37a93de16297956e03c48e72d69609aa8db4e38cd3c2e7440220057927e5d256bc5419cd3d98abbb3ec3cf3f425be7a4bbf9bfe56a173bbf080a:922c64590222798bb761d5b6d8e72950

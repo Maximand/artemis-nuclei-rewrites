@@ -4,7 +4,7 @@ info:
   name: Igromania User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Igromania user name information check was conducted.
+  description: This finding indicates that a specific username was found to exist on the Igromania platform. This information could be used by attackers to target individuals. The IT team should review user data exposure policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://forum.igromania.ru/member.php?username={{user}}"
+- method: GET
+  path:
+  - "http://forum.igromania.ru/member.php?username={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Форум Игромании - Просмотр профиля:"
+  - type: word
+    part: body
+    words:
+    - "Форум Игромании - Просмотр профиля:"
 # digest: 490a0046304402206cf3744ddd9f9ee15d50cb3c49cd832d5dcf23d9ff269ebccf497de28da180a7022011d484822a3f1fd3d4c428633521c87b64449edfb64f6c9b499eec97f7b5e841:922c64590222798bb761d5b6d8e72950

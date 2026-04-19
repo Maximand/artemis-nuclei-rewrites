@@ -4,7 +4,7 @@ info:
   name: Dell IDRAC Panel - Detect
   author: kazet
   severity: info
-  description: Dell IDRAC panel was detected.
+  description: A Dell iDRAC remote server management interface was detected. This interface provides critical control over server hardware, so the IT team should verify its intended exposure and security settings.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,23 +18,23 @@ info:
   tags: panel,idrac,dell,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/restgui/start.html'
-      - '{{BaseURL}}/login.html'
+- method: GET
+  path:
+  - '{{BaseURL}}/restgui/start.html'
+  - '{{BaseURL}}/login.html'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<idrac-start-screen'
-          - 'thisIDRACText'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<idrac-start-screen'
+    - 'thisIDRACText'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100a395cbbad4e1b31cd5bf9a099b324cc0e02149186b873a06c821bf0dd954351c02205be66ae91743f92e3ec57205f8404dcd8ec8d4de766b181a5022389e88b2126e:922c64590222798bb761d5b6d8e72950

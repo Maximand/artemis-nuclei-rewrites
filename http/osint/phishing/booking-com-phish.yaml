@@ -4,34 +4,34 @@ info:
   name: Booking.com phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Booking.com phishing website was detected
+  description: |-
+    A phishing website impersonating Booking.com was identified. This poses a risk of staff or clients being tricked into revealing sensitive data. The IT team should be aware of this threat and consider reporting it or blocking access.
   reference:
-    - https://booking.com
+  - https://booking.com
   metadata:
     max-request: 1
   tags: phishing,booking,travel,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Booking.com'
-          - 'Booking.com | Official site | The best hotels, flights, car rentals &amp; accommodations'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Booking.com'
+    - 'Booking.com | Official site | The best hotels, flights, car rentals &amp; accommodations'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"booking.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"booking.com")'
 # digest: 4a0a0047304502206b56f0aa93db857ed725a6a8cd84d136a5844e491ce63b12acc74474accef899022100eb3c65de702b306ee0a5fcc6977d1f87ff32468f91807514922cac0fb3ed333b:922c64590222798bb761d5b6d8e72950

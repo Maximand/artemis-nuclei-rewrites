@@ -4,16 +4,16 @@ info:
   name: GKE Node Pools Without Secure Boot Enabled
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that the Secure Boot security feature is enabled for your GKE cluster nodes to protect them against malware and rootkits. Secure Boot helps ensure that the system runs only authentic software by verifying the digital signature of all boot components, and halts the boot process if signature verification fails.
+  description: |-
+    Secure Boot is disabled on GKE cluster nodes, making them vulnerable to malware or unauthorized software during startup. This could compromise system integrity. The IT team should enable Secure Boot for these nodes.
   impact: |
     Without Secure Boot enabled, cluster nodes are more vulnerable to boot-level and kernel-level malware and rootkits that could compromise the entire node's security.
   remediation: |
     Re-create your node pools with Secure Boot enabled using:
     gcloud container node-pools create POOL_NAME --cluster=CLUSTER_NAME --shielded-secure-boot
   reference:
-    - https://cloud.google.com/kubernetes-engine/docs/how-to/shielded-gke-nodes
-    - https://www.trendmicro.com/cloudoneconformity/knowledge-base/gcp/GKE/enable-secure-boot.html
+  - https://cloud.google.com/kubernetes-engine/docs/how-to/shielded-gke-nodes
+  - https://www.trendmicro.com/cloudoneconformity/knowledge-base/gcp/GKE/enable-secure-boot.html
   tags: cloud,devops,gcp,gcloud,gke,kubernetes,security,boot,gcp-cloud-config
 
 flow: |
@@ -37,59 +37,59 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud container clusters list --project $projectId --format="json(name,location)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud container clusters list --project $projectId --format="json(name,location)"
 
-    extractors:
-      - type: json
-        name: clusters
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: clusters
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud container node-pools list --cluster $clusterName --location $location --project $projectId --format="json(name)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud container node-pools list --cluster $clusterName --location $location --project $projectId --format="json(name)"
 
-    extractors:
-      - type: json
-        name: nodePools
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: nodePools
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud container node-pools describe $nodePoolName --cluster $clusterName --location $location --project $projectId --format="yaml(config.shieldedInstanceConfig.enableSecureBoot)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud container node-pools describe $nodePoolName --cluster $clusterName --location $location --project $projectId --format="yaml(config.shieldedInstanceConfig.enableSecureBoot)"
 
-    matchers:
-      - type: word
-        words:
-          - "shieldedInstanceConfig: {}"
-          - "null"
+  matchers:
+  - type: word
+    words:
+    - "shieldedInstanceConfig: {}"
+    - "null"
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Node pool " + nodePoolName + " in GKE cluster " + clusterName + " (" + location + ") of project " + projectId + " does not have Secure Boot enabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"Node pool " + nodePoolName + " in GKE cluster " + clusterName + " (" + location + ") of project " + projectId + " does not have Secure Boot enabled"'
 # digest: 490a0046304402203d5733acbf3814baba82393e9af6d0be0dc2ed3ccfad787cbc1acb2d5c3f8a2a02207e104212ffe46383682d8ad138d28a4fcf2a0ab5c33418b2f92c368ea36390b2:922c64590222798bb761d5b6d8e72950

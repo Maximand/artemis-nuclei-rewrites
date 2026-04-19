@@ -4,10 +4,10 @@ info:
   name: MedDream DICOM Viewer - Panel
   author: darses
   severity: info
-  description: |
-    MedDream DICOM Viewer panel was detected.
+  description: |-
+    A MedDream DICOM Viewer panel was detected. This panel handles medical imaging data, and its presence should be reviewed by the IT team to ensure it is intentionally exposed and properly secured to protect patient information.
   reference:
-    - https://meddream.com/products/meddream-dicom-viewer/
+  - https://meddream.com/products/meddream-dicom-viewer/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -22,24 +22,24 @@ info:
   tags: panel,meddream,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'src="js/md.main.min.'
-          - "unsupported-browser-msg"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'src="js/md.main.min.'
+    - "unsupported-browser-msg"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "MEDDREAMSESSID"
+  - type: word
+    part: header
+    words:
+    - "MEDDREAMSESSID"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e5bc0aa733e4ae1180dd46848655cece5d969717dac9f6b28743c6dc6835f914022100c8b149f733dd04a883b9e922ae5bf73e278639a3b5a02bacd041d79df82c5ea9:922c64590222798bb761d5b6d8e72950

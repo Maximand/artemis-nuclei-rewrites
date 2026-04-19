@@ -5,19 +5,20 @@ info:
   author: puzzlepeaches
   severity: info
   reference:
-    - https://mailchimp.com/help/about-api-keys/
+  - https://mailchimp.com/help/about-api-keys/
   metadata:
     max-request: 1
   tags: exposure,token,mailchimp,vuln
 
+  description: A Mailchimp API key was found exposed. This key could allow unauthorized access to your Mailchimp account, risking spam, phishing, or data compromise. The IT or marketing team should revoke this key immediately and investigate its exposure.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "[0-9a-f]{32}-us[0-9]{1,2}"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "[0-9a-f]{32}-us[0-9]{1,2}"
 # digest: 490a0046304402201e2d2137be80a87728c9c0131932426fb36ba8edd4bdcd64843bbc1899a8891902203ade78a797c42138c0abf7659270afe5575300017ade99ec3d02ccecaa302ae8:922c64590222798bb761d5b6d8e72950

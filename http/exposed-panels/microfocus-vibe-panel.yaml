@@ -4,7 +4,7 @@ info:
   name: Micro Focus Vibe Login Panel - Detect
   author: ritikchaddha,righettod
   severity: info
-  description: Micro Focus Vibe login panel was detected.
+  description: A Micro Focus Vibe login panel was detected. This indicates an accessible system that should be inventoried and secured. The IT team should verify its purpose and access controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,36 +15,36 @@ info:
     vendor: microfocus
     product: vibe
     shodan-query:
-      - http.html:"Micro Focus Vibe"
-      - http.html:"micro focus vibe"
+    - http.html:"Micro Focus Vibe"
+    - http.html:"micro focus vibe"
     fofa-query: body="micro focus vibe"
   tags: panel,microfocus,vibe,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/ssf/s/portalLogin"
+- method: GET
+  path:
+  - "{{BaseURL}}/ssf/s/portalLogin"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Micro Focus Vibe"
-          - "baseVibeUrl"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Micro Focus Vibe"
+    - "baseVibeUrl"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?i)Copyright\s+([0-9-]+)\s+Micro\s+Focus'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?i)Copyright\s+([0-9-]+)\s+Micro\s+Focus'
 # digest: 4a0a00473045022065c38d1ad488a429baccd900f3fccaf2bdf4d8296a0e452811835cbb066308fd022100e1619d4950b266b1ae08fa4582da059e7f69b7c3145675f007dc3edcf87183ff:922c64590222798bb761d5b6d8e72950

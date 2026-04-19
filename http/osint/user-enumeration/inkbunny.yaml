@@ -4,7 +4,7 @@ info:
   name: InkBunny User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: InkBunny user name information check was conducted.
+  description: This indicates that a username's existence can be confirmed on the InkBunny platform. Such public information could be used for social engineering or privacy targeting. The IT team should review internal policies on employee online presence and potential data exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://inkbunny.net/{{user}}"
+- method: GET
+  path:
+  - "https://inkbunny.net/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Profile | Inkbunny, the Furry Art Community</title>"
+  - type: word
+    part: body
+    words:
+    - "Profile | Inkbunny, the Furry Art Community</title>"
 # digest: 490a0046304402205098f90478e99686cedebaf1794d671e9a4a3d948cb3c5859e8d8f54b20a68720220152702408f59cdce14a11f11c6696c33c9d07d16836dcd9e64294708d347c42c:922c64590222798bb761d5b6d8e72950

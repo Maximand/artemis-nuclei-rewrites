@@ -4,11 +4,11 @@ info:
   name: VictoriaMetrics Panel - Detect
   author: Shivam Kamboj
   severity: info
-  description: |
-    A VictoriaMetrics panel was discovered.
+  description: |-
+    A VictoriaMetrics monitoring panel was identified. This system provides insights into operational performance. Your IT team should verify its intended purpose and ensure appropriate access controls are in place for security.
   reference:
-    - https://victoriametrics.com/
-    - https://docs.victoriametrics.com/
+  - https://victoriametrics.com/
+  - https://docs.victoriametrics.com/
   metadata:
     verified: true
     max-request: 1
@@ -16,14 +16,14 @@ info:
   tags: victoriametrics,login,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/vmui/"
+- method: GET
+  path:
+  - "{{BaseURL}}/vmui/"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(body, "VM UI", "VictoriaMetrics")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(body, "VM UI", "VictoriaMetrics")'
+    condition: and
 # digest: 4a0a0047304502201731e85c29c102cdd714467fdc32f758a994a6fc5b789dbf4f253107ed2c8d78022100f6b0f23c182b84c9fe4258a30aecfae891ef6cb58021a737fa7594f4d1beba90:922c64590222798bb761d5b6d8e72950

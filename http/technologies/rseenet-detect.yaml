@@ -5,7 +5,7 @@ info:
   author: pdteam
   severity: info
   reference:
-    - https://icr.advantech.cz/products/software/r-seenet
+  - https://icr.advantech.cz/products/software/r-seenet
   classification:
     cpe: cpe:2.3:a:advantech:r-seenet:*:*:*:*:*:*:*:*
   metadata:
@@ -15,20 +15,21 @@ info:
     vendor: advantech
   tags: tech,rseenet,discovery
 
+  description: Advantech R-SeeNet software was detected on this system. Identifying all active software helps maintain an accurate inventory of IT assets. The IT team should confirm this system's purpose and ensure it is properly managed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - '<title>R-SeeNet (.*)</title>'
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - '<title>R-SeeNet (.*)</title>'
 
-    extractors:
-      - type: regex
-        group: 1
-        regex:
-          - '<title>R-SeeNet (.*)</title>'
+  extractors:
+  - type: regex
+    group: 1
+    regex:
+    - '<title>R-SeeNet (.*)</title>'
 # digest: 4b0a004830460221009aba5a657a12593c851ad36afb9f82098045a169d469d94b7a4e8a812daa0ac3022100e3d17d49ef03d99fc3cf5b0fc211ef578e755a344471cc89e1ad9ba04a5b3c40:922c64590222798bb761d5b6d8e72950

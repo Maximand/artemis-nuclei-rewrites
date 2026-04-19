@@ -4,7 +4,7 @@ info:
   name: WordPress User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: WordPress user name information check was conducted.
+  description: WordPress user names are publicly discoverable. This information can help attackers guess passwords or target specific accounts. The IT team should review WordPress settings to restrict user enumeration.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://profiles.wordpress.org/{{user}}/"
+- method: GET
+  path:
+  - "https://profiles.wordpress.org/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "user-member-since"
+  - type: word
+    part: body
+    words:
+    - "user-member-since"
 # digest: 4b0a004830460221008500b2b7c0cbb5a0401be9ccc6604cbd4683a7a7e8157089657bd185d2da6565022100f77a673d3bba897d1176b3e7c97bd20ee414d774620dfc1caab9a0ada7a268dd:922c64590222798bb761d5b6d8e72950

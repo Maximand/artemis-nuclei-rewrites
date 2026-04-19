@@ -5,45 +5,46 @@ info:
   author: ricardomaia
   severity: info
   reference:
-    - https://wordpress.org/plugins/easy-table-of-contents/
+  - https://wordpress.org/plugins/easy-table-of-contents/
   metadata:
     plugin_namespace: easy-table-of-contents
     wpscan: https://wpscan.com/plugin/easy-table-of-contents
   tags: tech,wordpress,wp-plugin,top-200,discovery
 
+  description: The WordPress plugin 'Easy Table of Contents' is installed. Identifying all installed software helps your IT team maintain an accurate asset inventory and ensure timely security updates. Your IT team should keep an up-to-date record of all plugins.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/easy-table-of-contents/readme.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/easy-table-of-contents/readme.txt"
 
-    payloads:
-      last_version: helpers/wordpress/plugins/easy-table-of-contents.txt
+  payloads:
+    last_version: helpers/wordpress/plugins/easy-table-of-contents.txt
 
-    extractors:
-      - type: regex
-        part: body
-        internal: true
-        name: internal_detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  extractors:
+  - type: regex
+    part: body
+    internal: true
+    name: internal_detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-      - type: regex
-        part: body
-        name: detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    name: detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        name: "outdated_version"
-        dsl:
-          - compare_versions(internal_detected_version, concat("< ", last_version))
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    name: "outdated_version"
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
 
-      - type: regex
-        part: body
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 # digest: 490a0046304402207e831cd54bd32321fe87158e7a24e9858c20a161b21b7c77270d4a9550daced0022012ad1d2ebd759be0a8b9be8580e77b0e74d9c9ac7fbd44d1aaa7840ec8c85bad:922c64590222798bb761d5b6d8e72950

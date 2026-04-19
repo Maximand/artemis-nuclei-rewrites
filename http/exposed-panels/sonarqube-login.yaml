@@ -4,7 +4,7 @@ info:
   name: SonarQube Panel - Detect
   author: dhiyaneshDk
   severity: info
-  description: SonarQube panel was detected.
+  description: A SonarQube code quality analysis panel was identified. Discovering such systems is important for maintaining an accurate inventory of assets and ensuring they are properly managed and secured. The IT team should confirm its purpose and review its security configuration.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,18 +16,18 @@ info:
   tags: panel,sonarqube,sonarsource,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/sessions/new"
+- method: GET
+  path:
+  - "{{BaseURL}}/sessions/new"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "SonarQube"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "SonarQube"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022018b9523364a3d93f12424b767556169633d41df06db96f03071b1459e23c343d022100e0cf1a644addc6a21bf7d59f8e481ec11f9ab7caa069771936fa6e28b7d6b2fc:922c64590222798bb761d5b6d8e72950

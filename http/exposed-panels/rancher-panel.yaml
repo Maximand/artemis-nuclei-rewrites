@@ -4,10 +4,10 @@ info:
   name: Rancher Login Panel - Detect
   author: princechaddha,idealphase,ritikchaddha
   severity: info
-  description: Rancher login panel was detected.
+  description: A Rancher login panel, used for managing Kubernetes and cloud resources, was found to be publicly accessible. While not a direct vulnerability, this exposure means it could be targeted. The IT team should review its intended accessibility and security.
   reference:
-    - https://github.com/rancher/rancher
-    - https://rancher.com/
+  - https://github.com/rancher/rancher
+  - https://rancher.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -22,27 +22,27 @@ info:
   tags: panel,rancher,kubernetes,devops,cloud,login,suse,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Loading"
-          - "ember-basic-dropdown-wormhole"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Loading"
+    - "ember-basic-dropdown-wormhole"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<!\-\- ([0-9. ]+)\-\->'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<!\-\- ([0-9. ]+)\-\->'
 # digest: 4b0a0048304602210088838f058c2d509abbc9a6ad3d27ee3e3c0407920483eaa249f9351be2355035022100c32d08e462252258c72594ddf5ea80c9e85f36849f193f13657a4f5b1b74cd6a:922c64590222798bb761d5b6d8e72950

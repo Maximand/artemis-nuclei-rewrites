@@ -4,12 +4,12 @@ info:
   name: Php Debug Bar - Exposure
   author: ritikchaddha,pdteam,DhiyaneshDk,geeknik
   severity: high
-  description: |
-    The DebugBar integrates easily into projects and can display profiling data from any part of your application.This template detects exposed PHP Debug Bars by looking for known response bodies and the `phpdebugbar-id` in headers.
+  description: |-
+    A PHP Debug Bar is publicly accessible, potentially exposing sensitive application data or system configurations. This increases the risk of unauthorized information disclosure. The IT team should review and secure this debug interface to prevent misuse.
   reference:
-    - https://hackerone.com/reports/1883806
-    - http://phpdebugbar.com/
-    - https://github.com/maximebf/php-debugbar
+  - https://hackerone.com/reports/1883806
+  - http://phpdebugbar.com/
+  - https://github.com/maximebf/php-debugbar
   metadata:
     verified: true
     max-request: 2
@@ -17,17 +17,17 @@ info:
   tags: misconfig,php,phpdebug,exposure,debug,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/_debugbar/open"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/_debugbar/open"
 
-    stop-at-first-match: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains_all(body, "phpdebugbar", "widget") && status_code == 200'
-          - 'contains(header, "phpdebugbar-id")'
-          - 'contains_all(body, "\"utime\"","\"datetime\"","{\"id") && contains(content_type, "application/json")'
-        condition: or
+  stop-at-first-match: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_all(body, "phpdebugbar", "widget") && status_code == 200'
+    - 'contains(header, "phpdebugbar-id")'
+    - 'contains_all(body, "\"utime\"","\"datetime\"","{\"id") && contains(content_type, "application/json")'
+    condition: or
 # digest: 4a0a0047304502205bd89db89e59c60cbe2d67897e2de6173ac9a8569b8a37f0175fd2ebf67f231d0221009401028add4df195443d94ef39005ce81e9cd1424aaf6aabb6489cf85aa96709:922c64590222798bb761d5b6d8e72950

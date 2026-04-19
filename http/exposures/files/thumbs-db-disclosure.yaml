@@ -5,24 +5,25 @@ info:
   author: dhiyaneshDk
   severity: info
   reference:
-    - https://github.com/detectify/ugly-duckling/blob/master/modules/crowdsourced/thumbs-db-disclosure.json
+  - https://github.com/detectify/ugly-duckling/blob/master/modules/crowdsourced/thumbs-db-disclosure.json
   metadata:
     max-request: 1
   tags: exposure,files,vuln
 
+  description: A Thumbs.db file is publicly accessible. This file can contain thumbnail images of deleted files, potentially exposing sensitive data. The IT team should review and restrict access to these files.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/Thumbs.db"
+- method: GET
+  path:
+  - "{{BaseURL}}/Thumbs.db"
 
-    matchers-condition: and
-    matchers:
-      - type: binary
-        binary:
-          - 'D0CF11E0A1B11AE1'
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: binary
+    binary:
+    - 'D0CF11E0A1B11AE1'
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207cef7bec3d757ffd1d90ac52568246cca00cfaeef7a57f932db0a06f559dce0e022100f3a0d2f3069b12b5e804bfe0932acec0c8f28e372403142566f6f1e81c155807:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: macOS World-Readable TTY Devices
   author: geeknik
   severity: medium
-  description: |
-    Checks if TTY devices are readable by all users, potentially allowing session snooping.
+  description: |-
+    Some macOS system files (TTY devices) have permissions that allow any user to read them. This could expose sensitive session information. The IT team should review and restrict these file permissions.
   impact: |
     If TTYs are readable by all users, it may be possible for an attacker to sniff sensitive information from other users' sessions.
   remediation: |
@@ -15,13 +15,13 @@ info:
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      ls -l /dev/tty*
-    matchers:
-      - type: regex
-        regex:
-          - "crw-rw-rw-.*"
+- engine:
+  - sh
+  - bash
+  source: |
+    ls -l /dev/tty*
+  matchers:
+  - type: regex
+    regex:
+    - "crw-rw-rw-.*"
 # digest: 4a0a00473045022100e4abc01b85856b24dcdfa381e0bd89e145134b9bc22ca800b319461178c681740220239dac32ccb77f5a93dacc9aade8a0607f2f3fe0817dd862557c49551ef40cea:922c64590222798bb761d5b6d8e72950

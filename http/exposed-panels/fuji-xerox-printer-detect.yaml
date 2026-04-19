@@ -4,7 +4,7 @@ info:
   name: Fuji Xerox Printer Panel - Detect
   author: gy741
   severity: info
-  description: Fuji Xerox printer panel was detected.
+  description: A Fuji Xerox printer control panel has been identified. While not a direct vulnerability, knowing all network-connected devices is crucial for security and inventory. The IT team should review its network exposure and ensure it is intentionally accessible and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,17 +15,17 @@ info:
   tags: iot,panel,fuji,printer,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/hdstat.htm"
+- method: GET
+  path:
+  - "{{BaseURL}}/hdstat.htm"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Fuji Xerox Co., Ltd"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Fuji Xerox Co., Ltd"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502206928309d05218d7987dbfaa6477c94f03fd02a23eb2dd1a24d9fa3a7e6e2af88022100dc57547736bd0e8c65a4d6df4e462acc05adbbe5c83357c332fafd39aef4cfcf:922c64590222798bb761d5b6d8e72950

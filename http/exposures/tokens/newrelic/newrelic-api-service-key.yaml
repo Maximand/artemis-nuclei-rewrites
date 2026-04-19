@@ -5,22 +5,23 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/newrelic.yml
-    - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys
-    - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#user-key
+  - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/newrelic.yml
+  - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys
+  - https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#user-key
   metadata:
     verified: true
     max-request: 1
   tags: newrelic,exposure,tokens,vuln
 
+  description: A New Relic API Service Key was found, which grants access to your monitoring data. Its exposure could allow unauthorized access to sensitive performance information. The IT team should review and secure this key immediately.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - (?i)\b(nrak-[a-z0-9]{27})\b
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - (?i)\b(nrak-[a-z0-9]{27})\b
 # digest: 4a0a004730450220217cc6fc73da4827fa2dfb4318bfb6866f10dac5e632896f227488f1142030dc022100988ee14f212db325c229276e206583be42eeebfd4cffe3af6895c35dc43d5e58:922c64590222798bb761d5b6d8e72950

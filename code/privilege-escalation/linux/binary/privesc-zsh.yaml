@@ -4,10 +4,10 @@ info:
   name: Zsh - Privilege Escalation
   author: daffainfo
   severity: high
-  description: |
-    zsh is a powerful and feature-rich shell for Unix-like operating systems. It offers advanced interactive features, extensive customization options, and robust scripting capabilities
+  description: |-
+    A potential vulnerability in the Zsh shell could allow a local user to gain higher system privileges. This increases the risk of full system compromise or data theft. The IT team should review Zsh installations and apply necessary security updates.
   reference:
-    - https://gtfobins.github.io/gtfobins/zsh/
+  - https://gtfobins.github.io/gtfobins/zsh/
   metadata:
     verified: true
     max-request: 3
@@ -15,35 +15,35 @@ info:
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      whoami
+- engine:
+  - sh
+  - bash
+  source: |
+    whoami
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      zsh -c 'whoami'
+- engine:
+  - sh
+  - bash
+  source: |
+    zsh -c 'whoami'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      sudo zsh -c 'whoami'
+- engine:
+  - sh
+  - bash
+  source: |
+    sudo zsh -c 'whoami'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: code_1_response
-        words:
-          - "root"
-        negative: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: code_1_response
+    words:
+    - "root"
+    negative: true
 
-      - type: dsl
-        dsl:
-          - 'contains(code_2_response, "root")'
-          - 'contains(code_3_response, "root")'
-        condition: or
+  - type: dsl
+    dsl:
+    - 'contains(code_2_response, "root")'
+    - 'contains(code_3_response, "root")'
+    condition: or
 # digest: 4a0a00473045022050b480effa61cca87a448d9d596f99f0c967326e7d6e05c490d3fed4ba6c7c350221009d82105b746db8f33a423aebcf70f709f515494353e8662ccda633968de1c3e2:922c64590222798bb761d5b6d8e72950

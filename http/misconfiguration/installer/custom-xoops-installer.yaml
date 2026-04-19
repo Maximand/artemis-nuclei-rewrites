@@ -4,10 +4,10 @@ info:
   name: XOOPS Custom - Installation
   author: DhiyaneshDK
   severity: high
-  description: |
-    Detects the presence of XOOPS Custom installation page.
+  description: |-
+    An installation page for the XOOPS content management system is publicly accessible. This could allow unauthorized users to reconfigure the system or gain initial access, posing a high security risk. The IT team should remove or secure this page immediately after installation.
   reference:
-    - https://www.exploit-db.com/ghdb/1115
+  - https://www.exploit-db.com/ghdb/1115
   classification:
     cpe: cpe:2.3:a:xoops:xoops:*:*:*:*:*:*:*:*
   metadata:
@@ -19,18 +19,18 @@ info:
   tags: misconfig,xoops,installer,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install/index.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/install/index.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>XOOPS Custom Installation</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>XOOPS Custom Installation</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e1fd328a9c57e7f6886f59abbb224f216dc2acaf5bceaa98e1e209e933220d28022100a6ea11dd45c3eabc937053b3c5fbf03f767770e4ed2881e4844d7bbfda3a7ed0:922c64590222798bb761d5b6d8e72950

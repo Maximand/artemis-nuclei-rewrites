@@ -4,10 +4,10 @@ info:
   name: DigitalOcean Key Exposure via Axiom
   author: geeknik
   severity: critical
-  description: Axiom is a dynamic infrastructure framework to efficiently work with multi-cloud environments.
+  description: A DigitalOcean API key is exposed through the Axiom framework. This key grants full control over your DigitalOcean resources, creating a critical security vulnerability. The IT team must immediately revoke this key and secure the Axiom configuration.
   remediation: Restrict access to the do.json file or upgrade to a newer version of Axiom
   reference:
-    - https://github.com/pry0cc/axiom
+  - https://github.com/pry0cc/axiom
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
     cvss-score: 9.8
@@ -17,26 +17,26 @@ info:
   tags: axiom,digitalocean,key,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/.axiom/accounts/do.json"
+- method: GET
+  path:
+  - "{{BaseURL}}/.axiom/accounts/do.json"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - '"do_key"'
-          - '"region"'
-          - '"provider"'
-        condition: and
+  - type: word
+    words:
+    - '"do_key"'
+    - '"region"'
+    - '"provider"'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - '\"do_key\"\: .*'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - '\"do_key\"\: .*'
 # digest: 4a0a0047304502204a8daaf6ecff574d7ac019497a0a4801bd0870b900cadff85a96956969501d980221008da954ca4743dedaf51dd3a544b2454470bd3018b5310082683510816da90155:922c64590222798bb761d5b6d8e72950

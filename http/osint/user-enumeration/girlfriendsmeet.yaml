@@ -4,7 +4,7 @@ info:
   name: Girlfriendsmeet User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Girlfriendsmeet user name information check was conducted.
+  description: It's possible to confirm if a specific username exists on the Girlfriendsmeet platform. This information could be used by attackers to identify individuals for targeted social engineering or phishing attempts. The security team should be aware of this potential information exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://www.girlfriendsmeet.com/profile/{{user}}"
+- method: GET
+  path:
+  - "http://www.girlfriendsmeet.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "online dating profile"
+  - type: word
+    part: body
+    words:
+    - "online dating profile"
 # digest: 4b0a00483046022100f98a587f65d57ff2cbd1f650b1fe7982b5c4e85cca576f006cb8cfdb8483a7e4022100f8af2822f2fa4bf2818244e3d001d3391c0a3685bcc300e990e6f548a3b8ffc2:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Ntop Detect Panel - Detect
   author: pussycat0x
   severity: info
-  description: |
-    Ntop Detect panel was detected.
+  description: |-
+    An Ntop Detect panel, a network monitoring tool, was identified. This finding helps maintain an accurate inventory of systems. The IT team should ensure its presence is intentional and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -20,18 +20,18 @@ info:
   tags: tech,ntop,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Welcome to ntop'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Welcome to ntop'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ad08ae8581354221f22897c8d2c6a9054b91647bcedbe60ac0458369ea80e1b2022100d9c8bf2db00868aac2f38fc45cee74b3a0eda81452345000405d5029f1169602:922c64590222798bb761d5b6d8e72950

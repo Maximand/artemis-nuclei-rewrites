@@ -13,20 +13,21 @@ info:
     max-request: 1
   tags: osint,osint-p2p,piratebay,headless,discovery
 
+  description: A username associated with your organization was found on Piratebay. This could indicate unauthorized use of company credentials or a policy violation, increasing risk of credential stuffing attacks. The IT or HR team should investigate this user and review relevant policies.
 self-contained: true
 
 headless:
-  - steps:
-      - args:
-          url: "https://thepiratebay.org/search.php?q=user:{{user}}"
-        action: navigate
+- steps:
+  - args:
+      url: "https://thepiratebay.org/search.php?q=user:{{user}}"
+    action: navigate
 
-      - action: waitload
+  - action: waitload
 
-    matchers:
-      - type: dsl
-        dsl:
-          - "!contains(data, 'No results returned')"
-          - "contains(data, 'User: {{user}}</label>')"
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - "!contains(data, 'No results returned')"
+    - "contains(data, 'User: {{user}}</label>')"
+    condition: and
 # digest: 4a0a0047304502202ba98db0532b353d18a9976b973df0a737a6d0d739f0a38d162f1f25dec47d12022100e1e2daa45ddf1808300d7d137addc112482fdc5fb49fcab0dc3153edcde0217a:922c64590222798bb761d5b6d8e72950

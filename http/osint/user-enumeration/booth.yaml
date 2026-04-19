@@ -4,7 +4,7 @@ info:
   name: Booth User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Booth user name information check was conducted.
+  description: Usernames linked to the 'Booth' platform are publicly discoverable. This information could aid attackers in targeted phishing or password guessing. The IT team should review and restrict public access to user details on this platform.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://{{user}}.booth.pm/"
+- method: GET
+  path:
+  - "https://{{user}}.booth.pm/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- BOOTH</title>"
+  - type: word
+    part: body
+    words:
+    - "- BOOTH</title>"
 # digest: 4b0a00483046022100b025bcc4b1737fa366a50c4f241eba7cdee755dd673723e51a580ba26720b74a022100a1e4fefee6fd9d17d9eaf1c8a19511ec29167478e9613e4136fb9bc1eca5ae89:922c64590222798bb761d5b6d8e72950

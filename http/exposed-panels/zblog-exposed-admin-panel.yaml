@@ -4,9 +4,9 @@ info:
   name: Z-BlogPHP Admin Login Panel - Detect
   author: Aayush Vishnoi
   severity: info
-  description: Z-BlogPHP admin login panel was detected.
+  description: An administration login panel for Z-BlogPHP was detected. While not a direct vulnerability, exposed admin panels can be a target for attackers. The IT team should ensure this panel is properly secured and monitored.
   reference:
-    - https://github.com/zblogcn/zblogphp
+  - https://github.com/zblogcn/zblogphp
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -22,18 +22,18 @@ info:
   tags: zblog,panel,zblogcn,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/zb_system/login.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/zb_system/login.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Z-Blog</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Z-Blog</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a2b4e33476288c68b34280302871b851051bb11013ea898d81384a44bc893f83022100ffd724dc6770d1f89ab4b7d0acc12cd58e612fedf1dbd81f131edea9b4f99bfe:922c64590222798bb761d5b6d8e72950

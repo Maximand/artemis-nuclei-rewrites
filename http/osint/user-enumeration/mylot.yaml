@@ -4,7 +4,7 @@ info:
   name: MyLot User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: MyLot user name information check was conducted.
+  description: Usernames associated with your organization were found on the MyLot platform. This public information could aid attackers in phishing or password guessing. IT staff should review and assess the risks of this public data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.mylot.com/{{user}}"
+- method: GET
+  path:
+  - "https://www.mylot.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "on myLot</title>"
+  - type: word
+    part: body
+    words:
+    - "on myLot</title>"
 # digest: 4a0a0047304502205a30817349c15b9409a79c8dbd689bae6908854edfd2aa1a28b745ccfa585133022100c23894497600af1b146683970273c7c974bb4d22dedf6a55986c8c963abc973b:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: PowerJob Login Panel - Detect
   author: pikpikcu
   severity: info
-  description: PowerJob login panel was detected.
+  description: A PowerJob login panel was detected. While not a vulnerability itself, its presence means it could be a target for unauthorized access attempts. The IT team should verify if this panel is intentionally exposed and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,18 +18,18 @@ info:
   tags: panel,powerjob,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>PowerJob</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>PowerJob</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100b77a3abe88902ad39becc6c6634576db987a14bc30142a47d327f33734fff479022100fb02c2dc5e53f55220777c633e26f8f1b8b4e341344657951944061dea3fdb43:922c64590222798bb761d5b6d8e72950

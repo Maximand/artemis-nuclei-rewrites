@@ -4,11 +4,11 @@ info:
   name: Homebridge - Unfinished Installation
   author: theamanrawat
   severity: high
-  description: |
-    Homebridge instance with incomplete installation detected. The setup wizard is exposed, allowing anyone to create the first admin account and gain full control over the Homebridge instance. This can lead to unauthorized access to smart home devices and potential network compromise.
+  description: |-
+    An unfinished Homebridge installation is publicly accessible, allowing anyone to create an administrator account. This grants full control over your smart home devices and could compromise your network. The IT team should immediately complete or secure the installation.
   reference:
-    - https://homebridge.io/
-    - https://github.com/homebridge/homebridge-config-ui-x
+  - https://homebridge.io/
+  - https://github.com/homebridge/homebridge-config-ui-x
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
     cvss-score: 9.8
@@ -23,35 +23,35 @@ info:
 flow: http(1) && http(2)
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/"
+- method: GET
+  path:
+  - "{{BaseURL}}/"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains(body, "<title>Homebridge")'
-        condition: and
-        internal: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains(body, "<title>Homebridge")'
+    condition: and
+    internal: true
 
-  - method: GET
-    path:
-      - "{{BaseURL}}/api/auth/settings"
+- method: GET
+  path:
+  - "{{BaseURL}}/api/auth/settings"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"setupWizardComplete":false'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"setupWizardComplete":false'
 
-      - type: word
-        part: header
-        words:
-          - "application/json"
+  - type: word
+    part: header
+    words:
+    - "application/json"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ec457e2253c6aae1597fcf466941656201145ab17038646500cc984359f34ea102200354115bbf9f0543c61934e8a6c1c5a54495bb9c61dcb0b964b614c25acd07a4:922c64590222798bb761d5b6d8e72950

@@ -8,21 +8,22 @@ info:
     max-request: 2
   tags: oa,tech,dotnet,fanruan,discovery
 
+  description: FanRuanOA software was detected on this system. Identifying all installed software helps the IT team manage assets and understand potential security risks. The IT team should verify this software is authorized and properly maintained.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/WebReport/ReportServer"
-      - "{{BaseURL}}/ReportServer"
+- method: GET
+  path:
+  - "{{BaseURL}}/WebReport/ReportServer"
+  - "{{BaseURL}}/ReportServer"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - 'DeploySuccess._init'
+  - type: word
+    words:
+    - 'DeploySuccess._init'
 # digest: 4a0a0047304502210081791c3d73d6b651e838a290721d3e8ff71d95cac9d07372a20f68c08aff20ac022039fb23726390a904f4826feea089c06ff78d315a7ffd0ecff2bfae79034945fd:922c64590222798bb761d5b6d8e72950

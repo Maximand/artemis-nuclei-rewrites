@@ -4,11 +4,11 @@ info:
   name: FreePBX - Default Admin Credentials
   author: 0x_Akoko
   severity: high
-  description: |
-    Detected FreePBX administration panel was using default admin credentials (admin:admin). An attacker could gain full administrative access to the PBX system, manage extensions, trunks, and call routing.
+  description: |-
+    The FreePBX system is using default administrator credentials (admin:admin). This allows unauthorized access, potentially disrupting communications or exposing sensitive call data. The IT team should immediately change these default credentials to secure the system.
   reference:
-    - https://www.freepbx.org/
-    - https://community.freepbx.org/t/freepbx-default-admin-passwords/9221
+  - https://www.freepbx.org/
+  - https://community.freepbx.org/t/freepbx-default-admin-passwords/9221
   metadata:
     verified: true
     max-request: 2
@@ -25,42 +25,42 @@ variables:
 flow: http(1) && http(2)
 
 http:
-  - raw:
-      - |
-        GET /admin/config.php HTTP/1.1
-        Host: {{Hostname}}
+- raw:
+  - |
+    GET /admin/config.php HTTP/1.1
+    Host: {{Hostname}}
 
-    matchers:
-      - type: dsl
-        internal: true
-        dsl:
-          - 'status_code == 200'
-          - 'contains(body, "FreePBX")'
-        condition: and
+  matchers:
+  - type: dsl
+    internal: true
+    dsl:
+    - 'status_code == 200'
+    - 'contains(body, "FreePBX")'
+    condition: and
 
-    extractors:
-      - type: regex
-        name: session
-        part: header
-        group: 1
-        internal: true
-        regex:
-          - 'Set-Cookie: (PHPSESSID=[^;]+)'
+  extractors:
+  - type: regex
+    name: session
+    part: header
+    group: 1
+    internal: true
+    regex:
+    - 'Set-Cookie: (PHPSESSID=[^;]+)'
 
-  - raw:
-      - |
-        POST /admin/config.php HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded
-        Cookie: {{session}}
+- raw:
+  - |
+    POST /admin/config.php HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+    Cookie: {{session}}
 
-        username={{username}}&password={{password}}
+    username={{username}}&password={{password}}
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains(body, "FreePBX Administration")'
-          - '!contains(body, "loginform")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains(body, "FreePBX Administration")'
+    - '!contains(body, "loginform")'
+    condition: and
 # digest: 4b0a004830460221009e7906210597eadd48c55146c313990153fb4492a6d426aca6c4d74fafe90178022100b59bc9c4e33b1001afdcf54b698b758ca00ef311e266a7044936ed3fdb158508:922c64590222798bb761d5b6d8e72950

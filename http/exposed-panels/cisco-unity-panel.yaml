@@ -4,8 +4,8 @@ info:
   name: Cisco Unity Connection Panel - Detect
   author: HeeresS
   severity: info
-  description: |
-    A Cisco Unity Connection instance was detected.
+  description: |-
+    A Cisco Unity Connection system was found. This system manages voice messages and communications, and its presence should be noted for inventory and security management. The IT team should verify its purpose and access controls.
   classification:
     cpe: cpe:2.3:a:cisco:unity_connection:*:*:*:*:*:*:*:*
   metadata:
@@ -17,25 +17,25 @@ info:
   tags: panel,cisco,unity,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/cuadmin/home.do"
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}/cuadmin/home.do"
+  - "{{BaseURL}}"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Cisco Unity Connection Administration"
-          - ">Cisco Unity Connection</a>"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Cisco Unity Connection Administration"
+    - ">Cisco Unity Connection</a>"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221009d54f9b33934e47294824495dce3acbeb4592e561fe6afe5923845f1e89467170220095ebdf721fd97ee48742428be5211d57d02d036947d3af6de15720721938a81:922c64590222798bb761d5b6d8e72950

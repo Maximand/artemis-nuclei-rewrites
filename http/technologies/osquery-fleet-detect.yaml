@@ -4,9 +4,9 @@ info:
   name: OSQuery Fleet Detection Panel - Detect
   author: Adam Crosser
   severity: info
-  description: OSQuery Fleet Detection panel was detected.
+  description: An OSQuery Fleet management panel was identified. This indicates the organization uses OSQuery for endpoint monitoring, which is valuable for asset inventory and security oversight. The IT team should ensure all such systems are known and properly secured.
   reference:
-    - https://fleetdm.com/
+  - https://fleetdm.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -20,21 +20,21 @@ info:
   tags: panel,fleet,osquery,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Fleet"
-          - "osquery"
-          - "/assets/bundle"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Fleet"
+    - "osquery"
+    - "/assets/bundle"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 480a00453043021f3de61d2a0b5f4b927abbc1ab7573414e478bf1e3d8381714aa49620191c3760220408c74a4270525a04cb84c658cd02a97803cf596bacacb3ede9e7b70a4d9e3b5:922c64590222798bb761d5b6d8e72950

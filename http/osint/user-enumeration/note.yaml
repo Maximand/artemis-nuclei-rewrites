@@ -4,7 +4,7 @@ info:
   name: Note User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Note user name information check was conducted.
+  description: This finding indicates that user name information related to your organization is publicly discoverable. This could be used by attackers for social engineering or targeted phishing. Your IT team should review and restrict the public exposure of such information.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://note.com/{{user}}"
+- method: GET
+  path:
+  - "https://note.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "フォロワー"
+  - type: word
+    part: body
+    words:
+    - "フォロワー"
 # digest: 4b0a00483046022100a9a3a481857165aba0eeb8b3aba951ccff1b023ddf783b143ac6e0da0a79cf9f022100ced21de5c37e48b674b68cc0d71ea5dfdf1dcddbdfa53a318ef9778bd4f8c983:922c64590222798bb761d5b6d8e72950

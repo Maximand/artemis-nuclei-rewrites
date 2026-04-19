@@ -4,7 +4,7 @@ info:
   name: Ebay stores User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Ebay stores user name information check was conducted.
+  description: This finding indicates that an eBay store name associated with your organization or personnel is publicly discoverable. This information could be used by attackers for social engineering. Review public information associated with online accounts.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.ebay.com/str/{{user}}"
+- method: GET
+  path:
+  - "https://www.ebay.com/str/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| eBay Stores</title>"
+  - type: word
+    part: body
+    words:
+    - "| eBay Stores</title>"
 # digest: 4a0a00473045022100f49b5144bf86a14fb2576c60a87016c201c2f4b5b4e63d07a7bc3244d73c472002202f313c3d6224b8e230ef2c9b0dbf28cf49be25446cf55f1ffdf86320111ef18f:922c64590222798bb761d5b6d8e72950

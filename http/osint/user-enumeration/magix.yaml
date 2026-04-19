@@ -4,7 +4,7 @@ info:
   name: Magix User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Magix user name information check was conducted.
+  description: Magix user names appear to be publicly discoverable. This information could be used by attackers for password guessing or targeted phishing. The IT team should review Magix settings to limit user name exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.magix.info/us/users/profile/{{user}}/"
+- method: GET
+  path:
+  - "https://www.magix.info/us/users/profile/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "About me"
+  - type: word
+    part: body
+    words:
+    - "About me"
 # digest: 4b0a00483046022100a342231e282648712d921e84b24861aff957bcb177cda81121d7619f0e59ec30022100b3089f1acb25cf8bf90367e3435120106caed54b48f005bb2329b9a20f36f545:922c64590222798bb761d5b6d8e72950

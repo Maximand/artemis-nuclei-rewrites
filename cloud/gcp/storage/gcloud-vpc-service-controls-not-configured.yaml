@@ -4,14 +4,14 @@ info:
   name: Use VPC Service Controls for Cloud Storage Buckets
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that VPC Service Controls are used to configure a security perimeter around your Google Cloud Storage buckets to prevent data exfiltration and enhance the security posture of your cloud environment.
+  description: |-
+    Google Cloud Storage buckets are not protected by VPC Service Controls. This increases the risk of sensitive data being moved outside your secure network. Your IT team should configure VPC Service Controls for these buckets.
   impact: |
     Without VPC Service Controls, sensitive data in your Google Cloud Storage buckets is at a higher risk of unauthorized access and exfiltration.
   remediation: |
     Configure VPC Service Controls with a security perimeter that includes the Cloud Storage service (storage.googleapis.com) to protect your sensitive data.
   reference:
-    - https://cloud.google.com/vpc-service-controls/docs/overview
+  - https://cloud.google.com/vpc-service-controls/docs/overview
   tags: cloud,devops,gcp,gcloud,google-cloud-storage,vpc-service-controls,security,gcp-cloud-config
 
 flow: |
@@ -28,45 +28,45 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud access-context-manager perimeters list --project $projectId --format="json(name)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud access-context-manager perimeters list --project $projectId --format="json(name)"
 
-    extractors:
-      - type: json
-        name: perimeters
-        internal: true
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    name: perimeters
+    internal: true
+    json:
+    - '.[].name'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud access-context-manager perimeters describe $perimeterName --project $projectId --format=json | jq -r '.status.restrictedServices[]? // "null"'
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud access-context-manager perimeters describe $perimeterName --project $projectId --format=json | jq -r '.status.restrictedServices[]? // "null"'
 
-    matchers:
-      - type: word
-        words:
-          - 'storage.googleapis.com'
+  matchers:
+  - type: word
+    words:
+    - 'storage.googleapis.com'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The VPC Service Perimeter " + perimeterName + " in project " + projectId + " does not include storage.googleapis.com, leaving Cloud Storage buckets unprotected."'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"The VPC Service Perimeter " + perimeterName + " in project " + projectId + " does not include storage.googleapis.com, leaving Cloud Storage buckets unprotected."'
 # digest: 4a0a00473045022100e0c749fa7ab8e6de075a46c7c41aa9d595a2bf0a68d1ad89f7d99659a1e37d480220163aa5c74cf3a4753b51fe9968e4aa61102a960789c49d80cf5f34bfa0e9a229:922c64590222798bb761d5b6d8e72950

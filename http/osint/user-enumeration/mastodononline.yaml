@@ -4,7 +4,7 @@ info:
   name: Mastodon.online User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mastodon.online user name information check was conducted.
+  description: A public profile for a specified username was found on Mastodon.online. This public information could be used for social engineering or targeted attacks. Individuals should review their online presence and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://mastodon.online/@{{user}}"
+- method: GET
+  path:
+  - "https://mastodon.online/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "@mastodon.online) - Mastodon</title>"
+  - type: word
+    part: body
+    words:
+    - "@mastodon.online) - Mastodon</title>"
 # digest: 4a0a00473045022100a50005acd81570f2bd8afd96b21fec22e5a1035d107d88ada301b41a9812d9b502200e8d4d211cd2d68b914cafc1c9cdd23ea77eb0611a2534aa7853d73cb22eca01:922c64590222798bb761d5b6d8e72950

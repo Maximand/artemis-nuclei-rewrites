@@ -4,7 +4,7 @@ info:
   name: TotalWar User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: TotalWar user name information check was conducted.
+  description: TotalWar gaming usernames associated with your organization's staff or domains were found. This information could be used by attackers for targeted phishing or to guess passwords for other accounts. The IT team should review this finding and advise staff on maintaining separate, strong credentials for personal and work accounts.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://forums.totalwar.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://forums.totalwar.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Total War Forums"
+  - type: word
+    part: body
+    words:
+    - "Total War Forums"
 # digest: 490a0046304402206890c41f353102959f6df2350e1dfb17254f26bf0b884e4f7b6dbe775eeab544022069c6e77557634e37dfa7c073ffe34149a24da931369df13dc9c33c017529b421:922c64590222798bb761d5b6d8e72950

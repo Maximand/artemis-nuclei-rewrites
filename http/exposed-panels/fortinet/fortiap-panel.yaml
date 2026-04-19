@@ -4,9 +4,9 @@ info:
   name: FortiAP Login Panel - Detect
   author: DhiyaneshDk
   severity: info
-  description: FortiAP login panel was detected.
+  description: A FortiAP network device's management login panel is accessible. This exposure reveals network infrastructure, which could be targeted by unauthorized users. The IT team should review its intended access and security controls.
   reference:
-    - https://www.fortinet.com/products/wireless-access-points
+  - https://www.fortinet.com/products/wireless-access-points
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,29 +17,29 @@ info:
     vendor: fortinet
     product: fortiap
     shodan-query:
-      - title:"FortiAP"
-      - http.title:"fortiap"
+    - title:"FortiAP"
+    - http.title:"fortiap"
     fofa-query: title="fortiap"
     google-query: intitle:"fortiap"
   tags: panel,fortinet,fortiap,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>FortiAP</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>FortiAP</title>"
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ed5a30558ba83c15a3f54d9f92061dc7c3e59acdd99ebea0bd11500214b43146022100b866df9dd5474247f422c5db87d399a80d4e6718ad7a453068d3bf9a615248e2:922c64590222798bb761d5b6d8e72950

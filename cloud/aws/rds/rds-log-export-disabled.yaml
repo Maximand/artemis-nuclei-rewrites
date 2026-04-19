@@ -4,15 +4,15 @@ info:
   name: RDS Log Exports - Disabled
   author: DhiyaneshDK
   severity: low
-  description: |
-    Ensure that your Amazon RDS database instances have the Log Exports feature enabled in order to publish database log events directly to CloudWatch Logs.
+  description: |-
+    Amazon RDS database log exports are disabled. This prevents critical database activity from being monitored, making it harder to detect security issues. The IT team should enable log exports to CloudWatch for all RDS instances.
   impact: |
     Critical database logs are not exported, limiting visibility into performance issues, security events, and troubleshooting capabilities.
   remediation: |
     Enable RDS log exports in the AWS Management Console or via CLI/API by configuring the desired logs (e.g., slow query, general, error logs) for export to CloudWatch.
   reference:
-    - https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/RDS/log-exports.html
-    - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html
+  - https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/RDS/log-exports.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html
   tags: cloud,devops,aws,amazon,rds,aws-cloud-config
 
 variables:
@@ -28,33 +28,33 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aws rds describe-db-instances --region $region --output table --query 'DBInstances[?Engine==`mysql` || Engine==`aurora-mysql` || Engine==`mariadb`].DBInstanceIdentifier | []' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    aws rds describe-db-instances --region $region --output table --query 'DBInstances[?Engine==`mysql` || Engine==`aurora-mysql` || Engine==`mariadb`].DBInstanceIdentifier | []' --output json
 
-    extractors:
-      - type: json
-        name: dbclusters
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: dbclusters
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
+- engine:
+  - sh
+  - bash
 
-    source: |
-        aws rds describe-db-instances --region $region --db-instance-identifier $dbcluster --query 'DBInstances[*].EnabledCloudwatchLogsExports' --output json
+  source: |
+    aws rds describe-db-instances --region $region --db-instance-identifier $dbcluster --query 'DBInstances[*].EnabledCloudwatchLogsExports' --output json
 
-    matchers:
-      - type: word
-        words:
-          - '[]'
+  matchers:
+  - type: word
+    words:
+    - '[]'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'dbcluster + " RDS Log Exports is Disabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'dbcluster + " RDS Log Exports is Disabled"'
 # digest: 4b0a00483046022100ff5305d98e5706c910b91e026ac4a447d834665d2a673e23444625f09824ea70022100fb2ce3504e802d1d71e587eb957b2da1b6b9449078ddcd21c0f74a33f9ce8823:922c64590222798bb761d5b6d8e72950

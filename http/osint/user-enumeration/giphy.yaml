@@ -4,7 +4,7 @@ info:
   name: Giphy User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Giphy user name information check was conducted.
+  description: A Giphy account associated with a specified username was detected. This public information could be used for social engineering or identity profiling. Individuals should review their public online presence and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://giphy.com/channel/{{user}}"
+- method: GET
+  path:
+  - "https://giphy.com/channel/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Share on GIPHY</title>"
+  - type: word
+    part: body
+    words:
+    - "Share on GIPHY</title>"
 # digest: 4b0a00483046022100ab55313e42319bf2b7e5e5aa730f2f781417d250819b96db09f714d1a05c7880022100bad637d9fa03c69300ff1ed489669f148e6c1e816e504778cd529429e1a41a99:922c64590222798bb761d5b6d8e72950

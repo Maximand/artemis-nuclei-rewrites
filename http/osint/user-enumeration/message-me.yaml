@@ -4,7 +4,7 @@ info:
   name: Message me User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Message me user name information check was conducted.
+  description: User names associated with your organization were found publicly available on the 'Message me' platform. This information could be used by attackers for targeted phishing or social engineering. Your IT team should review this exposure and advise affected personnel.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://mssg.me/{{user}}"
+- method: GET
+  path:
+  - "https://mssg.me/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "_id"
+  - type: word
+    part: body
+    words:
+    - "_id"
 # digest: 4a0a004730450221008c53cbf7726a0b9c4f2acf9e64abf5daa9b9fd510ad4e5f0633ecc951039489102207dec048e26531aa8da05bdd4f8a8028c3aebdc957f92a46cadeba1f4aaff0b0c:922c64590222798bb761d5b6d8e72950

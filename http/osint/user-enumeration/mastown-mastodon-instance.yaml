@@ -4,7 +4,7 @@ info:
   name: Mas.town (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mas.town (Mastodon Instance) user name information check was conducted.
+  description: Usernames on this Mas.town Mastodon instance are publicly discoverable. This information could be used for social engineering or targeted phishing against your staff. Your IT team should review the instance's privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://mas.town/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://mas.town/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a0047304502205dc611ea2adc1db37157bce6de666b9525a8221bc580a912a222a1e75146590a022100866792424655119c8d3c4a37cdd98876a47a201c82feb42a658695d0814186ca:922c64590222798bb761d5b6d8e72950

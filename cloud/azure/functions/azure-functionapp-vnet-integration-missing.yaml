@@ -3,14 +3,14 @@ info:
   name: Virtual Network Integration for Azure Functions Not Enabled
   author: princechaddha
   severity: high
-  description: |
-    To follow Azure networking best practices and securely access cloud resources available within your Azure Virtual Network (VNet), ensure that Virtual Network integration is enabled for your Microsoft Azure Function Apps. With Virtual Network integration, you can restrict your Function App outbound connections to specific, trusted VNets only.
+  description: |-
+    Azure Function Apps are not integrated with a Virtual Network. This prevents secure access to internal network resources and leaves outbound connections unrestricted, increasing security risks. The IT team should review and enable VNet integration.
   impact: |
     Lack of Virtual Network integration may lead to insecure access to cloud resources, posing a security risk by allowing outbound connections to non-trusted networks.
   remediation: |
     Enable Virtual Network integration for your Azure Function Apps to secure connections to trusted Virtual Networks.
   reference:
-    - https://docs.microsoft.com/en-us/azure/azure-functions/functions-networking-options
+  - https://docs.microsoft.com/en-us/azure/azure-functions/functions-networking-options
   tags: cloud,devops,azure,microsoft,functionapp,azure-cloud-config
 
 flow: |
@@ -24,32 +24,32 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      az functionapp list --output json --query '[*].{name:name, resourceGroup:resourceGroup}'
+- engine:
+  - sh
+  - bash
+  source: |
+    az functionapp list --output json --query '[*].{name:name, resourceGroup:resourceGroup}'
 
-    extractors:
-      - type: json
-        name: functionApps
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: functionApps
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az functionapp show --name $name --resource-group $resourceGroup --query 'siteConfig.vnetName' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    az functionapp show --name $name --resource-group $resourceGroup --query 'siteConfig.vnetName' --output json
 
-    matchers:
-      - type: word
-        words:
-          - ""
+  matchers:
+  - type: word
+    words:
+    - ""
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'name + " does not have Virtual Network Integration enabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'name + " does not have Virtual Network Integration enabled"'
 # digest: 490a004630440220778c6fde3a9c8a69d90c50b005bdd2fedea830911a8b6720ec5f08d579338dea022056111fb3c94b630566bc013b68a12237b4295a35451d07dd20a8e557ad4736f3:922c64590222798bb761d5b6d8e72950

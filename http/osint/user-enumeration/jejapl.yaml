@@ -4,7 +4,7 @@ info:
   name: Jeja.pl User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Jeja.pl user name information check was conducted.
+  description: A username associated with your organization was found on Jeja.pl. This public information can be used by attackers for targeted attacks. The IT team should review if this username is linked to critical systems and consider username policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.jeja.pl/user,{{user}}"
+- method: GET
+  path:
+  - "https://www.jeja.pl/user,{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Profil użytkownika"
+  - type: word
+    part: body
+    words:
+    - "Profil użytkownika"
 # digest: 490a004630440220098371db77e85cecf3b7aee11e829657238b060251acd8ac20e8db9ffa204fee0220419d65d2bd58ed66d36af4968107a8a028da2002eda76339bb43fe682f5bca1d:922c64590222798bb761d5b6d8e72950

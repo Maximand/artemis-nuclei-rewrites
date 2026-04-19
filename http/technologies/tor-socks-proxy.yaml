@@ -8,21 +8,22 @@ info:
     max-request: 1
   tags: tech,tor,proxy,discovery
 
+  description: A Tor SOCKS proxy has been detected. This indicates network traffic might be routed through the Tor anonymity network, which could bypass standard security monitoring. The IT team should verify if this is an authorized and monitored component.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "This is a SOCKS Proxy"
-          - "HTTPTunnelPort"
-          - "SOCKSPort"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "This is a SOCKS Proxy"
+    - "HTTPTunnelPort"
+    - "SOCKSPort"
+    condition: and
 
-      - type: status
-        status:
-          - 501
+  - type: status
+    status:
+    - 501
 # digest: 4b0a00483046022100a437b4e3636f2dc06f4d4604df1eff03ddd846aa013805dfb85d44772eded31b022100df00806eef1bebc0867ba945712b3364ee248d9ff07ba94eaf0fdf1f53c25979:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: Websheets Configuration File - Detect
   author: geeknik
   severity: high
-  description: Websheets configuration file was detected.
+  description: A Websheets configuration file is exposed, which may contain sensitive system details or credentials. This could allow unauthorized access to your systems. The IT team should review and secure this file to prevent data breaches.
   reference:
-    - https://github.com/daveagp/websheets
+  - https://github.com/daveagp/websheets
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
     cvss-score: 7.5
@@ -17,22 +17,22 @@ info:
   tags: websheets,config,exposure,files,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/ws-config.json'
-      - '{{BaseURL}}/ws-config.example.json'
+- method: GET
+  path:
+  - '{{BaseURL}}/ws-config.json'
+  - '{{BaseURL}}/ws-config.example.json'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '"db-password":'
-          - '"db-database":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '"db-password":'
+    - '"db-database":'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502204d68e5a05883979f97d0895957da9cd0aa8cd832bde34af46eeb233b9f195265022100b52eca26de44430abccc25b2169e0f87beb696280be9af8678f4c3e8233631e9:922c64590222798bb761d5b6d8e72950

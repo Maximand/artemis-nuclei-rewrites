@@ -4,11 +4,11 @@ info:
   name: Zen Cart Log File Exposure
   author: 0x_Akoko
   severity: medium
-  description: |
-    Detected exposed Zen Cart log files that may contain sensitive information including error messages, file paths, database queries, and customer data.
+  description: |-
+    Zen Cart log files are publicly accessible, which could expose sensitive data like customer information or system details. This increases the risk of data breaches. The IT team should review and restrict access to these logs.
   reference:
-    - https://www.zen-cart.com/
-    - https://docs.zen-cart.com/user/troubleshooting/debug_logs/
+  - https://www.zen-cart.com/
+  - https://docs.zen-cart.com/user/troubleshooting/debug_logs/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -20,32 +20,32 @@ info:
   tags: zencart,exposure,logs,ecommerce
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/logs/"
-      - "{{BaseURL}}/cache/"
-      - "{{BaseURL}}/includes/logs/"
-      - "{{BaseURL}}/admin/logs/"
+- method: GET
+  path:
+  - "{{BaseURL}}/logs/"
+  - "{{BaseURL}}/cache/"
+  - "{{BaseURL}}/includes/logs/"
+  - "{{BaseURL}}/admin/logs/"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Index of"
-          - "myDEBUG"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Index of"
+    - "myDEBUG"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        name: log-files
-        part: body
-        regex:
-          - 'myDEBUG[a-zA-Z0-9_-]+\.log'
+  extractors:
+  - type: regex
+    name: log-files
+    part: body
+    regex:
+    - 'myDEBUG[a-zA-Z0-9_-]+\.log'
 # digest: 490a0046304402207da0b0732c640af1de7c1c64f5d468e8b4cdd5dda4247c4b5175ba627acab325022018ccee22d2eaa3b0edfe8aa9e1019dbf6f7787f5573f30a7f47a8806e9249fb0:922c64590222798bb761d5b6d8e72950

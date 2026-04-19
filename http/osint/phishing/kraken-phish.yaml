@@ -4,34 +4,34 @@ info:
   name: Kraken phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Kraken phishing website was detected
+  description: |-
+    A website mimicking Kraken was identified, indicating a potential phishing attempt. This poses a risk of users unknowingly sharing sensitive information. The IT team should investigate and block access to protect staff and data.
   reference:
-    - https://kraken.com
+  - https://kraken.com
   metadata:
     max-request: 1
   tags: phishing,kraken,crypto,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Kraken'
-          - 'Kraken: Buy and sell crypto securely'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Kraken'
+    - 'Kraken: Buy and sell crypto securely'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"kraken.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"kraken.com")'
 # digest: 4b0a00483046022100ee304a8bd8ae8dc114d61c072319c25dbb0af8bb7a881a13d4661daf23070d08022100a807f92b25c08ca9ded5b5e0dd099cdd1ee9368a10ba44c7eba2e4fc4bf765c1:922c64590222798bb761d5b6d8e72950

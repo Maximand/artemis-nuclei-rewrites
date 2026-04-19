@@ -4,10 +4,10 @@ info:
   name: AniAPI API Test
   author: daffainfo
   severity: info
-  description: Anime discovery, streaming & syncing with trackers
+  description: An AniAPI key may be publicly exposed. This could allow unauthorized access to anime-related data or services. The IT team should investigate and restrict access to this key.
   reference:
-    - https://aniapi.com/docs/authentication
-    - https://github.com/daffainfo/all-about-apikey/tree/main/aniapi
+  - https://aniapi.com/docs/authentication
+  - https://github.com/daffainfo/all-about-apikey/tree/main/aniapi
   metadata:
     max-request: 1
   tags: token-spray,aniapi
@@ -15,17 +15,17 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://api.aniapi.com/v1/auth/me"
+- method: GET
+  path:
+  - "https://api.aniapi.com/v1/auth/me"
 
-    headers:
-      Authorization: Bearer {{token}}
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"username":'
-          - '"data":'
-        condition: and
+  headers:
+    Authorization: Bearer {{token}}
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"username":'
+    - '"data":'
+    condition: and
 # digest: 490a00463044022020ff36cf58b743e68e0236320bd3e38f76b0036b77ad3f2834b1e92cfee54225022044431a1180d939b1061fa07ca11318d06d7f149258664288a7c88e35ae166b1d:922c64590222798bb761d5b6d8e72950

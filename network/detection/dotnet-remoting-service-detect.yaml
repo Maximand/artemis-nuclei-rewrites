@@ -4,8 +4,8 @@ info:
   name: Microsoft .NET Remoting httpd - Detect
   author: pussycat0x
   severity: info
-  description: |
-    Microsoft .NET Remoting httpd was detected.
+  description: |-
+    An older Microsoft .NET Remoting service was detected. This technology is outdated and could present security risks, including information exposure, if not properly secured. The IT team should review its necessity and ensure it is securely configured or decommissioned.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,21 +15,21 @@ info:
     shodan-query: product:"MS .NET Remoting httpd"
   tags: network,detect,microsoft,dotnet,detection,tcp,discovery
 tcp:
-  - inputs:
-      - data: "\n"
+- inputs:
+  - data: "\n"
 
-    host:
-      - "{{Hostname}}"
-    port: 8080
+  host:
+  - "{{Hostname}}"
+  port: 8080
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Server: MS .NET Remoting"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Server: MS .NET Remoting"
 
-    extractors:
-      - type: regex
-        regex:
-          - ".NET CLR ([0-9.]+)"
+  extractors:
+  - type: regex
+    regex:
+    - ".NET CLR ([0-9.]+)"
 # digest: 4a0a00473045022065eb78b3ed57ddc99b2d6756f32c0c766bc82fd57e5a7ba257e5fa832645c893022100a15d3f21dcd24a51cad685194499beccdee4cbc06b2bae0fbbcb5b03f1d94e17:922c64590222798bb761d5b6d8e72950

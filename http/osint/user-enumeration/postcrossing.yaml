@@ -4,7 +4,7 @@ info:
   name: Postcrossing User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Postcrossing user name information check was conducted.
+  description: A public user profile associated with the organization or its personnel was identified on Postcrossing. This public information can be used by malicious actors for intelligence gathering or social engineering. The IT security team should review this finding and advise personnel on managing their online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.postcrossing.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.postcrossing.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ", from"
+  - type: word
+    part: body
+    words:
+    - ", from"
 # digest: 4a0a00473045022100ea067ea843fa13ea39f9e24ef51a87ea753643e86aba25c5381def6a60e1a9ca02206b9c2476ec1b21044686254f68e454af94150904f3e00ad572a89a80037c32d4:922c64590222798bb761d5b6d8e72950

@@ -4,32 +4,32 @@ info:
   name: linkedin phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A linkedin phishing website was detected
+  description: |-
+    A website impersonating LinkedIn, likely for phishing, was detected. This could trick staff into revealing sensitive information, leading to account compromise. The IT team should investigate this site and consider blocking access.
   reference:
-    - https://linkedin.com
+  - https://linkedin.com
   metadata:
     max-request: 1
   tags: phishing,linkedin,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'LinkedIn: Log In or Sign Up'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'LinkedIn: Log In or Sign Up'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"linkedin.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"linkedin.com")'
 # digest: 4a0a00473045022100a51703937e4f1044b345e1deafaccaebebca06609be191bdb6168c2f1c7cb73202205cd0e38ceb7183e289ec14b94bd9280fa2835ee62b4c1a1da5c1cd00aa1468a4:922c64590222798bb761d5b6d8e72950

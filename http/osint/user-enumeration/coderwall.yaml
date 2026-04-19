@@ -4,7 +4,7 @@ info:
   name: Coderwall User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Coderwall user name information check was conducted.
+  description: A public Coderwall profile was found for a user associated with your organization. This public information could be used by attackers for reconnaissance. The IT team should review this finding and consider employee education on online information sharing.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://coderwall.com/{{user}}/"
+- method: GET
+  path:
+  - "https://coderwall.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s profile |"
+  - type: word
+    part: body
+    words:
+    - "s profile |"
 # digest: 490a00463044022052819e220d2892f1484a3a00facc0fb12f46c0a45ffbacd0f0cd4e37ce96d20c02202dd4f9007f43048b484603a70d9e367f95f8368feb6310f79289a212faf3bc6a:922c64590222798bb761d5b6d8e72950

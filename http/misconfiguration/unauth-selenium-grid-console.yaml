@@ -4,7 +4,7 @@ info:
   name: Selenium Grid Console - Detect
   author: pussycat0x
   severity: info
-  description: Selenium Grid Console panel was detected.
+  description: The Selenium Grid Console, used for managing web browser automation, is accessible without authentication. This could expose details about your testing infrastructure. The IT team should review and restrict access to this console.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -15,23 +15,23 @@ info:
   tags: misconfig,unauth,selenium,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/grid/console"
-      - "{{BaseURL}}/console"
+- method: GET
+  path:
+  - "{{BaseURL}}/grid/console"
+  - "{{BaseURL}}/console"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Grid Console"
-          - "view config"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Grid Console"
+    - "view config"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220072576dec7ca8705cb6b3a1378a599f5c9b7b2618cd8a08cac933b8e6c18867e02207e61f717d3b45b47f9aa9ac5d1c70dbe9cbaf003c57d2379fe3a82c4bb6cc546:922c64590222798bb761d5b6d8e72950

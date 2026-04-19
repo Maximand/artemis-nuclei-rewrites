@@ -4,8 +4,8 @@ info:
   name: Dynatrace Login Panel - Detect
   author: ja1sh
   severity: info
-  description: |
-    Dynatrace login panel was detected.
+  description: |-
+    A Dynatrace system login panel has been detected, indicating a system management interface is publicly accessible. While not a vulnerability, it could be targeted by attackers if not adequately secured. The IT team should verify that appropriate security measures, such as strong authentication and network restrictions, are in place.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,18 +16,18 @@ info:
   tags: dynatrace,login,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Login - Dynatrace"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Login - Dynatrace"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ae9fe2b9b6c79ba152f533b34908ad8a7a69f44f0049ea1e8b6557175c05e064022045531ccb6182ca04811ef4ad7de84fd1dd2f5be8e1f78cfdea22e282754d0593:922c64590222798bb761d5b6d8e72950

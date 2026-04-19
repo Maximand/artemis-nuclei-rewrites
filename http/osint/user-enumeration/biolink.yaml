@@ -4,7 +4,7 @@ info:
   name: Biolink User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Biolink user name information check was conducted.
+  description: Publicly available Biolink usernames were found. This information can be used by attackers to identify potential targets for phishing or unauthorized access attempts. The IT team should review and restrict public exposure of sensitive user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://bio.link/{{user}}"
+- method: GET
+  path:
+  - "https://bio.link/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "profile:username"
+  - type: word
+    part: body
+    words:
+    - "profile:username"
 # digest: 4a0a0047304502206bcce7d44cb43c9a0990fbdcbc7fab957f14eb50d933f4b1e66f88ac76e732d70221009311e06c2fc7d9880d4cf33c1d7de04b366560d5a57dfb036bfb702d224703e5:922c64590222798bb761d5b6d8e72950

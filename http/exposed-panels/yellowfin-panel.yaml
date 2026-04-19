@@ -14,24 +14,25 @@ info:
     shodan-query: title:"Yellowfin Information Collaboration"
   tags: yellowfin,panel,login,discovery
 
+  description: A Yellowfin Information Collaboration panel is publicly accessible. This exposure could allow unauthorized access to business intelligence data. The IT team should review and restrict access to this panel.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Yellowfin Information Collaboration</title>'
-          - 'alt="Yellowfin"'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Yellowfin Information Collaboration</title>'
+    - 'alt="Yellowfin"'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220268ae9a6901a86d2ebcf2e26577798762cf770ab5627037977bffba190dc63a002201594145b126d5b01763c7b4f83151666f31d72c46942f5bc9f41b89b03e2b728:922c64590222798bb761d5b6d8e72950

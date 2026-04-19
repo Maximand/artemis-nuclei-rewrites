@@ -9,26 +9,27 @@ info:
     shodan-query: http.component:"Atlassian Jira"
   tags: atlassian,jira,vuln
 
+  description: Jira project categories are publicly accessible without requiring a login. This can expose internal project organization or sensitive classifications. The IT team should review Jira's security settings to restrict this information.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/rest/api/2/projectCategory?maxResults=1000"
+- method: GET
+  path:
+  - "{{BaseURL}}/rest/api/2/projectCategory?maxResults=1000"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'self'
-          - 'description'
-          - 'name'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'self'
+    - 'description'
+    - 'name'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: header
-        words:
-          - "atlassian.xsrf.token"
+  - type: word
+    part: header
+    words:
+    - "atlassian.xsrf.token"
 # digest: 4a0a00473045022100fb6e99e86245e48b7a3a794695a3c1dd511e0e809e1132ee55e4a8aa8df0a7e30220216d3e1c7e497e387fe721bb32b25da9690a5213e00ee4209e26bf4bba3a2206:922c64590222798bb761d5b6d8e72950

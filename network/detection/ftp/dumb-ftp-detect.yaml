@@ -3,7 +3,7 @@ info:
   name: Dumb FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: Dumb FTP service was detected.
+  description: A basic FTP service, potentially lacking modern security features, is running. This could allow unauthorized access to files. The IT team should review its purpose and security, or disable it if unneeded.
   metadata:
     verified: true
     shodan-query: "Dumb FTP Server (dftpd)"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,dumb,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "Dumb FTP Server (dftpd)"
+  matchers:
+  - type: word
+    words:
+    - "Dumb FTP Server (dftpd)"
 # digest: 4b0a00483046022100a542a9996c190b18b86d346a3c0e74944c8d76712bd343d7b25f6c0f8d237966022100a4d5c63a9487f00b1212e790b34489988d6b55d65cd735ff59d8f67b1d92a4f1:922c64590222798bb761d5b6d8e72950

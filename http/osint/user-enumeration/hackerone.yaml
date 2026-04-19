@@ -4,7 +4,7 @@ info:
   name: HackerOne User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: HackerOne user name information check was conducted.
+  description: Publicly available usernames associated with your organization were identified on HackerOne. This information could be used by attackers for targeted phishing or credential stuffing. The IT team should review this exposure and assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://hackerone.com/{{user}}"
+- method: GET
+  path:
+  - "https://hackerone.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "profile that highlights"
+  - type: word
+    part: body
+    words:
+    - "profile that highlights"
 # digest: 4a0a0047304502204a4b2a6cec4d33fc69212d0017caa5c8635f3f2c2b19ac2a91b3ccd96bc95ed20221008ebc80e6ed2650aea03e6fbfedb93c263d13560928cd579afe3f5b2bde7a43d1:922c64590222798bb761d5b6d8e72950

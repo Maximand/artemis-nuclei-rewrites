@@ -4,7 +4,7 @@ info:
   name: Cisco ASA VPN Panel - Detect
   author: organiccrap
   severity: info
-  description: Cisco ASA VPN panel was detected.
+  description: A Cisco ASA VPN panel, a critical network access point, has been detected. Its exposure means it should be reviewed by the IT team to confirm intended access and ensure robust security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,17 +16,17 @@ info:
   tags: cisco,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/+CSCOE+/logon.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/+CSCOE+/logon.html"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "/+CSCOU+/portal.css"
-          - "SSL VPN Service"
-        condition: or
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "/+CSCOU+/portal.css"
+    - "SSL VPN Service"
+    condition: or
 # digest: 4a0a00473045022100a58709bae8c7e02627b814418142ab5445e58eacc1a40336d930fbcdd0c3f72f02206a2fab9185bcd78ad046325d867f9e6d22da114de93f78ee866800c83efd3c7a:922c64590222798bb761d5b6d8e72950

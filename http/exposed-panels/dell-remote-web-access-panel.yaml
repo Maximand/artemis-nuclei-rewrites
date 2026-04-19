@@ -4,8 +4,8 @@ info:
   name: Dell Remote Web Access Panel - Detect
   author: pussycat0x
   severity: info
-  description: |
-    Dell Remote Web Access is a secure web portal that enables remote access to files, applications, and desktops hosted on Dell servers.
+  description: |-
+    A Dell Remote Web Access panel is exposed. This portal enables external access to internal systems, posing a risk if not properly secured. The IT team should review its configuration, restrict access, and ensure strong authentication to prevent unauthorized entry.
   metadata:
     verified: true
     max-request: 1
@@ -13,16 +13,16 @@ info:
   tags: dell,remote-web,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
+  redirects: true
 
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code == 200"
-          - "contains(body, 'Dell Remote Web Access - Remote Web Access')"
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code == 200"
+    - "contains(body, 'Dell Remote Web Access - Remote Web Access')"
+    condition: and
 # digest: 4a0a00473045022100f65be1c28e30745e28e2a68d0fbe74324ea60985f7727555049c3ce6956e3efc022076ff51539c1a6be1b712f9f4854ac77392d90f244e325f9ebfd4b62ce9d19403:922c64590222798bb761d5b6d8e72950

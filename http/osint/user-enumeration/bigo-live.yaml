@@ -4,7 +4,7 @@ info:
   name: BIGO Live User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: BIGO Live user name information check was conducted.
+  description: A username was identified as registered on the BIGO Live platform. This public information could be used by malicious actors for social engineering or targeted attacks. Organizations should review policies on employee social media presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.bigo.tv/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.bigo.tv/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "userInfo:{nickName"
+  - type: word
+    part: body
+    words:
+    - "userInfo:{nickName"
 # digest: 4a0a004730450220691cfe7511ed841e5193602021ee2a7a52e8ee5046fd973f4ee35d72d7f43a25022100aa823b4241a16219906cd1214727df442a99d3c0e92dd308a136568897c2f1a6:922c64590222798bb761d5b6d8e72950

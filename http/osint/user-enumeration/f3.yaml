@@ -4,7 +4,7 @@ info:
   name: F3 User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: F3 user name information check was conducted.
+  description: A username associated with the F3 platform was found publicly. This information can be used for social engineering or identity correlation. Organizations should be aware of publicly available information about their personnel to assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://f3.cool/{{user}}"
+- method: GET
+  path:
+  - "https://f3.cool/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>@"
+  - type: word
+    part: body
+    words:
+    - "<title>@"
 # digest: 4a0a00473045022100f21f421e9bea5a95ecf1b8665a599be4035e78b24b55516f96f20bb07314f929022021c50d29c3b1fc53d1edfd4c1a628392ae5ce8d12069722b09c0ef2c363711ec:922c64590222798bb761d5b6d8e72950

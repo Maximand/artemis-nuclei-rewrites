@@ -4,10 +4,10 @@ info:
   name: Bitquery API Test
   author: daffainfo
   severity: info
-  description: Onchain GraphQL APIs & DEX APIs
+  description: A Bitquery API endpoint, providing access to blockchain data, has been identified. Its presence should be known and managed to ensure alignment with security policies. The IT team should confirm if this API is authorized and properly secured.
   reference:
-    - https://graphql.bitquery.io/ide
-    - https://github.com/daffainfo/all-about-apikey/tree/main/bitquery
+  - https://graphql.bitquery.io/ide
+  - https://github.com/daffainfo/all-about-apikey/tree/main/bitquery
   metadata:
     max-request: 1
   tags: token-spray,bitquery
@@ -15,15 +15,15 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        POST https://graphql.bitquery.io HTTP/1.1
-        Host: graphql.bitquery.io
-        X-API-KEY: {{token}}
+- raw:
+  - |
+    POST https://graphql.bitquery.io HTTP/1.1
+    Host: graphql.bitquery.io
+    X-API-KEY: {{token}}
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"message": "No query string was present"'
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"message": "No query string was present"'
 # digest: 4a0a004730450220745faf73a41aa49637ebe414435e3157786fc1ae83661b5722524b731de72225022100b35626c587540671f1beb65e34767f9043a6a43776ddfaf927bdc125878abf56:922c64590222798bb761d5b6d8e72950

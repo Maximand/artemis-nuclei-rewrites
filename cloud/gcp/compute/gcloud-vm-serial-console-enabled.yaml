@@ -4,15 +4,15 @@ info:
   name: Interactive Serial Console Support Not Disabled
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that "Enable connecting to serial ports" configuration setting is disabled for all your production Google Compute Engine instances. The interactive serial console does not support IP-based access restrictions such as IP address whitelists. If enabled, clients can attempt to connect to your instance from any IP address if they know the username, SSH key, project ID, instance name and zone.
+  description: |-
+    The interactive serial console is enabled on a Google Cloud VM. This allows connections from any IP address, increasing the risk of unauthorized access if credentials are compromised. The IT team should review and disable this feature for production instances.
   impact: |
     With interactive serial console enabled, instances are accessible from any IP address without IP-based restrictions, potentially allowing unauthorized access if credentials are compromised.
   remediation: |
     Disable interactive serial console support by setting the "serial-port-enable" metadata key to "false" for your VM instances to prevent unauthorized access through serial ports.
   reference:
-    - https://www.trendmicro.com/cloudoneconformity/knowledge-base/gcp/ComputeEngine/disable-interactive-serial-console-support.html
-    - https://cloud.google.com/compute/docs/instances/interacting-with-serial-console
+  - https://www.trendmicro.com/cloudoneconformity/knowledge-base/gcp/ComputeEngine/disable-interactive-serial-console-support.html
+  - https://cloud.google.com/compute/docs/instances/interacting-with-serial-console
   tags: cloud,devops,gcp,gcloud,compute,security,serial-console,gcp-cloud-config
 
 flow: |
@@ -31,47 +31,47 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud compute instances list --project $projectId --format="json(name,zone.basename())"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud compute instances list --project $projectId --format="json(name,zone.basename())"
 
-    extractors:
-      - type: json
-        name: instances
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: instances
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud compute instances describe $instanceName --zone $zone --project $projectId --format="json(metadata.items)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud compute instances describe $instanceName --zone $zone --project $projectId --format="json(metadata.items)"
 
-    matchers:
-      - type: word
-        words:
-          - '"key": "serial-port-enable"'
-          - '"value": "true"'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - '"key": "serial-port-enable"'
+    - '"value": "true"'
+    condition: and
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"VM instance " + instanceName + " in zone " + zone + " of project " + projectId + " has interactive serial console support enabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"VM instance " + instanceName + " in zone " + zone + " of project " + projectId + " has interactive serial console support enabled"'
 # digest: 4b0a00483046022100e9419a3b3eb34b0993182ba41d9f102dc5dc71deac6da1ca0fbacb8452f36d76022100a1ba187dfcc9ee232c5449dc426408f947d4f4c6413d9aa429dd990a2df65649:922c64590222798bb761d5b6d8e72950

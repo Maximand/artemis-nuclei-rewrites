@@ -4,10 +4,10 @@ info:
   name: AdmiralCloud - Detect
   author: righettod
   severity: info
-  description: |
-    AdmiralCloud was detected.
+  description: |-
+    AdmiralCloud software has been identified on this system. This information helps your IT team maintain an accurate inventory of technologies in use. The IT team should review this detection for asset management purposes.
   reference:
-    - https://www.admiralcloud.com/en/
+  - https://www.admiralcloud.com/en/
   metadata:
     verified: true
     max-request: 1
@@ -15,23 +15,23 @@ info:
   tags: tech,admiralcloud,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    redirects: true
-    max-redirects: 2
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(to_lower(body), "content=\"admiralcloud", "<title>admiralcloud")'
-        condition: and
+  redirects: true
+  max-redirects: 2
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(to_lower(body), "content=\"admiralcloud", "<title>admiralcloud")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '\s+([0-9\.]+)</title>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '\s+([0-9\.]+)</title>'
 # digest: 4a0a00473045022029b64989795296d03eb16fef98d159c10099ce8991df6c54ecdd7b936da9b3bc0221009b006c9d08941779a6b9ee7e2b3df4f605bab9929e87c8f37b472d2611ad8430:922c64590222798bb761d5b6d8e72950

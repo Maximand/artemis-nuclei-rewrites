@@ -5,22 +5,23 @@ info:
   author: nadino
   severity: info
   reference:
-    - https://bugs.eclipse.org/bugs/show_bug.cgi?id=564944
-    - https://issues.jenkins.io/browse/JENKINS-30107
-    - https://issues.jenkins.io/browse/JENKINS-18884
-    - https://issues.jenkins.io/browse/JENKINS-26469
+  - https://bugs.eclipse.org/bugs/show_bug.cgi?id=564944
+  - https://issues.jenkins.io/browse/JENKINS-30107
+  - https://issues.jenkins.io/browse/JENKINS-18884
+  - https://issues.jenkins.io/browse/JENKINS-26469
   metadata:
     max-request: 1
   tags: jenkins,vuln
 
+  description: The Jenkins server is exposing a list of user accounts and their details. This information could be used by unauthorized parties to identify potential targets. The IT team should review Jenkins security configurations to restrict access to this data.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/asynchPeople/"
+- method: GET
+  path:
+  - "{{BaseURL}}/asynchPeople/"
 
-    matchers:
-      - type: word
-        words:
-          - "<title>People -  [Jenkins]</title>"
-        part: body
+  matchers:
+  - type: word
+    words:
+    - "<title>People -  [Jenkins]</title>"
+    part: body
 # digest: 4b0a00483046022100d4db0614f6ebd344bda3a58403f99c4f67f52004f4d63fd7f021c5857c8b6b010221008d849b1f18ad8b2b34d557fc743762c5c6a89dc7da41eafb8d98273a664487e6:922c64590222798bb761d5b6d8e72950

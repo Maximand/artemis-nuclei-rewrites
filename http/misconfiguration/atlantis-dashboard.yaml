@@ -4,8 +4,8 @@ info:
   name: Atlantis Dashboard - Exposure
   author: DhiyaneshDK
   severity: medium
-  description: |
-    Atlantis Dashboard was discovered.
+  description: |-
+    An Atlantis Dashboard, which manages infrastructure, is publicly accessible. This exposure could allow unauthorized changes to critical systems. The IT team should review and restrict access to this dashboard.
   metadata:
     verified: true
     max-request: 1
@@ -16,24 +16,24 @@ info:
   tags: misconfig,atlantis,runatlantis,exposure,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<span>Repository</span>"
-          - "<span>Project</span>"
-          - "<span>Workspace</span>"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<span>Repository</span>"
+    - "<span>Project</span>"
+    - "<span>Workspace</span>"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ac28cc009b39d29920b33b2c38c10480700900ecaa0c034856b4d490b409651c0220764d0719d1183c4bad921273a3c3da9f9e6c1eff86bc0710915fea650edacb72:922c64590222798bb761d5b6d8e72950

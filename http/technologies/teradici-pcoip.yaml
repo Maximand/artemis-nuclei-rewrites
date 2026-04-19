@@ -4,9 +4,9 @@ info:
   name: Teradici PCoIP Detection
   author: pdteam
   severity: info
-  description: Teradici PColP was detected.
+  description: Teradici PCoIP software was detected. Knowing all software present helps your IT team manage potential security risks and maintain an accurate inventory of your systems. The IT team should review this discovery to ensure proper management and security of this application.
   reference:
-    - https://www.teradici.com/
+  - https://www.teradici.com/
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,18 +14,18 @@ info:
   tags: tech,pcoip,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/info/"
+- method: GET
+  path:
+  - "{{BaseURL}}/info/"
 
-    matchers:
-      - type: word
-        words:
-          - "PCoIP Connection Manager"
+  matchers:
+  - type: word
+    words:
+    - "PCoIP Connection Manager"
 
-    extractors:
-      - type: regex
-        group: 1
-        regex:
-          - 'PCoIP Connection Manager\/([0-9.]+)\.'
+  extractors:
+  - type: regex
+    group: 1
+    regex:
+    - 'PCoIP Connection Manager\/([0-9.]+)\.'
 # digest: 4a0a00473045022100effb7b985a6a79ffc3260c8915a2d45fcccbb6d4517f9715421c985e48438bb602200d6888b4cb63dead1ef6cc99f81fb1f9a24f24938543fb0a0a9dbbfe88356c16:922c64590222798bb761d5b6d8e72950

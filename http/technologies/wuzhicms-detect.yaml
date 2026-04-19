@@ -4,10 +4,10 @@ info:
   name: Wuzhicms Detected
   author: pikpikcu
   severity: info
-  description: Wuzhicms was detected.
+  description: The Wuzhicms content management system has been detected. Identifying all installed software is important for IT to manage updates, security patches, and potential risks. The IT team should verify this system is authorized and kept up-to-date.
   remediation: Ensure you are using the latest version and that all security patches have been applied.
   reference:
-    - https://www.cvedetails.com/vendor/17848/Wuzhicms.html
+  - https://www.cvedetails.com/vendor/17848/Wuzhicms.html
   classification:
     cwe-id: CWE-200
   metadata:
@@ -15,20 +15,20 @@ info:
   tags: tech,wuzhicms,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Powered by wuzhicms"
-          - "五指CMS"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Powered by wuzhicms"
+    - "五指CMS"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022040861788087712b92704586298faea379925db562084f12041c4f89007e4ff84022100b9e5c74119db179da33610261a116928d923c6f2c83b511bf37fe180440ba5da:922c64590222798bb761d5b6d8e72950

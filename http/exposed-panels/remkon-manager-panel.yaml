@@ -4,7 +4,7 @@ info:
   name: RemKon Device Manager Login Panel - Detect
   author: pikpikcu,daffainfo
   severity: info
-  description: RemKon Device Manager login panel was detected.
+  description: A RemKon Device Manager login panel was found accessible. While not a direct vulnerability, its exposure could present a target for unauthorized access. The IT team should review if this system needs to be publicly accessible.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,18 +17,18 @@ info:
   tags: panel,remkon,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/login.php'
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Remkon Device Manager</title>"
+  - type: word
+    part: body
+    words:
+    - "<title>Remkon Device Manager</title>"
 # digest: 4a0a00473045022100bc9b2c4ee4bd02a8d18d5e1e1318ddda45fb76e6887a496a9577cc6545584f0102207de67025522087c54c48d9f4533cd12560c62f05a4a9f104bc304dfac24d2a66:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Celery Flower - Unauthenticated Access
   author: DhiyaneshDK
   severity: high
-  description: |
-    Celery Flower was able to be accessed with no authentication requirements in place.
+  description: |-
+    The Celery Flower monitoring tool is accessible without requiring a login. This allows unauthorized individuals to view or manage critical background tasks, which could expose sensitive information or disrupt operations. The IT team should configure authentication for this service.
   classification:
     cpe: cpe:2.3:a:flower_project:flower:*:*:*:*:*:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: celery,flower,unauth,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/dashboard'
+- method: GET
+  path:
+  - '{{BaseURL}}/dashboard'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - /dashboard
-          - /tasks
-          - github.com/mher/flower
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - /dashboard
+    - /tasks
+    - github.com/mher/flower
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a004830460221008abba049be73f730d0ee70747810e000ba093e6fde10cd898b6155ec35343c4d022100b8a3353927e473971f5981e29df4df16f037f630f1620aab55d5d44ec75a2a3d:922c64590222798bb761d5b6d8e72950

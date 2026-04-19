@@ -4,33 +4,33 @@ info:
   name: kaspersky phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A kaspersky phishing website was detected
+  description: |-
+    A website impersonating Kaspersky was detected. Such sites are used for phishing, which can lead to credential theft or malware. The IT team should investigate this finding and consider blocking access to this fraudulent site.
   reference:
-    - https://kaspersky.co.uk
+  - https://kaspersky.co.uk
   metadata:
     max-request: 1
   tags: phishing,kaspersky,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Kaspersky Cyber Security Solutions for Home and Business  | Kaspersky'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Kaspersky Cyber Security Solutions for Home and Business  | Kaspersky'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"kaspersky.co.uk")'
-          - '!contains(host,"kaspersky.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"kaspersky.co.uk")'
+    - '!contains(host,"kaspersky.com")'
 # digest: 4a0a004730450221009efac217d1b0d1885b5d600e69b5d05e2cc3286c1fc4971d819e262e2b11dc7f022071a4ca7187075662d9ffe359ae31eb2cee2b78af5ab2733a7c06490e7987f5a2:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Gab User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Gab user name information check was conducted.
+  description: This finding confirms the existence of a Gab social media profile for a specified username. While public, this information can be used for open-source intelligence gathering. Organizations should be aware of their public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://gab.com/api/v1/account_by_username/{{user}}"
+- method: GET
+  path:
+  - "https://gab.com/api/v1/account_by_username/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "followers_count"
+  - type: word
+    part: body
+    words:
+    - "followers_count"
 # digest: 4a0a0047304502210098b2cf0d2b359d31cb64285cefac929a4cbf2551ec1bb8b3318976f87669a84b0220231efa4e34a431bfc1132c9b7652db27973d426f5ba2c20bdd5393fb4190bb88:922c64590222798bb761d5b6d8e72950

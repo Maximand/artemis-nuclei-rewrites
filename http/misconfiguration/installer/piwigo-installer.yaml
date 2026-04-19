@@ -4,8 +4,8 @@ info:
   name: Piwigo Installation Page - Exposure
   author: DhiyaneshDK
   severity: high
-  description: |
-    Piwigo is susceptible to the Installation page exposure due to misconfiguration.
+  description: |-
+    The Piwigo installation page is publicly accessible. This misconfiguration could allow unauthorized setup or compromise of the application. The IT team should immediately secure or remove this page.
   classification:
     cpe: cpe:2.3:a:piwigo:piwigo:*:*:*:*:*:*:*:*
   metadata:
@@ -17,18 +17,18 @@ info:
   tags: misconfig,exposure,install,piwigo,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/install.php"
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - 'Piwigo ([0-9.]+) \- Installation'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - 'Piwigo ([0-9.]+) \- Installation'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f72d13dfbc1d18b7ed3f67c7a7d05d33fcfa3aeea93cb5e1b032260c80928c4e02206b4c06d26b5d85440e04a0ca153c32b89ccb26db17427965e74b8fffe261a87d:922c64590222798bb761d5b6d8e72950

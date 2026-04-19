@@ -4,10 +4,10 @@ info:
   name: OpenVas Login Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    An OpenVas Admin login panel was detected.
+  description: |-
+    An OpenVAS administrative login panel was found. This panel manages security scans and should be restricted to authorized personnel to prevent unauthorized access to critical security tools. The IT team should review its exposure and access controls.
   reference:
-    - https://openvas.org/
+  - https://openvas.org/
   classification:
     cpe: cpe:2.3:a:openvas:openvas_manager:*:*:*:*:*:*:*:*
   metadata:
@@ -19,21 +19,21 @@ info:
   tags: panel,openvas,admin,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Greenbone Security Assistant'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Greenbone Security Assistant'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210087c5f30f54d7b195380779fa380e482579b4d861b70c92caa164460236e5953f02201bfe6bebfda710533e69974f92c0bd3d9b57c0fb9c7097937cf1de9a57f6cfca:922c64590222798bb761d5b6d8e72950

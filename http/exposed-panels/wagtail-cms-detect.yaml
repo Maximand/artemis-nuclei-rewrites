@@ -4,7 +4,7 @@ info:
   name: Wagtail Login - Detect
   author: kishore-hariram
   severity: info
-  description: The Wagtail panel has been detected.
+  description: A Wagtail Content Management System (CMS) login panel has been identified. This indicates an accessible entry point for managing website content. The IT team should ensure this administrative interface is adequately secured.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,28 +15,28 @@ info:
     vendor: torchbox
     product: wagtail
     shodan-query:
-      - title:"Wagtail - Sign in"
-      - http.title:"wagtail - sign in"
+    - title:"Wagtail - Sign in"
+    - http.title:"wagtail - sign in"
     fofa-query: title="wagtail - sign in"
     google-query: intitle:"wagtail - sign in"
   tags: panel,wagtail,torchbox,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login/?next=/'
-      - '{{BaseURL}}/admin/login/?next=/admin/'
+- method: GET
+  path:
+  - '{{BaseURL}}/login/?next=/'
+  - '{{BaseURL}}/admin/login/?next=/admin/'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Wagtail - Sign in'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Wagtail - Sign in'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100b8140d1aa1ebda8582a2b3924f3e0ac878b98242cd4408217aa249ff4c8972c7022040408aa60f4ab228434c72cb3511bc2facf465ff0ad223ae2a8c593cfe556a86:922c64590222798bb761d5b6d8e72950

@@ -4,30 +4,30 @@ info:
   name: AgileCRM Takeover Detection
   author: pdteam
   severity: high
-  description: agilecrm subdomain takeover was detected.
+  description: A subdomain intended for AgileCRM is vulnerable to takeover. This means an attacker could control it, impersonating your organization and potentially harming users. The IT team or domain administrator should investigate and secure this subdomain.
   reference:
-    - https://github.com/EdOverflow/can-i-take-over-xyz/issues/145
+  - https://github.com/EdOverflow/can-i-take-over-xyz/issues/145
   metadata:
     max-request: 1
   tags: takeover,agilecrm,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - Host != ip
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
 
-      - type: word
-        words:
-          - Sorry, this page is no longer available.
+  - type: word
+    words:
+    - Sorry, this page is no longer available.
 
-    extractors:
-      - type: dsl
-        dsl:
-          - cname
+  extractors:
+  - type: dsl
+    dsl:
+    - cname
 # digest: 4a0a00473045022063430fd1b21a023165ee8882e8538e0a08ad8296c36331b4f919f3ef7350f070022100d92b5b883c8a12befe36f07848760ec4286b206af2783687b6a3e8a9520d43e0:922c64590222798bb761d5b6d8e72950

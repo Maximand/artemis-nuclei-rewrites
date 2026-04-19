@@ -4,11 +4,11 @@ info:
   name: Portkey AI Detection
   author: rxerium
   severity: info
-  description: |
-    Detected Portkey AI interface. Portkey was an AI gateway that provided observability, governance, and reliability for LLM applications.
+  description: |-
+    This system uses Portkey AI, an interface for managing AI applications. Its presence means AI-related data processing is occurring. The IT team should review its purpose, configuration, and security settings to ensure compliance and data protection.
   reference:
-    - https://portkey.ai/
-    - https://github.com/Portkey-AI/gateway
+  - https://portkey.ai/
+  - https://github.com/Portkey-AI/gateway
   metadata:
     verified: true
     max-request: 1
@@ -16,21 +16,21 @@ info:
   tags: tech,portkey,ai,llm,gateway
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>Portkey AI"
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>Portkey AI"
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220622ece73758bee8df57773d93138890658ee2c4d7f674452469223a5414ae4710221009002718f492e96cb173723740c085fbf841661e85f9ea88a32235947d95af572:922c64590222798bb761d5b6d8e72950

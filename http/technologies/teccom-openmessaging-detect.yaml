@@ -4,39 +4,39 @@ info:
   name: TecConnect OpenMessaging Webservice Detection
   author: lunarcowboy
   severity: info
-  description: |
-    TecCom TecConnect OpenMessaging webservice was detected.
+  description: |-
+    A TecCom TecConnect OpenMessaging webservice was detected. As this service may be End-of-Life, it might lack critical security updates, increasing vulnerability risks. The IT team should verify its status and plan for an upgrade or replacement.
   metadata:
     verified: true
     shodan-query: html:"www.teccom-eu.net/wsdl"
   tags: tech,teccom,tecconnect,eol,wsdl,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/openmessaging.asmx?wsdl'
-      - '{{BaseURL}}/tecopenmessaging/openmessaging.asmx?wsdl'
-      - '{{BaseURL}}/tomconnect/openmessaging.asmx?wsdl'
-      - '{{BaseURL}}/tomconnect_apo/openmessaging.asmx?wsdl'
-      - '{{BaseURL}}/tompreprod/openmessaging.asmx?wsdl'
+- method: GET
+  path:
+  - '{{BaseURL}}/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tecopenmessaging/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tomconnect/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tomconnect_apo/openmessaging.asmx?wsdl'
+  - '{{BaseURL}}/tompreprod/openmessaging.asmx?wsdl'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'ProcessRequestResponse'
-          - 'ProcessRequestResult'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'ProcessRequestResponse'
+    - 'ProcessRequestResult'
+    condition: and
 
-      - type: word
-        part: content_type
-        words:
-          - 'text/xml'
+  - type: word
+    part: content_type
+    words:
+    - 'text/xml'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022021136d2cfb3217689309a780f628ba1e67502f8dda474e331608ac0dbc4babd6022016012a24d7a94ccb3cac9715926681196c2418e48f9833602404913fb0035cb0:922c64590222798bb761d5b6d8e72950

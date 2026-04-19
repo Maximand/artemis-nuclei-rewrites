@@ -4,7 +4,7 @@ info:
   name: Tooting.ch (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Tooting.ch (Mastodon Instance) user name information check was conducted.
+  description: Public user names were discovered on the Tooting.ch Mastodon instance. This information can be used by attackers for social engineering or to build profiles. Your security team should review this finding and assess potential risks to staff.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://tooting.ch/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://tooting.ch/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022074199d7a803f9b735665bb8638e8e56f7134c011f3e6664a5a9b841055597994022100bf19af9aca03634ac54020ccb8bb8661fca14727137121f2f267ac29a0e5beba:922c64590222798bb761d5b6d8e72950

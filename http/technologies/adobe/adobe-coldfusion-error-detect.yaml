@@ -4,9 +4,9 @@ info:
   name: Adobe ColdFusion Detector
   author: philippedelteil
   severity: info
-  description: With this template we can detect a running ColdFusion instance due to an error page.
+  description: An Adobe ColdFusion error page is publicly visible. This confirms ColdFusion is running and might expose system details, aiding potential attackers. The IT team should configure ColdFusion to suppress detailed error messages.
   reference:
-    - https://twitter.com/PhilippeDelteil/status/1418622775829348358
+  - https://twitter.com/PhilippeDelteil/status/1418622775829348358
   classification:
     cpe: cpe:2.3:a:adobe:coldfusion:*:*:*:*:*:*:*:*
   metadata:
@@ -18,18 +18,18 @@ info:
   tags: adobe,coldfusion,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/_something_.cfm"
+- method: GET
+  path:
+  - "{{BaseURL}}/_something_.cfm"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'ColdFusion documentation'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'ColdFusion documentation'
 
-      - type: status
-        status:
-          - 404
+  - type: status
+    status:
+    - 404
 # digest: 4b0a00483046022100b6d479bc8c5a4ed76a82678fb5dee44c84f5b4017c8e999f62dc5f3f17f09b0d022100cbdd999dcf3668035db81726d4e6b54267f50545a5eab3a17b5dd18595a2f848:922c64590222798bb761d5b6d8e72950

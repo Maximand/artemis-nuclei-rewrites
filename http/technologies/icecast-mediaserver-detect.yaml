@@ -4,7 +4,7 @@ info:
   name: Icecast Streaming Media Server Information Panel - Detect
   author: pussycat0x
   severity: info
-  description: Icecast Streaming Media Server information panel was detected.
+  description: An Icecast Streaming Media Server information panel was detected. Knowing about all running services helps maintain a clear inventory and ensures proper management. The IT team should confirm this service is authorized and securely configured.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -19,24 +19,24 @@ info:
   tags: tech,icecast,media-server,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/server_version.xsl"
+- method: GET
+  path:
+  - "{{BaseURL}}/server_version.xsl"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Icecast Streaming Media Server"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Icecast Streaming Media Server"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "Icecast ([0-9.]+)"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "Icecast ([0-9.]+)"
 # digest: 4b0a004830460221008d694c437849c68727b1572fff63e361308e8e7803e70f4a321e4379dd8970c6022100ca57413f81a738f23d9dc446d356c4f32260e59dd8d8069a98a6a95efbcdd452:922c64590222798bb761d5b6d8e72950

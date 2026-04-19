@@ -4,9 +4,9 @@ info:
   name: Appsmith User Login - Panel Detect
   author: powerexploit
   severity: info
-  description: Appsmith user login panel was detected.
+  description: An Appsmith login panel was found accessible from the internet. This means the system is exposed and could be targeted for unauthorized access. The IT team should verify if this exposure is intended and ensure strong security controls are in place.
   reference:
-    - https://www.appsmith.com
+  - https://www.appsmith.com
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -22,18 +22,18 @@ info:
   tags: panel,appsmith,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/user/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/user/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Appsmith</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Appsmith</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100eab1a4dfbdb15702642b07eab354716b8d4e625870e2b8a7f0f6218a07fd9039022100ac51dec39c08de6e47327d7f483549fdb58ee1453b0b279f13f9f743fe1128ee:922c64590222798bb761d5b6d8e72950

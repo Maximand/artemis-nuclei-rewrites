@@ -4,9 +4,9 @@ info:
   name: Web Proxy Auto-Discovery Configuration File - Detect
   author: DhiyaneshDk
   severity: info
-  description: Web Proxy Auto-Discovery configuration file was detected.
+  description: A Web Proxy Auto-Discovery (WPAD) configuration file was detected. If not properly secured, this file could be misused to redirect network traffic. Your IT team should review its necessity and security.
   reference:
-    - https://en.wikipedia.org/wiki/Web_Proxy_Auto-Discovery_Protocol
+  - https://en.wikipedia.org/wiki/Web_Proxy_Auto-Discovery_Protocol
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -18,20 +18,20 @@ info:
   tags: config,exposure,proxy,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wpad.dat"
+- method: GET
+  path:
+  - "{{BaseURL}}/wpad.dat"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "FindProxyForURL"
-          - "url"
-          - "host"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "FindProxyForURL"
+    - "url"
+    - "host"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100921202a956346b8cdaf8337dce520423d2645276d19a724e01d3d19396fb1fb802201409513218722591867821d495abb53047cd430df1365a939ac815e2dd2eab99:922c64590222798bb761d5b6d8e72950

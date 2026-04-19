@@ -4,8 +4,8 @@ info:
   name: Kedacom Network Keyboard Console Panel - Detect
   author: DhiyaneshDk
   severity: info
-  description: |
-    A Kedacom network keyboard console panel was detected.
+  description: |-
+    A Kedacom network management panel was detected. If unsecured, this panel could allow unauthorized control of network devices, risking service disruption. The IT team should review and restrict access to authorized personnel.
   metadata:
     verified: true
     max-request: 1
@@ -13,17 +13,17 @@ info:
   tags: panel,login,kedacom,network,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/login.html"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '网络键盘控制台'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '网络键盘控制台'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100ddb207588841f72074b040424619b07636b81e30d239aac4afb208ea0dbad70e0220415d75e97a9e261a5eff6d8fe57d65eb04ee84fe814b99dc2bbfe616723558c4:922c64590222798bb761d5b6d8e72950

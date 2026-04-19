@@ -4,7 +4,7 @@ info:
   name: Career.habr User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Career.habr user name information check was conducted.
+  description: User name information related to your organization or staff is publicly accessible on Career.habr. This can be used by attackers for targeted phishing or social engineering. Individuals should review their public profiles, and the IT team should assess potential risks from exposed employee data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://career.habr.com/{{user}}"
+- method: GET
+  path:
+  - "https://career.habr.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "— Хабр Карьера</title>"
+  - type: word
+    part: body
+    words:
+    - "— Хабр Карьера</title>"
 # digest: 490a0046304402203b40fcc2e81ed574f2abca03b9be0be8c2061c252d998aa14b28e9818de05e990220020f34955b2258751740708c0142723a10d84953fe49e62b4ae266104e68ef9f:922c64590222798bb761d5b6d8e72950

@@ -8,20 +8,21 @@ info:
     max-request: 2
   tags: tech,shopizer,discovery
 
+  description: The e-commerce platform Shopizer has been identified. Knowing all software in use helps manage security risks and maintain an accurate asset inventory. The IT team should ensure this system is documented and regularly updated.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/shop/"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/shop/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - 'Powered by <a href="http://www.shopizer.com"'
-        part: body
+  - type: word
+    words:
+    - 'Powered by <a href="http://www.shopizer.com"'
+    part: body
 # digest: 490a00463044022066e5bf181ef2189b22f6de38d78dc853e71d207b95cd6ad00dc7d55ea435fa2f0220412b4dfc10d3e276c3362a96a19672c629e6db65acc5e0e332ed9bbfefca5431:922c64590222798bb761d5b6d8e72950

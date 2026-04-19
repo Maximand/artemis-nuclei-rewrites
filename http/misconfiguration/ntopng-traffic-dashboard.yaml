@@ -4,7 +4,7 @@ info:
   name: Ntopng Traffic Dashboard - Detect
   author: theamanrawat
   severity: medium
-  description: Ntopng traffic dashboard was detected.
+  description: An Ntopng network traffic monitoring dashboard is publicly accessible. This could expose sensitive network activity and data to unauthorized individuals. The IT team should review and restrict access to this dashboard.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -19,20 +19,20 @@ info:
   tags: misconfig,ntopng,dashboard,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>ntopng - Traffic Dashboard</title>'
-          - 'https://github.com/ntop/ntopng'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>ntopng - Traffic Dashboard</title>'
+    - 'https://github.com/ntop/ntopng'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a8fe199d404fe4b7f8ccacb319ef9273e516089d757b8e61c344462153862336022100a1ad9a11b23b1aee0f64f0a898462f05be4cf2a729142921304df6ebb28ff08a:922c64590222798bb761d5b6d8e72950

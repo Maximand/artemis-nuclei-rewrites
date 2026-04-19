@@ -5,26 +5,27 @@ info:
   author: DhiyaneshDk
   severity: low
   reference:
-    - https://www.facebook.com/photo?fbid=629130339257489&set=a.467014098802448
+  - https://www.facebook.com/photo?fbid=629130339257489&set=a.467014098802448
   metadata:
     verified: true
     max-request: 1
     shodan-query: html:"PDI Intellifuel"
   tags: exposure,pdi,intellifuel,panel,discovery
 
+  description: A PDI Intellifuel device page is exposed online. This exposure might reveal system information, which could be used by attackers. The IT team should secure this page by limiting its accessibility.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/index.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/index.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Intellifuel Device page'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Intellifuel Device page'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502202df9ca0d0c86b932b3a2da66ba4f97c143a1a7a502214f9b1ff742283cd073fe022100a4a442ff8664e06a7f671b2c1a28a3cd6cc9ea0b0ab61138a5de80f65bedc4cc:922c64590222798bb761d5b6d8e72950

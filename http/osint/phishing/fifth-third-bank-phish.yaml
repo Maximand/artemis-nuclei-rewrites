@@ -4,32 +4,32 @@ info:
   name: Fifth Third Bank phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Fifth Third Bank phishing website was detected
+  description: |-
+    An external phishing website impersonating Fifth Third Bank has been detected. Such sites aim to steal sensitive information, potentially impacting your staff or operations. Your security team should review this finding and consider appropriate alerts.
   reference:
-    - https://53.com
+  - https://53.com
   metadata:
     max-request: 1
   tags: phishing,fifth-third-bank,bank,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Personal Banking | Fifth Third Bank'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Personal Banking | Fifth Third Bank'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"53.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"53.com")'
 # digest: 4b0a0048304602210096440a32549cd9b4675a9cb7a22e434c6a45859b0d3532e95ffcc8aebb60c874022100eb0c7ebbf0bf2321d3f8b604373a75dfa96a9f3fa3f48b805ab46a1a00562c0a:922c64590222798bb761d5b6d8e72950

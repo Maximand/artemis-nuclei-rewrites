@@ -4,7 +4,7 @@ info:
   name: Linux.org.ru User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Linux.org.ru user name information check was conducted.
+  description: A username was found to be publicly discoverable on Linux.org.ru. This public information could be used by attackers for targeted phishing or password guessing. Users should review their online privacy settings and public profiles to limit exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.linux.org.ru/people/{{user}}/profile"
+- method: GET
+  path:
+  - "https://www.linux.org.ru/people/{{user}}/profile"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Дата регистрации"
+  - type: word
+    part: body
+    words:
+    - "Дата регистрации"
 # digest: 4a0a0047304502206357239413511c3a6612e0ae6bbf25c57db7892d741a1d83c6eb5f5965ea538b022100e045898d879aa6a9bb825d01e76fe32a6759006c3eccf46224f52a228e337947:922c64590222798bb761d5b6d8e72950

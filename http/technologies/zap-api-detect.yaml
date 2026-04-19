@@ -5,22 +5,23 @@ info:
   author: hahwul
   severity: info
   reference:
-    - https://www.zaproxy.org/docs/api/
+  - https://www.zaproxy.org/docs/api/
   metadata:
     max-request: 1
   tags: zap,tech,discovery
 
+  description: A ZAP (Zed Attack Proxy) API server was detected. While ZAP is a security tool, its API should be secured to prevent unauthorized access. The IT team should confirm its purpose and restrict access.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: response
-        words:
-          - '<title>ZAP API UI</title>'
-          - 'Welcome to the OWASP Zed Attack Proxy (ZAP)'
-          - 'Access-Control-Allow-Headers: ZAP-Header'
-        condition: or
+  matchers:
+  - type: word
+    part: response
+    words:
+    - '<title>ZAP API UI</title>'
+    - 'Welcome to the OWASP Zed Attack Proxy (ZAP)'
+    - 'Access-Control-Allow-Headers: ZAP-Header'
+    condition: or
 # digest: 4a0a00473045022100b435608cad3e423aee18e2a10205359eea4456519ef6350be354eac7e91222fe022009db641701eca2e4e6171942035eea7d4b754b649236aaa8e41abc3b9982906a:922c64590222798bb761d5b6d8e72950

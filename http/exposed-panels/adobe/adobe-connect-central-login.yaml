@@ -4,9 +4,9 @@ info:
   name: Adobe Connect Central Login Panel
   author: dhiyaneshDk
   severity: info
-  description: An Adobe Connect Central login panel was detected.
+  description: An Adobe Connect Central login page was detected. This indicates the system is publicly accessible, which could attract unauthorized access attempts. The IT team should confirm if this exposure is intended and secure it appropriately.
   reference:
-    - https://www.adobe.com/products/adobeconnect.html
+  - https://www.adobe.com/products/adobeconnect.html
   classification:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:adobe:connect:*:*:*:*:*:*:*:*
@@ -20,18 +20,18 @@ info:
   tags: adobe,panel,connect-central,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/system/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/system/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Adobe Connect Central Login</title>'
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Adobe Connect Central Login</title>'
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100d80f4c4950dc82549515e2e02be00fcfc19ab21e8fe9bd8d37f663643927e2e202203a4bc4c3ae93a31c57426de7a26333d287a62b434982a9760f674c98220f548e:922c64590222798bb761d5b6d8e72950

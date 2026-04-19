@@ -4,7 +4,7 @@ info:
   name: Mmorpg User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mmorpg user name information check was conducted.
+  description: This finding indicates that MMORPG usernames associated with your organization's personnel or systems are publicly discoverable. This information could be used for social engineering or targeted attacks. Individuals should review their online privacy settings and username choices.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://forums.mmorpg.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://forums.mmorpg.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "MMORPG.com Forums"
+  - type: word
+    part: body
+    words:
+    - "MMORPG.com Forums"
 # digest: 4b0a00483046022100da163e456a92d8e3ddb351dda209431eb28e584659f3df5f4d56b5e2e8599abe022100dce713cd3f28b216a30bff6992e747e77329583cce9bce6fe869e98babe45326:922c64590222798bb761d5b6d8e72950

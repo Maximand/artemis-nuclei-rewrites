@@ -4,7 +4,7 @@ info:
   name: SonicWall Analyzer Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: SonicWall Analyzer login panel was detected.
+  description: A SonicWall Analyzer login panel was found. This panel provides critical network insights, and its exposure could attract unauthorized access attempts. The IT team should review its intended accessibility.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,25 +15,25 @@ info:
     vendor: sonicwall
     product: analyzer
     shodan-query:
-      - title:"SonicWall Analyzer Login"
-      - http.title:"sonicwall analyzer login"
+    - title:"SonicWall Analyzer Login"
+    - http.title:"sonicwall analyzer login"
     fofa-query: title="sonicwall analyzer login"
     google-query: intitle:"sonicwall analyzer login"
   tags: panel,sonicwall,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/sgms/auth'
+- method: GET
+  path:
+  - '{{BaseURL}}/sgms/auth'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'SonicWall Analyzer Login'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'SonicWall Analyzer Login'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402200c582889cea053b61fdf0a7102dbea97db7c07b64e38a509814241c866d7ed41022050cefe17937471cc10634ffef5fb502c712c85a8474ad59492b4b78f8c12abcd:922c64590222798bb761d5b6d8e72950

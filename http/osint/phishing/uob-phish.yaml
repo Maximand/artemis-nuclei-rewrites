@@ -4,32 +4,32 @@ info:
   name: UOB phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A UOB phishing website was detected
+  description: |-
+    A fraudulent website impersonating UOB Bank was detected. This type of site aims to steal sensitive information, risking financial fraud for staff or customers. The IT security team should investigate and report this phishing attempt.
   reference:
-    - https://uob.com.sg
+  - https://uob.com.sg
   metadata:
     max-request: 1
   tags: phishing,uob,bank,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "United Overseas Bank"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "United Overseas Bank"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"uob.com.sg")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"uob.com.sg")'
 # digest: 4b0a00483046022100a09cfe47e5fbae47b84790fe43b9fa9c31b7c3e50fc86ed16053124925655ed5022100d7bbc07bb545cf240c859f38e03d8a3a61c86c1d8971136674c7e7365564eb31:922c64590222798bb761d5b6d8e72950

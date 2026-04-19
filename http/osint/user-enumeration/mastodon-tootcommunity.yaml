@@ -4,7 +4,7 @@ info:
   name: Mastodon-Toot.Community User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mastodon-Toot.Community user name information check was conducted.
+  description: A user account associated with the organization was found on Mastodon-Toot.Community. Publicly available user information can be used for social engineering or targeted attacks. The IT team should assess the implications for key personnel.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://toot.community/@{{user}}"
+- method: GET
+  path:
+  - "https://toot.community/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "@toot.community) - toot.community</title>"
+  - type: word
+    part: body
+    words:
+    - "@toot.community) - toot.community</title>"
 # digest: 490a00463044022007bb2f74b475b47fbb3e706286d4467dffeb5690edcb1cb1040d1adc43efa469022025d04c20e5abbdc43b8bdbc758201b6ab5726949e610450df9d57cb1187f08aa:922c64590222798bb761d5b6d8e72950

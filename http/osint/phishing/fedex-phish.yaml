@@ -4,34 +4,34 @@ info:
   name: FedEx phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A FedEx phishing website was detected
+  description: |-
+    A website impersonating FedEx was detected. Such sites are used to trick staff or clients into revealing sensitive information. The IT team should investigate, block access, and inform staff about this potential threat.
   reference:
-    - https://fedex.com
+  - https://fedex.com
   metadata:
     max-request: 1
   tags: phishing,fedex,shipping,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'FedEx'
-          - '<title>Track &amp; Ship Online or Find Nearby Locations | FedEx'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'FedEx'
+    - '<title>Track &amp; Ship Online or Find Nearby Locations | FedEx'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"fedex.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"fedex.com")'
 # digest: 4a0a004730450221008fec953cbbd2718fa4b5bb08d2c56abbe45de613a8f19b43238f200432b2b7e2022012769f217d6d69fe78924d8082bb3e41e9de0ee901ec603029d12010bcae85a8:922c64590222798bb761d5b6d8e72950

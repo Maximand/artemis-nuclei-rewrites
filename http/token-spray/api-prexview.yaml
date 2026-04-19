@@ -4,10 +4,10 @@ info:
   name: PrexView API Test
   author: daffainfo
   severity: info
-  description: Data from XML or JSON to PDF, HTML or Image
+  description: An API endpoint for PrexView was identified that could be susceptible to token spraying. This means attackers might be able to guess valid access tokens, potentially leading to unauthorized access. The IT team should review API authentication and error responses.
   reference:
-    - https://prexview.com/docs/
-    - https://github.com/daffainfo/all-about-apikey/tree/main/prexview
+  - https://prexview.com/docs/
+  - https://github.com/daffainfo/all-about-apikey/tree/main/prexview
   metadata:
     max-request: 1
   tags: token-spray,prexview
@@ -15,17 +15,17 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        POST https://api.prexview.com/v1/transform HTTP/1.1
-        Host: api.prexview.com
-        Authorization: {{token}}
+- raw:
+  - |
+    POST https://api.prexview.com/v1/transform HTTP/1.1
+    Host: api.prexview.com
+    Authorization: {{token}}
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"output is a required argument"'
-          - '"status":400'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"output is a required argument"'
+    - '"status":400'
+    condition: and
 # digest: 4a0a00473045022040b5309bb4e7097916774039f449c1689178be38cf0d4d121131a17151aa8bd3022100e2a19ef472e44a8092f0258d34ce58a284e0b3ebcc586346bc55b880bde55462:922c64590222798bb761d5b6d8e72950

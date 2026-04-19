@@ -4,7 +4,7 @@ info:
   name: Fosstodon.org (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Fosstodon.org (Mastodon Instance) user name information check was conducted.
+  description: This finding indicates that it's possible to confirm the existence of specific usernames on the Fosstodon.org Mastodon instance. This public information can be used by malicious actors for social engineering or to build profiles. The IT team should be aware of this discoverable data and review public information exposure policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://fosstodon.org/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://fosstodon.org/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022100fea7d336a75f3409c2125b0b904e07a628553701d5f31c58844790178196e0af02204cdcae7c5d53d38ed359fdaca1fd0084fb8381e9aa7f39674be86561e384d257:922c64590222798bb761d5b6d8e72950

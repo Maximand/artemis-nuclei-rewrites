@@ -5,37 +5,38 @@ info:
   author: pussycat0x
   severity: info
   reference:
-    - https://tomcat.apache.org/connectors-doc/ajp/ajpv13a.html
+  - https://tomcat.apache.org/connectors-doc/ajp/ajpv13a.html
   metadata:
     verfied: true
     shodan-query: 'port:8009 product:"Apache Tomcat"'
     max-request: 1
   tags: js,network,detect,tomcat,apache,tcp,discovery
 
+  description: The AJP (Apache JServ Protocol) is detected on this system. This protocol, often used with Apache Tomcat, has had past security vulnerabilities. The IT team should confirm its necessity and ensure it is securely configured.
 javascript:
-  - pre-condition: |
-      isPortOpen(Host,Port);
-    code: |
-      let packet = bytes.NewBuffer();
-      let ajp_ping = "\x12\x34\x00\x01\x0a"
-      data = packet.Write(ajp_ping )
-      const c = require("nuclei/net");
-      let conn = c.Open('tcp', `${Host}:${Port}`);
-      conn.Send(data);
-      let resp = conn.RecvFullString();
-      // AJP messages start with "AB"
-      if (resp.includes("AB\x00\x01")) {
-        Export("AJP Detected");
-      } else {
-        conn.Close();
-      }
+- pre-condition: |
+    isPortOpen(Host,Port);
+  code: |
+    let packet = bytes.NewBuffer();
+    let ajp_ping = "\x12\x34\x00\x01\x0a"
+    data = packet.Write(ajp_ping )
+    const c = require("nuclei/net");
+    let conn = c.Open('tcp', `${Host}:${Port}`);
+    conn.Send(data);
+    let resp = conn.RecvFullString();
+    // AJP messages start with "AB"
+    if (resp.includes("AB\x00\x01")) {
+      Export("AJP Detected");
+    } else {
+      conn.Close();
+    }
 
-    args:
-      Host: "{{Host}}"
-      Port: 8009
+  args:
+    Host: "{{Host}}"
+    Port: 8009
 
-    extractors:
-      - type: dsl
-        dsl:
-          - response
+  extractors:
+  - type: dsl
+    dsl:
+    - response
 # digest: 4b0a00483046022100853806f79ec18b20bb8764484f88623cc93bf7ee2ac65b9f90feba271b1183d5022100d30030cd88330b0bfefb0a89a4761610a838c4d223497a52e79a314d2dc46579:922c64590222798bb761d5b6d8e72950

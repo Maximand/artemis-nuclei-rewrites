@@ -4,9 +4,9 @@ info:
   name: Gotify Login Panel - Detect
   author: righettod
   severity: info
-  description: Gotify login panel was detected.
+  description: A Gotify login panel has been identified, indicating a publicly accessible system component. The IT team should verify its purpose and ensure it is part of the approved asset inventory.
   reference:
-    - https://github.com/gotify/server
+  - https://github.com/gotify/server
   classification:
     cpe: cpe:2.3:a:gotify:server:*:*:*:*:*:*:*:*
   metadata:
@@ -15,28 +15,28 @@ info:
     vendor: gotify
     product: server
     shodan-query:
-      - http.title:"Gotify"
-      - http.title:"gotify"
+    - http.title:"Gotify"
+    - http.title:"gotify"
     fofa-query: title="gotify"
     google-query: intitle:"gotify"
   tags: panel,gotify,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(body, "<title>Gotify", "content=\"Gotify")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(body, "<title>Gotify", "content=\"Gotify")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '"version":"([0-9.]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '"version":"([0-9.]+)"'
 # digest: 4a0a00473045022100a1d70a859227b671056ebb25526b17155a96f493a94a0bb3122a2766ee914e2102206dd88c62f339c3b5533bd913c88ec885665d1b493db0340580b68f730b709297:922c64590222798bb761d5b6d8e72950

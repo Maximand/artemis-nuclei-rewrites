@@ -4,7 +4,7 @@ info:
   name: Stoners.social (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Stoners.social (Mastodon Instance) user name information check was conducted.
+  description: A specific username was identified as existing on the Stoners.social Mastodon instance. This public information could be used for social engineering. Organizations should review their social media presence and related policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://stoners.social/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://stoners.social/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022034042855be4faf7ced0bc772e2786333edb94c3ea89a863b64e9697ef94ce7ef02210092205114663f89a983c532b247a675130b4066180c2d79a301b6dcd593e9f7a8:922c64590222798bb761d5b6d8e72950

@@ -4,9 +4,9 @@ info:
   name: PgHero Dashboard Exposure Panel - Detect
   author: DhiyaneshDk
   severity: medium
-  description: PgHero Dashboard Exposure panel was detected.
+  description: A PgHero database monitoring dashboard is publicly accessible. This exposes sensitive database performance metrics and potentially schema details, which could be used by unauthorized individuals. The IT team should review and restrict access to this dashboard.
   reference:
-    - https://github.com/ankane/pghero
+  - https://github.com/ankane/pghero
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -21,17 +21,17 @@ info:
   tags: exposure,panel,pghero,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/connections"
+- method: GET
+  path:
+  - "{{BaseURL}}/connections"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>PgHero / Connections</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>PgHero / Connections</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100fdaf897a7a8e754cf5f73b7a1e334ed3aec479a1bd0bae26a31266292e4e971002201341c1d9fd7bbc32a485202fc8059b25435a948ed45ca107b11f156583eb81ae:922c64590222798bb761d5b6d8e72950

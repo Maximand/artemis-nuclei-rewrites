@@ -4,10 +4,10 @@ info:
   name: Ivanti Endpoint Manager (EPM) - Detect
   author: rxerium
   severity: info
-  description: |
-    An Ivanti Endpoint Manager was detected.
+  description: |-
+    An Ivanti Endpoint Manager, a system for managing organizational devices, has been identified. This system is critical for IT operations and security. The IT team should verify its presence and ensure it is securely configured.
   reference:
-    - https://www.ivanti.com/en-gb/products/endpoint-manager
+  - https://www.ivanti.com/en-gb/products/endpoint-manager
   metadata:
     verified: true
     max-request: 2
@@ -15,14 +15,14 @@ info:
   tags: detect,ivanti,emm,tech,mobileiron,epm,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/favicon.ico"
-      - "{{BaseURL}}/images/favicon.ico"
+- method: GET
+  path:
+  - "{{BaseURL}}/favicon.ico"
+  - "{{BaseURL}}/images/favicon.ico"
 
-    stop-at-first-match: true
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code==200 && (\"362091310\" == mmh3(base64_py(body)))"
+  stop-at-first-match: true
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code==200 && (\"362091310\" == mmh3(base64_py(body)))"
 # digest: 4a0a00473045022016ef36162357fba0752287edf7a9b370bab6e7f6d6b88756107ec98ba14d03b6022100ab24b61967e40e24dfac550491f7b74c95511002d13c8f6c07f45064685dfca8:922c64590222798bb761d5b6d8e72950

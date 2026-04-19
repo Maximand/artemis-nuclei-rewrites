@@ -4,7 +4,7 @@ info:
   name: Landray Login Panel - Detect
   author: YanYun
   severity: info
-  description: Landray login panel was detected.
+  description: A Landray login panel is publicly accessible. This could attract unauthorized access attempts. The IT team should review its exposure and confirm robust security measures, like multi-factor authentication, are enabled.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,25 +13,25 @@ info:
   tags: panel,landrayoa,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login.jsp'
+- method: GET
+  path:
+  - '{{BaseURL}}/login.jsp'
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - 'lui_login_input_username'
-          - 'lui_login_input_password'
-        condition: and
+  - type: word
+    part: body
+    words:
+    - 'lui_login_input_username'
+    - 'lui_login_input_password'
+    condition: and
 
-      - type: word
-        words:
-          - 'isopen='
-        part: header
+  - type: word
+    words:
+    - 'isopen='
+    part: header
 # digest: 4a0a004730450220258051e16549130f91f5399962e9b44dd789a7f9c880268ed685d26b3d287e68022100828609ace3ab985dca500c5ae0fc48be7e1a63dc8c18358802bac8ba8531cba7:922c64590222798bb761d5b6d8e72950

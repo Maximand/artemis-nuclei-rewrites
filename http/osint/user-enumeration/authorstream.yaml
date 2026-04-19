@@ -4,7 +4,7 @@ info:
   name: AuthorSTREAM User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: AuthorSTREAM user name information check was conducted.
+  description: User names associated with AuthorSTREAM accounts were found to be publicly discoverable. This exposure could aid attackers in social engineering or targeted phishing attempts. Review AuthorSTREAM privacy settings to limit public visibility.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://www.authorstream.com/{{user}}/"
+- method: GET
+  path:
+  - "http://www.authorstream.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Presentations on authorSTREAM"
+  - type: word
+    part: body
+    words:
+    - "Presentations on authorSTREAM"
 # digest: 4a0a00473045022100c6a1258bd9ecbbf8cfed4e5920dc9f3a681d573711236e9f6343e7141018ce5802201ab66e9181a50e5cbbfed21ff90d365f8f1b77b028e48c11c2d8d5c02fe070fe:922c64590222798bb761d5b6d8e72950

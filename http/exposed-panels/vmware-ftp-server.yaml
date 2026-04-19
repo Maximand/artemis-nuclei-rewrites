@@ -4,7 +4,7 @@ info:
   name: VMware FTP Server Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: VMware FTP Server login panel was detected.
+  description: A VMware FTP server login panel is accessible. While not a direct vulnerability, FTP often lacks strong encryption, which could expose sensitive data or lead to unauthorized access if not properly secured. The IT team should review its necessity and security configuration.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,18 +15,18 @@ info:
   tags: panel,vmware,ftp,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'VMWARE FTP SERVER'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'VMWARE FTP SERVER'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502205daab5c8cefb52ad65408eaf01f4d2eec698e9e4d3c032d141822890b12ee82b022100911ca225c33f862d31c119ccdd4b5b8102a8e27b90f9c9aba20b65d2ef3ee6e0:922c64590222798bb761d5b6d8e72950

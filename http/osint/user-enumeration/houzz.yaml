@@ -4,7 +4,7 @@ info:
   name: Houzz User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Houzz user name information check was conducted.
+  description: A specific username was found to be publicly discoverable on the Houzz platform. This public information could be used by attackers for social engineering or to guess login credentials. The IT team should review if this public presence is intended and assess potential privacy risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.houzz.com/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.houzz.com/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Followers"
+  - type: word
+    part: body
+    words:
+    - "Followers"
 # digest: 4b0a0048304602210087ab215163b41144cb8a60132aedb6840256cb1cab0c1717c8b300a4f685132b022100e9081eba0c68b5e28c18e294f79cfafa15dce2178d673ff79c11159ef293f0b2:922c64590222798bb761d5b6d8e72950

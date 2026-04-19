@@ -4,7 +4,7 @@ info:
   name: Venmo User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Venmo user name information check was conducted.
+  description: Public Venmo username information was identified. This data could be used by attackers for social engineering or targeted phishing. Individuals should review their Venmo privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://account.venmo.com/u/{{user}}"
+- method: GET
+  path:
+  - "https://account.venmo.com/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "profileInfo_username__"
+  - type: word
+    part: body
+    words:
+    - "profileInfo_username__"
 # digest: 4b0a00483046022100ca9b4c1163ed2a8d7d28084073eb263cd3f659167df0ac691c7a6fd06d883b6e022100b63d867e5e18c630316d8ab64db5f852f12cdb1e9d04433457455375013d22dc:922c64590222798bb761d5b6d8e72950

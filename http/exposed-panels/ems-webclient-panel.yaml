@@ -4,7 +4,7 @@ info:
   name: EMS Web Client Login Panel - Detect
   author: pussycat0x,daffainfo
   severity: info
-  description: EMS Web Client login panel was detected.
+  description: An EMS Web Client login panel is accessible online. This increases the risk of unauthorized access attempts. The IT team should verify if this exposure is intended and secured appropriately.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,28 +17,28 @@ info:
   tags: panel,ems,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/emswebclient/Login.aspx"
-      - "{{BaseURL}}/Login.aspx"
+- method: GET
+  path:
+  - "{{BaseURL}}/emswebclient/Login.aspx"
+  - "{{BaseURL}}/Login.aspx"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "EMS Web Client - Login"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "EMS Web Client - Login"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Web Client Version (.*)</span>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Web Client Version (.*)</span>'
 # digest: 490a004630440220749b66a3298b59ac4f80476a109acafb0b724f7257519c5daf0ca5fc95b7dd3f02202b4dea36b79d29ce2712b976f572ea1e43704abd8b699f202e16bd18523762f1:922c64590222798bb761d5b6d8e72950

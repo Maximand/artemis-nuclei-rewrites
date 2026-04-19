@@ -4,11 +4,11 @@ info:
   name: Speedtest Panel - Detection
   author: rxerium
   severity: info
-  description: |
-    Speedtest panel was discovered
+  description: |-
+    An administration panel for a Speedtest service is publicly accessible. This could expose network performance data or allow unauthorized configuration changes. The IT team should review its purpose and restrict access.
   reference:
-    - https://github.com/alexjustesen/speedtest-tracker
-    - https://docs.speedtest-tracker.dev/
+  - https://github.com/alexjustesen/speedtest-tracker
+  - https://docs.speedtest-tracker.dev/
   classification:
     cpe: cpe:2.3:a:speed_test_project:speed_test:*:*:*:*:*:*:*:*
   metadata:
@@ -20,17 +20,17 @@ info:
   tags: speedtest,tracker,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Login -  Speedtest Tracker'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Login -  Speedtest Tracker'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402202eebed3f96091598699461888e28e879e2b381d754da96ae3752c2b68439007a02204de33afe2db041daacbd112dd7ee2f0d12fafed21db6b327d705fb2f3c5de8f7:922c64590222798bb761d5b6d8e72950

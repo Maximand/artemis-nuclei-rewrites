@@ -3,6 +3,6 @@ id: kev-workflow
 info:
   name: KEV Workflow
   author: king-alexander
-  description: This workflow runs the relevant Nuclei templates to detect Known Exploited Vulnerabilities.
+  description: This system may contain Known Exploited Vulnerabilities (KEVs). These are critical security flaws actively used by attackers, posing an immediate high risk of compromise. The IT team must urgently review and patch any identified KEVs.
 workflows:
-  - tags: kev
+- tags: kev

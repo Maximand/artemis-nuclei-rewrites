@@ -4,7 +4,7 @@ info:
   name: Cal User Name Information - Detect
   author: olearycrew
   severity: info
-  description: Cal user name information check was conducted.
+  description: Usernames associated with Cal.com accounts are publicly discoverable. This information can be used by attackers for targeted phishing or account enumeration. The IT team should review Cal.com privacy settings to restrict public visibility of user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,20 +16,20 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://cal.com/{{user}}"
+- method: GET
+  path:
+  - "https://cal.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'username":"{{user}}"'
-          - '"email":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'username":"{{user}}"'
+    - '"email":'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502200d49f0d4463965d7b84d4809713f7dae06c7bb271331dbbf645814764db654d2022100c7b60980479f8fcb2138c303092f9e2724cd81fc828aa6fda71862857aad8733:922c64590222798bb761d5b6d8e72950

@@ -4,14 +4,14 @@ info:
   name: Configure Retention Policies with Bucket Lock for Log Buckets
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that all retention policies attached to your Google Cloud log sink buckets are configured with the Bucket Lock feature. This prevents logging data from being overwritten or deleted and ensures compliance with data retention policies by locking the retention configuration.
+  description: |-
+    Google Cloud log buckets lack a 'Bucket Lock' on their data retention policies. This could allow log data to be accidentally or maliciously altered or deleted, hindering compliance and security investigations. The IT team should enable this feature.
   impact: |
     Without the Bucket Lock feature, retention policies can be modified or removed, potentially leading to accidental or unauthorized deletion of critical logging data.
   remediation: |
     Enable Bucket Lock on your Google Cloud log sink buckets to enforce retention policies and prevent changes to the data retention duration.
   reference:
-    - https://cloud.google.com/storage/docs/bucket-lock
+  - https://cloud.google.com/storage/docs/bucket-lock
   tags: cloud,devops,gcp,gcloud,google-cloud-logging,retention,bucket-lock,security,gcp-cloud-config
 
 flow: |
@@ -29,45 +29,45 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud logging sinks list --project=$projectId --format="json(name,destination)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud logging sinks list --project=$projectId --format="json(name,destination)"
 
-    extractors:
-      - type: json
-        name: sinks
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: sinks
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gsutil retention get gs://$bucketName
+- engine:
+  - sh
+  - bash
+  source: |
+    gsutil retention get gs://$bucketName
 
-    matchers:
-      - type: word
-        words:
-          - 'no Retention Policy'
+  matchers:
+  - type: word
+    words:
+    - 'no Retention Policy'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The bucket " + bucketName + " in project " + projectId + " does not have a configured retention policy with Bucket Lock."'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"The bucket " + bucketName + " in project " + projectId + " does not have a configured retention policy with Bucket Lock."'
 # digest: 490a00463044022043b403b27d08ff7acebd5c37a0e40bf1e3b9e07b1e8eff442300d5720f71f16d0220594099820f1f08a2656908dd45017f34958112ee9f5aea1b3a1ae76baf2fef0b:922c64590222798bb761d5b6d8e72950

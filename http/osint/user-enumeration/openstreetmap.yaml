@@ -4,7 +4,7 @@ info:
   name: OpenStreetMap User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: OpenStreetMap user name information check was conducted.
+  description: Public user information was found on OpenStreetMap. This data could be used for social engineering or to build a profile. Individuals should review their OpenStreetMap privacy settings to limit public exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.openstreetmap.org/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.openstreetmap.org/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Mapper since:"
+  - type: word
+    part: body
+    words:
+    - "Mapper since:"
 # digest: 490a0046304402202e384b9ebda1f840ffb4b8e9c91c4598f50918a98cefb4e0b603634dbed1f1be022062301769ab3fa4a28e7f46e79ba48eafc8b511c6e01ee62977dc0ce8f3682ed4:922c64590222798bb761d5b6d8e72950

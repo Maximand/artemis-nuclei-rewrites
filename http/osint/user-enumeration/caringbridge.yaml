@@ -4,7 +4,7 @@ info:
   name: CaringBridge User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: CaringBridge user name information check was conducted.
+  description: User names on the CaringBridge platform appear to be discoverable. This information could potentially be used for targeted social engineering or to identify individuals. The IT team should review platform privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.caringbridge.org/visit/{{user}}"
+- method: GET
+  path:
+  - "https://www.caringbridge.org/visit/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| CaringBridge"
+  - type: word
+    part: body
+    words:
+    - "| CaringBridge"
 # digest: 4a0a00473045022100c6faf800905ed871f9b01eb0cdefab194059f607d3d22c7f5981b7efbad98da0022075c499465cdb3d4da77442babc93e8b37479d7c15af8213832a034b394c47758:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Apache Kafka Control Center Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Apache Kafka Control Center login panel was detected.
+  description: An Apache Kafka Control Center login panel was detected. This management interface could be a target for unauthorized access attempts. The IT team should verify its intended exposure and ensure it is properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -14,26 +14,26 @@ info:
     vendor: apache
     product: kafka
     shodan-query:
-      - http.title:"Kafka Center"
-      - http.title:"kafka center"
-      - http.title:"kafka consumer offset monitor"
+    - http.title:"Kafka Center"
+    - http.title:"kafka center"
+    - http.title:"kafka consumer offset monitor"
     fofa-query:
-      - title="kafka center"
-      - title="kafka consumer offset monitor"
+    - title="kafka center"
+    - title="kafka consumer offset monitor"
     google-query:
-      - intitle:"kafka center"
-      - intitle:"kafka consumer offset monitor"
+    - intitle:"kafka center"
+    - intitle:"kafka consumer offset monitor"
   tags: panel,kafka,apache,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: word
-        words:
-          - '<title>Kafka Center</title>'
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: word
+    words:
+    - '<title>Kafka Center</title>'
 # digest: 490a00463044022034f3f471130a014aec2ba946025677a4f9ad1e63116a535aaec77b63544f3f470220548aace2ad32360e3188f848a3899a569ec4aa3e97d300e8c88b362b3d1d0471:922c64590222798bb761d5b6d8e72950

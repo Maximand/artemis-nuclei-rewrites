@@ -4,7 +4,7 @@ info:
   name: FurAffinity User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: FurAffinity user name information check was conducted.
+  description: A specific username was confirmed to exist on the public FurAffinity platform. This public information could be used for general information gathering. Security personnel should be aware of this public profile.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.furaffinity.net/user/{{user}}"
+- method: GET
+  path:
+  - "https://www.furaffinity.net/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Userpage of"
+  - type: word
+    part: body
+    words:
+    - "<title>Userpage of"
 # digest: 4b0a00483046022100984181aa94195d85522b979110e9ed6344f87a4f733fbe16f0332cddcd5aea24022100d7b8705e3909db854cbb4464d8274f3108cb27379e6f50495290efe4bbcef7fb:922c64590222798bb761d5b6d8e72950

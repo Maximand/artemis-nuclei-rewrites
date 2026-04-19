@@ -4,7 +4,7 @@ info:
   name: SFD User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: SFD user name information check was conducted.
+  description: SFD user names are publicly discoverable. This information can be used by attackers to guess passwords or target individuals, increasing unauthorized access risk. The IT team should review and restrict public exposure of user names.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.sfd.pl/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.sfd.pl/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Tematy użytkownika"
+  - type: word
+    part: body
+    words:
+    - "Tematy użytkownika"
 # digest: 4a0a00473045022100ab1b1178dec3679b9cfd83779509b32a6e2c29a7824abc3b2869c75cdc70192002202c03865433b69990bb3b031c1727af75d95a34b165783de62aff20ec2e2b349d:922c64590222798bb761d5b6d8e72950

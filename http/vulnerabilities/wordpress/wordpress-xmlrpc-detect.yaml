@@ -8,13 +8,14 @@ info:
     max-request: 1
   tags: wordpress,vuln
 
+  description: The WordPress site has XML-RPC enabled. This feature, if not secured, can be exploited for brute-force attacks or to disrupt the website. The IT team should review its necessity and disable it if not required, or ensure it's properly secured.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/xmlrpc.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/xmlrpc.php"
 
-    matchers:
-      - type: word
-        words:
-          - 'XML-RPC server accepts POST requests only.'
+  matchers:
+  - type: word
+    words:
+    - 'XML-RPC server accepts POST requests only.'
 # digest: 4a0a00473045022100ed3f0a9963221e2b460d951f50e6d7a1ae31edd7d623d3a07016b778c35ef7c602201409142afc70079a03b17b6b99ce69a22cb43fd4b30368c6f6120692cad30ce0:922c64590222798bb761d5b6d8e72950

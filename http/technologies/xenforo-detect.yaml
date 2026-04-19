@@ -13,21 +13,22 @@ info:
     shodan-query: http.title:"XenForo"
   tags: tech,xenforo,discovery
 
+  description: This system is running XenForo forum software. Identifying all software helps the IT team manage assets and understand potential security considerations. The IT team should ensure this software is part of the asset inventory.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/index.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/index.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<html id="XenForo"'
-          - '<html id="XF"'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<html id="XenForo"'
+    - '<html id="XF"'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e8b09cbef7cbc4d71a2c6fa2058c8655fe2d37d8999ce70e6f9d915bf7cb88a5022100b23f5308b5ac0c8eed3c5045029a4440361e04d09b7b865fb3f27248d6d920a4:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Forgejo Repositories - Exposure
   author: DhiyaneshDK
   severity: medium
-  description: |
-    The Forgejo repo is being exposed publically.
+  description: |-
+    A Forgejo code repository is publicly accessible. This could expose sensitive project information or code, increasing data leak risks. The IT team should review and restrict access to this repository.
   metadata:
     verified: true
     max-request: 1
@@ -13,21 +13,21 @@ info:
   tags: misconfig,exposure,forgejo,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/explore/repos"
+- method: GET
+  path:
+  - "{{BaseURL}}/explore/repos"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Powered by Forgejo'
-          - 'Explore</a>'
-          - 'Repositories'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Powered by Forgejo'
+    - 'Explore</a>'
+    - 'Repositories'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100d28958923f4717092ab02d1212e03c3f2bca51e6956b9285ef535393912e8597022100a52c21dd98d1c5c23336056abdbfdaabf4b421f952267da715ef754fbc5181d4:922c64590222798bb761d5b6d8e72950

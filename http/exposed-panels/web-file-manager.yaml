@@ -4,7 +4,7 @@ info:
   name: Web File Manager Login Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: Web File Manager login panel was detected.
+  description: A web-based file manager login panel is accessible. This could allow unauthorized access to server files, risking data integrity and confidentiality. The IT team should review its purpose and restrict public exposure if unnecessary.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,20 +18,20 @@ info:
   tags: panel,filemanager,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/Login'
+- method: GET
+  path:
+  - '{{BaseURL}}/Login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Web File Manager'
-          - 'Login'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Web File Manager'
+    - 'Login'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022033ff9ee3535c43cb8b40762b61ef37ee2d8b5eb62302ba32c21b4b1ccc7bb0af02206c7e873f50ba3317df5ed6f9eeb82ec94f9790912716e09dc9a9c7ac8f1ed4be:922c64590222798bb761d5b6d8e72950

@@ -4,11 +4,11 @@ info:
   name: ServiceStack Request Logs - Unauthenticated Access
   author: DhiyaneshDk
   severity: high
-  description: |
-    Detected ServiceStack Request Logs endpoint was accessible without authentication.
+  description: |-
+    ServiceStack Request Logs are publicly accessible without requiring a login. This exposes sensitive system information, which could be used by attackers. The IT team should restrict access to these logs.
   reference:
-    - https://docs.servicestack.net/request-logger
-    - https://docs.servicestack.net/admin-ui-profiling
+  - https://docs.servicestack.net/request-logger
+  - https://docs.servicestack.net/admin-ui-profiling
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
     cvss-score: 7.5
@@ -22,29 +22,29 @@ info:
   tags: servicestack,exposure,misconfig,logs
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/requestlogs"
-      - "{{BaseURL}}/api/requestlogs"
-      - "{{BaseURL}}/json/reply/RequestLogs"
+- method: GET
+  path:
+  - "{{BaseURL}}/requestlogs"
+  - "{{BaseURL}}/api/requestlogs"
+  - "{{BaseURL}}/json/reply/RequestLogs"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"Results":['
-          - '"Usage":{'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"Results":['
+    - '"Usage":{'
+    condition: and
 
-      - type: word
-        part: content_type
-        words:
-          - "application/json"
+  - type: word
+    part: content_type
+    words:
+    - "application/json"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220777cb3163915c8a31e7dfe616b262bfaf91d86379b2ac765741b4dd3af60f426022064f361fb0aaa86141558cb824b4c85866ab63e493e935462ac3b93cc04f4a310:922c64590222798bb761d5b6d8e72950

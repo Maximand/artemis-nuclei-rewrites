@@ -4,7 +4,7 @@ info:
   name: SoliKick User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: SoliKick user name information check was conducted.
+  description: This system allows discovery of SoliKick usernames. This information can be used by attackers to guess passwords or target users. The IT team should review SoliKick settings to prevent username enumeration.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://solikick.com/-{{user}}"
+- method: GET
+  path:
+  - "https://solikick.com/-{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "page_guest_users-view"
+  - type: word
+    part: body
+    words:
+    - "page_guest_users-view"
 # digest: 490a0046304402203ad7a41c422367071a22f2f8d8f6b7ef5a1750c50c1bad6afc2a958af6c7c0f202206eaa86b675f49eb4aafd07fde13beed5527631a78ece8e5d1614796a274987fd:922c64590222798bb761d5b6d8e72950

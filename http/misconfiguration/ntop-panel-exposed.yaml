@@ -14,26 +14,27 @@ info:
     shodan-query: title:"Configure ntop"
   tags: misconfig,ntop,exposure,vuln
 
+  description: The ntopng network monitoring panel is publicly accessible. This exposes sensitive network traffic data, which could be misused. Your IT team should review and restrict access to this panel.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Configure ntop"
-          - "directory is properly installed"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Configure ntop"
+    - "directory is properly installed"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a5e7f3f04046f699c2d3ff04e387a69cfc183b948129a1930372c4df7363d120022100bb8617801c4d55a96e2a94a019f4761c26199f132edec287055a55f1b4d8bb1e:922c64590222798bb761d5b6d8e72950

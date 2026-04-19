@@ -4,10 +4,10 @@ info:
   name: MeteoBridge - Detect
   author: rxerium
   severity: info
-  description: |
-    Exposed MeteoBridge devices by identifying their unique HTTP response patterns.
+  description: |-
+    A MeteoBridge device was detected, indicating an internet-facing weather station or data logger. Unmanaged devices can pose security risks. The IT team should verify its purpose and ensure it is properly secured.
   reference:
-    - https://www.meteobridge.com
+  - https://www.meteobridge.com
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: meteobridge,tech,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/cgi-bin/meteobridge.cgi"
+- method: GET
+  path:
+  - "{{BaseURL}}/cgi-bin/meteobridge.cgi"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: header
-        words:
-          - 'Basic realm="MeteoBridge"'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    words:
+    - 'Basic realm="MeteoBridge"'
 
-      - type: status
-        status:
-          - 401
+  - type: status
+    status:
+    - 401
 # digest: 4a0a00473045022034c046e099867e18f51e0a05bc596f49878c9bcecc31e7302950b5e0bf1942cd022100cfe76e43b87e41b1675867de65e9ccd7d69436e6e545a6bb769599788320b5b7:922c64590222798bb761d5b6d8e72950

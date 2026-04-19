@@ -4,7 +4,7 @@ info:
   name: Discuss.elastic.co User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Discuss.elastic.co user name information check was conducted.
+  description: Usernames linked to your organization are publicly visible on Discuss.elastic.co. This information could be used by attackers for targeted phishing. Your IT team should review this public exposure against your security policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://discuss.elastic.co/u/{{user}}"
+- method: GET
+  path:
+  - "https://discuss.elastic.co/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>  Profile"
+  - type: word
+    part: body
+    words:
+    - "<title>  Profile"
 # digest: 4b0a00483046022100de4a77b0e67b423ce0f09703fdfd070b67e1585cde866220d9090c846e9bbf3e022100da334905b51537942c9aaf4f9b56f7f195b11ae5bb6ad2a32d0272ea79cafeba:922c64590222798bb761d5b6d8e72950

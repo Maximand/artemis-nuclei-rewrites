@@ -4,7 +4,7 @@ info:
   name: Ultras Diary User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Ultras Diary user name information check was conducted.
+  description: User names associated with Ultras Diary are publicly discoverable. This exposure could aid attackers in targeting accounts or individuals. The IT team should review Ultras Diary's privacy settings to limit this information.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://ultrasdiary.pl/u/{{user}}/"
+- method: GET
+  path:
+  - "http://ultrasdiary.pl/u/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Mecze wyjazdowe:"
+  - type: word
+    part: body
+    words:
+    - "Mecze wyjazdowe:"
 # digest: 4a0a004730450220135f0a4f8876b80f6a717f4f76fe945ebdf5c03e8f02e3599ca23a72b7ea3b5c022100a900f798f0c9d790e81596585c5a8e7b8d0b7d8e5707402079051333839cff03:922c64590222798bb761d5b6d8e72950

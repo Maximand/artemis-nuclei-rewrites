@@ -4,7 +4,7 @@ info:
   name: Nihbuatjajan User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Nihbuatjajan user name information check was conducted.
+  description: User names linked to the Nihbuatjajan platform are publicly accessible. This information can aid attackers in social engineering or targeted phishing attempts. The IT team should review the extent of publicly exposed user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.nihbuatjajan.com/{{user}}"
+- method: GET
+  path:
+  - "https://www.nihbuatjajan.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ") | Nih buat jajan</title>"
+  - type: word
+    part: body
+    words:
+    - ") | Nih buat jajan</title>"
 # digest: 490a00463044022006b76460df001ae713aac0ee97b059eb9e3949b4a4093e01607ca6f47724b055022002780513c6e8c84b3aebc87bfcce850db87c2f57c26559ca881fa208bf6ee1cf:922c64590222798bb761d5b6d8e72950

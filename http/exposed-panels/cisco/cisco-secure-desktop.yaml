@@ -4,7 +4,7 @@ info:
   name: Cisco Secure Desktop Installation Panel - Detect
   author: pdteam
   severity: info
-  description: Cisco Secure Desktop installation panel was detected.
+  description: A Cisco Secure Desktop installation panel is publicly accessible. This could unintentionally reveal system information or indicate an incomplete setup. The IT team should review its purpose and restrict access if not required.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,20 +16,20 @@ info:
   tags: cisco,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/CACHE/sdesktop/install/start.htm"
+- method: GET
+  path:
+  - "{{BaseURL}}/CACHE/sdesktop/install/start.htm"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Installation"
-          - "WebLaunch"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Installation"
+    - "WebLaunch"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100bfa185199f8252e2dd55a87e5052532a346b9a1ca1b016f8b519c4c746b89e3802207070c1dac608706d23ad7d25a9ecc717f9d3d42107fb0239604c3b2927ad227a:922c64590222798bb761d5b6d8e72950

@@ -4,11 +4,11 @@ info:
   name: Authelia Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    Authelia is an open-source authentication and authorisation service providing two-factor authentication and single sign-on (SSO) for applications via a web portal.
+  description: |-
+    An Authelia login panel was detected. This panel is an entry point for user authentication and should be properly secured to prevent unauthorized access. The IT team should confirm its intended exposure and review its security configuration.
   reference:
-    - https://github.com/authelia/authelia
-    - https://www.authelia.com/
+  - https://github.com/authelia/authelia
+  - https://www.authelia.com/
   classification:
     cpe: cpe:2.3:a:authelia:authelia:*:*:*:*:*:*:*:*
   metadata:
@@ -20,17 +20,17 @@ info:
   tags: login,panel,authelia,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>Login - Authelia</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>Login - Authelia</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a3f4eb2a4b489a9098c715e512d37ecbdc6505ee82be1eb65e5a0a33fa700d2d022100fae2288be2f4c75ea23be9d3dfbfe0be3e767e3341e4fd1a32dffa5bd5ade6de:922c64590222798bb761d5b6d8e72950

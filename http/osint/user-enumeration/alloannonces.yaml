@@ -4,7 +4,7 @@ info:
   name: Alloannonces User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Alloannonces user name information check was conducted.
+  description: Publicly available user names were found on Alloannonces. This information can be used for social engineering or targeted attacks. The IT team should review this exposure and assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.alloannonces.ma/{{user}}/"
+- method: GET
+  path:
+  - "https://www.alloannonces.ma/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Vendeurs/Agents"
+  - type: word
+    part: body
+    words:
+    - "Vendeurs/Agents"
 # digest: 490a0046304402200729abbca9a02a8aafa9373be393f4f47f0e7892468d626a068c1a365dfe4a5802207dc76b2c4bab3d3d56f661e94de5cab42028d79cbd00e6793afd380dd1cd1ffb:922c64590222798bb761d5b6d8e72950

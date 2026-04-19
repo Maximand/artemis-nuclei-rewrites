@@ -4,7 +4,7 @@ info:
   name: SumoWebTools Installer Exposure
   author: DhiyaneshDk
   severity: high
-  description: SumoWebTools is susceptible to the Installation page exposure due to misconfiguration.
+  description: The SumoWebTools installation page is exposed, which could allow unauthorized setup or reconfiguration. This creates a security risk. The IT team should secure this page immediately.
   metadata:
     verified: true
     max-request: 1
@@ -12,25 +12,25 @@ info:
   tags: misconfig,sumowebtools,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/install'
+- method: GET
+  path:
+  - '{{BaseURL}}/install'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'SumoWebTools Installer'
-          - 'configure'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'SumoWebTools Installer'
+    - 'configure'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ec69b009c86820280aad56164e687486af73f9377573ac6534153d6ecdb8573702210099880f9d0e9d4c8d3d45b3a82252ea0018b32610d1e2584269cbe6df6ec4b04d:922c64590222798bb761d5b6d8e72950

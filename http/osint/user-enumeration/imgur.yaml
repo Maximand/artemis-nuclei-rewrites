@@ -4,7 +4,7 @@ info:
   name: Imgur User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Imgur user name information check was conducted.
+  description: A public Imgur profile associated with a username was identified. This information can be used for social engineering or targeted attacks. The IT team should review if this presence is authorized and if any sensitive data is exposed.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://api.imgur.com/account/v1/accounts/{{user}}?client_id=546c25a59c58ad7&include=trophies%2Cmedallions"
+- method: GET
+  path:
+  - "https://api.imgur.com/account/v1/accounts/{{user}}?client_id=546c25a59c58ad7&include=trophies%2Cmedallions"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "created_at"
+  - type: word
+    part: body
+    words:
+    - "created_at"
 # digest: 490a0046304402203efbff022b57df061dd07bdd547609ae890130f01a54d34a725c0b1394f683270220339f189d27e490baf1c7f5ce78762423944dfccb4bc2957cfa458a7af5d526ab:922c64590222798bb761d5b6d8e72950

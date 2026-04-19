@@ -4,10 +4,10 @@ info:
   name: Sitecore Default Page - Detect
   author: DhiyaneshDK,RandomDhiraj
   severity: info
-  description: |
-    Detect Sitecore Content Management System (CMS).
+  description: |-
+    This system is identified as running Sitecore Content Management System (CMS). Knowing your software assets helps the IT team manage security updates and maintain an accurate inventory.
   reference:
-    - https://www.sitecore.com/
+  - https://www.sitecore.com/
   classification:
     cpe: cpe:2.3:a:sitecore:experience_platform:*:*:*:*:*:*:*:*
   metadata:
@@ -19,19 +19,19 @@ info:
   tags: tech,sitecore,cms,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Welcome to Sitecore"
-          - 'alt="Sitecore"'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Welcome to Sitecore"
+    - 'alt="Sitecore"'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a004830460221009bb2ab571dc091f9550fc44e9a417a181c5a279bf3ebd80a4ac40d2c07688aaa022100ecfe851ce76017beba0d2702fd4d109204478e5d92697c0fac0af8bd870c68ff:922c64590222798bb761d5b6d8e72950

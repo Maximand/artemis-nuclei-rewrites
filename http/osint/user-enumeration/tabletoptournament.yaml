@@ -4,7 +4,7 @@ info:
   name: Tabletoptournament User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Tabletoptournament user name information check was conducted.
+  description: This finding indicates that valid usernames on Tabletoptournament can be discovered. While not a direct vulnerability, this information could be used by attackers for targeted phishing or password guessing. The IT team should review platform settings to limit username exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.tabletoptournaments.net/eu/player/{{user}}"
+- method: GET
+  path:
+  - "https://www.tabletoptournaments.net/eu/player/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- Player Profile | T³ - TableTop Tournaments"
+  - type: word
+    part: body
+    words:
+    - "- Player Profile | T³ - TableTop Tournaments"
 # digest: 4a0a004730450220411d7dbed80090c23bf6da597f4f87e1e9c67f71a50a3cdfea2193b2ff6513a5022100bcd8bfb2b6bc52c751ed7869e6096c6e4badeb9ee891ba1ec8f0c7bbb451cf06:922c64590222798bb761d5b6d8e72950

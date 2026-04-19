@@ -5,7 +5,7 @@ info:
   author: DhiyaneshDk
   severity: info
   reference:
-    - https://www.zerodayinitiative.com/blog/2023/4/19/cve-2022-29844-a-classic-buffer-overflow-on-the-western-digital-my-cloud-pro-series-pr4100
+  - https://www.zerodayinitiative.com/blog/2023/4/19/cve-2022-29844-a-classic-buffer-overflow-on-the-western-digital-my-cloud-pro-series-pr4100
   classification:
     cpe: cpe:2.3:a:western_digital:mycloud_nas:*:*:*:*:*:*:*:*
   metadata:
@@ -17,23 +17,24 @@ info:
     fofa-query: icon_hash=-1074357885
   tags: panel,login,mycloud,wd,detect,western_digital,discovery
 
+  description: A Western Digital My Cloud network storage device login panel was detected. This indicates the device is accessible, requiring verification to ensure it's intentionally exposed and properly secured. The IT team should review its network configuration and security settings.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'WDMyCloud'
-          - 'Cloud_Connection_StatusID'
-          - 'my_cloud_os'
-          - 'WD Privacy Statement'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'WDMyCloud'
+    - 'Cloud_Connection_StatusID'
+    - 'my_cloud_os'
+    - 'WD Privacy Statement'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022004ff69c39f25a1752007952795a42ae64b5255d1d5dd4e16b0c7762b49f50a1d022100e3b98f2fe90af2043c6db5aab1224c494da42e668d6a4ee9080343a6a08afca8:922c64590222798bb761d5b6d8e72950

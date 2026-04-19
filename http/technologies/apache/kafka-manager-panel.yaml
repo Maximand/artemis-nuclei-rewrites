@@ -5,7 +5,7 @@ info:
   author: ritikchaddha
   severity: info
   reference:
-    - https://github.com/yahoo/CMAK
+  - https://github.com/yahoo/CMAK
   metadata:
     verified: true
     max-request: 1
@@ -13,20 +13,21 @@ info:
     fofa-query: app="Kafka-Manager"
   tags: tech,kafka,apache,discovery
 
+  description: A Kafka Manager panel, used for administering Kafka data streams, is openly accessible. This could allow unauthorized individuals to view or modify critical data and configurations. The IT team should review access controls and restrict public exposure.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Kafka Manager"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Kafka Manager"
 
-      - type: word
-        part: header
-        words:
-          - "Kafka-Manager"
+  - type: word
+    part: header
+    words:
+    - "Kafka-Manager"
 # digest: 4a0a0047304502201022f2f794e8ea844abfc9fe254f8762aa6eb00c462c582ca214ce617ce1b90e022100c11bdd975698814386f1e65994a5f8d2a6f5dda68b385a646b1d0e45c25b2938:922c64590222798bb761d5b6d8e72950

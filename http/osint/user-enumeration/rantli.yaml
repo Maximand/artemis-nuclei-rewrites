@@ -4,7 +4,7 @@ info:
   name: Rant.li User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Rant.li user name information check was conducted.
+  description: A username associated with your organization was found on Rant.li. This public information could be used by attackers for social engineering or targeted phishing. Your IT security team should review this exposure to assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.rant.li/{{user}}/"
+- method: GET
+  path:
+  - "https://www.rant.li/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "blog-title"
+  - type: word
+    part: body
+    words:
+    - "blog-title"
 # digest: 4b0a00483046022100d037ab312a19d874439babc4e758e786dacfb721da062578b9e114874e41c400022100f38076d099ed751806d4bbe687003158cdb6e63e387aaf85b57a4696a89f2e51:922c64590222798bb761d5b6d8e72950

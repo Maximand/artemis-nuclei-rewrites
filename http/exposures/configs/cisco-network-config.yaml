@@ -4,9 +4,9 @@ info:
   name: Cisco System Network Configuration Page - Detect
   author: DhiyaneshDk
   severity: info
-  description: Cisco System Network configuration page was detected. Page lists whole network configuration and internal logs of Cisco IP phones.
+  description: A Cisco network configuration page is accessible, exposing network details and internal logs. This could provide sensitive information to unauthorized individuals. The IT team should review and restrict access to this page.
   reference:
-    - https://www.exploit-db.com/ghdb/5430
+  - https://www.exploit-db.com/ghdb/5430
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
   tags: exposure,cisco,edb,config,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/CGI/Java/Serviceability?adapter=device.statistics.configuration"
+- method: GET
+  path:
+  - "{{BaseURL}}/CGI/Java/Serviceability?adapter=device.statistics.configuration"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Network Configuration"
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Network Configuration"
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220481138e9a1bfd2ab18f2560a8247bb0c72558077c17ee8b3053ed4f74e054165022100c8b182a463b8f401760ca862031051cf4094de019b17bdeaf6262c7a811f1763:922c64590222798bb761d5b6d8e72950

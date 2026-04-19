@@ -3,8 +3,8 @@ id: gophish-workflow
 info:
   name: GoPhish Security Checks
   author: dhiyaneshDK
-  description: A simple workflow that runs all Go-Phish related nuclei templates on a given target.
+  description: This is a collection of automated security checks designed to identify potential vulnerabilities or misconfigurations related to GoPhish installations. It helps ensure that GoPhish, often used for phishing simulations, is not inadvertently exposed or misconfigured, which could be exploited by malicious actors. The IT security team should regularly run these checks to maintain a secure environment.
 workflows:
-  - template: http/exposed-panels/gophish-login.yaml
-    subtemplates:
-      - tags: gophish
+- template: http/exposed-panels/gophish-login.yaml
+  subtemplates:
+  - tags: gophish

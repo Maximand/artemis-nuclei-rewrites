@@ -4,9 +4,9 @@ info:
   name: CAA Record
   author: pdteam
   severity: info
-  description: A CAA record was discovered. A CAA record is used to specify which certificate authorities (CAs) are allowed to issue certificates for a domain.
+  description: A CAA (Certificate Authority Authorization) record was found for your domain. This record helps control which certificate authorities can issue security certificates for your website, reducing the risk of unauthorized certificates. Your IT team should verify this record is correctly configured to match your organization's security policies.
   reference:
-    - https://support.dnsimple.com/articles/caa-record/#whats-a-caa-record
+  - https://support.dnsimple.com/articles/caa-record/#whats-a-caa-record
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,18 +14,18 @@ info:
   tags: dns,caa,discovery
 
 dns:
-  - name: "{{FQDN}}"
-    type: CAA
-    matchers:
-      - type: regex
-        regex:
-          - "IN\\s+CAA\\s+(.+)"
+- name: "{{FQDN}}"
+  type: CAA
+  matchers:
+  - type: regex
+    regex:
+    - "IN\\s+CAA\\s+(.+)"
 
-    extractors:
-      - type: regex
-        group: 1
-        regex:
-          - 'issue "(.*)"'
-          - 'issuewild "(.*)"'
-          - 'iodef "(.*)"'
+  extractors:
+  - type: regex
+    group: 1
+    regex:
+    - 'issue "(.*)"'
+    - 'issuewild "(.*)"'
+    - 'iodef "(.*)"'
 # digest: 4b0a00483046022100e4c82da722d350948af95c040abdc7c52addee398cf921ec654fd1cf5c1c758a0221008ac947ce44a10cb1238843cde9c77329e19a6803b384c6265c95fddc75e94b27:922c64590222798bb761d5b6d8e72950

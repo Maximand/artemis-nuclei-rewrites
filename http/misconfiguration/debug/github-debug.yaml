@@ -14,19 +14,20 @@ info:
     shodan-query: http.title:"GitHub Debug"
   tags: misconfig,github,debug,vuln
 
+  description: An internal GitHub debug page is publicly accessible. This could expose system details, increasing risk of unauthorized access. The IT team should review and restrict access to this page.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "GitHub Debug"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "GitHub Debug"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204f634aa197cb9c88f6d62c2704f8a5d71b032d114d1610c75940d3f074b56f990220509e4bdd4f45eaeaa4510e340979a2642c38baa8fb4f09956a4bc98c5211487a:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Buzznet User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Buzznet user name information check was conducted.
+  description: This finding indicates that user names associated with Buzznet accounts may be publicly discoverable. This information could be used by attackers for social engineering or credential stuffing. The IT team should review if any organizational accounts or staff personal accounts are linked to Buzznet and assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.buzznet.com/author/{{user}}/"
+- method: GET
+  path:
+  - "https://www.buzznet.com/author/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Author:"
+  - type: word
+    part: body
+    words:
+    - "<title>Author:"
 # digest: 490a0046304402202ddc86372e8d0786ed1acae1de0a1ce81ef502e76a0951514afa6576c9054af002202fd70aee43eabedc0207b4450b17277c68e911fff376ff222d2575703d0d7710:922c64590222798bb761d5b6d8e72950

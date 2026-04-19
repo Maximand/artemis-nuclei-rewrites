@@ -4,7 +4,7 @@ info:
   name: Pillowfort User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pillowfort user name information check was conducted.
+  description: This check indicates that it's possible to confirm if a username exists on the Pillowfort platform. This information could be used by malicious actors to identify valid accounts for targeted attacks. The IT team should be aware of this potential information leakage and advise staff on account security.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.pillowfort.social/{{user}}"
+- method: GET
+  path:
+  - "https://www.pillowfort.social/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<meta property=\"og:site_name\" content=\"Pillowfort\">"
+  - type: word
+    part: body
+    words:
+    - "<meta property=\"og:site_name\" content=\"Pillowfort\">"
 # digest: 4b0a00483046022100ccae0f30cf013a27539cb9422e8af4770bb70b758ead91d3717c3caa62ed6e8a022100e6b2fd70bb96cfba6cfc7a61d4e963cfacbc41879281135dd83a5f136c600533:922c64590222798bb761d5b6d8e72950

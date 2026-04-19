@@ -4,7 +4,7 @@ info:
   name: Disabled.rocks (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Disabled.rocks (Mastodon Instance) user name information check was conducted.
+  description: This system is exposing user name information on the Disabled.rocks Mastodon instance. This public data could be used by unauthorized parties for social engineering or targeted attacks. The IT team or instance administrators should review privacy settings to restrict this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://disabled.rocks/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://disabled.rocks/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022100c565a72a1d809be2a2614cd7ff0136fff19e782e137655d77f67d7654bf8098b02205ba04492f6cbb0ea7aba2e0ec34a976e201e15e9559b381e8ba2c05a4597b89f:922c64590222798bb761d5b6d8e72950

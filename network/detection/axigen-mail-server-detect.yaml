@@ -4,8 +4,8 @@ info:
   name: Axigen Mail Server Detection
   author: pikpikcu
   severity: info
-  description: |
-    Axigen Mail Server was detected.
+  description: |-
+    An Axigen Mail Server has been identified on your network. This detection helps your organization maintain an accurate inventory of active services. The IT team should confirm this server is authorized and properly managed.
   metadata:
     verified: true
     max-request: 1
@@ -13,16 +13,16 @@ info:
     fofa-query: app="axigen-Mail-Server"
   tags: network,axigen,detect,smtp,detection,tcp,discovery
 tcp:
-  - inputs:
-      - data: "\n"
+- inputs:
+  - data: "\n"
 
-    host:
-      - "{{Hostname}}"
-    port: 25
+  host:
+  - "{{Hostname}}"
+  port: 25
 
-    matchers:
-      - type: word
-        words:
-          - "Axigen ESMTP"
-          - "AXIGEN"
+  matchers:
+  - type: word
+    words:
+    - "Axigen ESMTP"
+    - "AXIGEN"
 # digest: 4b0a00483046022100b642c4c74cc6b952fcfec64567fa330de5cee8e4d689fa57d6837925c815ede902210083d8c2b2b047a4479f3eef5993a272472907c7b8491984e54a1c80b094729e60:922c64590222798bb761d5b6d8e72950

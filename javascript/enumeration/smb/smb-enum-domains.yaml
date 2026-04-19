@@ -4,10 +4,10 @@ info:
   name: SMB - Enum Domains
   author: DhiyaneshDK
   severity: info
-  description: |
-    SMB enumeration of domains is often part of the reconnaissance phase, where security professionals or attackers attempt to gather information about the target network to identify potential vulnerabilities.
+  description: |-
+    Your system allows enumeration of SMB domains, which reveals internal network structure. This information can help unauthorized users map your systems and plan attacks. The IT team should review SMB configurations to restrict this.
   reference:
-    - https://nmap.org/nsedoc/scripts/smb-enum-domains.html
+  - https://nmap.org/nsedoc/scripts/smb-enum-domains.html
   metadata:
     verified: true
     max-request: 1
@@ -17,30 +17,30 @@ info:
   tags: js,network,smb,enum,discovery
 
 javascript:
-  - pre-condition: |
-      isPortOpen(Host,Port);
-    code: |
-      var m = require("nuclei/smb");
-      var c = new m.SMBClient();
-      var response = c.ListSMBv2Metadata(Host, Port);
-      Export(response);
+- pre-condition: |
+    isPortOpen(Host,Port);
+  code: |
+    var m = require("nuclei/smb");
+    var c = new m.SMBClient();
+    var response = c.ListSMBv2Metadata(Host, Port);
+    Export(response);
 
-    args:
-      Host: "{{Host}}"
-      Port: "445"
-    matchers:
-      - type: dsl
-        dsl:
-          - "len(DNSDomainName) != 0"
+  args:
+    Host: "{{Host}}"
+    Port: "445"
+  matchers:
+  - type: dsl
+    dsl:
+    - "len(DNSDomainName) != 0"
 
-    extractors:
-      - type: json
-        internal: true
-        name: DNSDomainName
-        json:
-          - '.DNSDomainName'
+  extractors:
+  - type: json
+    internal: true
+    name: DNSDomainName
+    json:
+    - '.DNSDomainName'
 
-      - type: json
-        json:
-          - '"DomainName: "+ .DNSDomainName '
+  - type: json
+    json:
+    - '"DomainName: "+ .DNSDomainName '
 # digest: 4a0a004730450221008afebbbe7bfd06e61beb2105769048b6761dca93cb8e868bfcd1f885d49be4bf02207dbcb7c1adaa4da64502cf29a1faa8f074b2b5e3dcd230e3638afe43f0ea4769:922c64590222798bb761d5b6d8e72950

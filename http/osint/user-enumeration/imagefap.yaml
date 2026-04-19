@@ -4,7 +4,7 @@ info:
   name: Imagefap User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Imagefap user name information check was conducted.
+  description: User names potentially linked to your organization were found publicly on Imagefap. This exposure could aid attackers in phishing or social engineering. The IT security team should investigate these findings to assess risks to staff and systems.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.imagefap.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.imagefap.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s Profile"
+  - type: word
+    part: body
+    words:
+    - "s Profile"
 # digest: 4a0a00473045022100d1023d81444967305d150a1d4db9068c3373c43c214e22f7fee2c03608b6a65402202e89fa34abddcc559aa58cf8083b35cb23c24f1cc704f9b57b693a38442a15fe:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: URLScan API Test
   author: daffainfo
   severity: info
-  description: Scan and Analyse URLs
+  description: A valid API key for URLScan.io was found. This key could be used for unauthorized scans, potentially exposing sensitive information. The IT security team should investigate and revoke it.
   reference:
-    - https://urlscan.io/docs/api/
-    - https://github.com/daffainfo/all-about-apikey/tree/main/urlscan
+  - https://urlscan.io/docs/api/
+  - https://github.com/daffainfo/all-about-apikey/tree/main/urlscan
   metadata:
     max-request: 1
   tags: token-spray,urlscan
@@ -15,19 +15,19 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        GET https://urlscan.io/user/quotas/ HTTP/1.1
-        Host: urlscan.io
-        Content-Type: application/json
-        API-Key: {{token}}
+- raw:
+  - |
+    GET https://urlscan.io/user/quotas/ HTTP/1.1
+    Host: urlscan.io
+    Content-Type: application/json
+    API-Key: {{token}}
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'X-Rate-Limit-Scope:'
-          - 'X-Rate-Limit-Limit:'
-          - 'X-Rate-Limit-Remaining:'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'X-Rate-Limit-Scope:'
+    - 'X-Rate-Limit-Limit:'
+    - 'X-Rate-Limit-Remaining:'
+    condition: and
 # digest: 4a0a00473045022057289f66fefb218583fa4649bdb663ae06518685b9167f4caed2051bbf8ffc19022100e5c2553c86d3deac38a8e8f9c74f2f571fa9f087fcf98f8172e7c420c2178ba1:922c64590222798bb761d5b6d8e72950

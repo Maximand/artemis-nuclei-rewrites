@@ -4,7 +4,7 @@ info:
   name: Jupyter ipython - Authorization Bypass
   author: pentest_swissky
   severity: critical
-  description: Jupyter was able to be accessed without authentication.
+  description: A Jupyter notebook server is openly accessible without requiring a login. This allows unauthorized individuals to view sensitive data and run code, creating a critical security vulnerability. The IT team should immediately secure access to this server.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
     cvss-score: 10
@@ -14,19 +14,19 @@ info:
   tags: unauth,jupyter,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/ipython/tree"
+- method: GET
+  path:
+  - "{{BaseURL}}/ipython/tree"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - ipython/static/components
-          - ipython/kernelspecs
-        part: body
+  - type: word
+    words:
+    - ipython/static/components
+    - ipython/kernelspecs
+    part: body
 # digest: 4b0a00483046022100cb88cb01f9d04ce2bedf371989c33d0e869e1faae8cc63ab66dc8b5efbfe1d4002210090426476e6181237f132782722fdb7564521586a9d7797627bfac7049d6700d8:922c64590222798bb761d5b6d8e72950

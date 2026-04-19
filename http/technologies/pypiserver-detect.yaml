@@ -14,19 +14,20 @@ info:
     shodan-query: html:"pypiserver"
   tags: tech,pypiserver,discovery
 
+  description: A PyPI server was detected. All services should be known and managed to prevent unauthorized package distribution or supply chain risks. The IT team should verify its authorization and security.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Welcome to pypiserver'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Welcome to pypiserver'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100ae34c064b5dd03f2a262056f14801832d390466b347a2f77221b8de3d185e787022100f39b5d7ccf626df0911ca8388e4791fab686609761f10ded710b4b9de7f6ff55:922c64590222798bb761d5b6d8e72950

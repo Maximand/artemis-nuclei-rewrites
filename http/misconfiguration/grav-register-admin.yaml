@@ -4,7 +4,7 @@ info:
   name: Grav Register Admin User - Detect
   author: DhiyaneshDk
   severity: high
-  description: Exposed Grav admin user register page.
+  description: The Grav admin user registration page is publicly accessible. This allows unauthorized individuals to create administrative accounts, risking full control of the system. The IT team should review and secure this page.
   classification:
     cpe: cpe:2.3:a:getgrav:grav_admin:*:*:*:*:grav:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: grav,register,admin,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Grav Register Admin User | Grav'
-          - 'admin accounts'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Grav Register Admin User | Grav'
+    - 'admin accounts'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402201116d5489e0804274884983a49ef541b79dbed3e09328ef3ab6c94bcf6e26fc80220483fc0c82258eafbbc51da714d10296b44f84ab4c5b7a587245e43b5934e737f:922c64590222798bb761d5b6d8e72950

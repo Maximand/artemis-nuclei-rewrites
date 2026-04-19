@@ -14,25 +14,26 @@ info:
     vendor: ict
     product: protege_wx_firmware
     shodan-query:
-      - title:"ICT Protege WX&reg;"
-      - http.title:"ict protege wx&reg;"
+    - title:"ICT Protege WX&reg;"
+    - http.title:"ict protege wx&reg;"
     fofa-query: title="ict protege wx&reg;"
     google-query: intitle:"ict protege wx&reg;"
   tags: panel,ictprotege,ict,discovery
 
+  description: An ICT Protege WX login panel was found accessible. This panel manages physical access control, and its exposure could increase risk if not properly secured. The IT team should review its accessibility and ensure appropriate security measures are in place.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login.htm"
+- method: GET
+  path:
+  - "{{BaseURL}}/login.htm"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>ICT Protege WX&reg;</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>ICT Protege WX&reg;</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022066c68ad796e806799e462d282b9a7bf104f2f66ce2a5e35a8679f2194dc209d5022100cd75f246365646995900e7bcad41ac0a58314dbae6a4c9c721fa72811c0bd4d7:922c64590222798bb761d5b6d8e72950

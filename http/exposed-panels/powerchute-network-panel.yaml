@@ -10,19 +10,20 @@ info:
     shodan-query: html:"PowerChute Network Shutdown"
   tags: panel,login,powerchute,detect,discovery
 
+  description: An accessible PowerChute Network Shutdown management panel was detected. This panel controls critical power infrastructure (UPS), and unauthorized access could disrupt services. The IT team should review its network exposure and security.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>PowerChute Network Shutdown</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>PowerChute Network Shutdown</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022075212797a10cc0e1172d1e37289b9f9f6de3469ca4d16c94fe13f045abcdaa6502206d756048ab5b69ecf3febb92872500d655d80e36fc44e5a0e8c87a32c888cd3c:922c64590222798bb761d5b6d8e72950

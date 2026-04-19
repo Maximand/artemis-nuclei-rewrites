@@ -4,9 +4,9 @@ info:
   name: Khoj - Detect
   author: s4e-io
   severity: info
-  description: Khoj was detected.
+  description: The Khoj application has been identified on your systems. Knowing all active software helps your IT team maintain an accurate inventory, crucial for security and compliance. The IT team should confirm its authorized use and purpose.
   reference:
-    - https://github.com/khoj-ai/khoj
+  - https://github.com/khoj-ai/khoj
   metadata:
     verified: true
     max-request: 1
@@ -14,23 +14,23 @@ info:
   tags: tech,khoj,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Khoj AI'
-          - 'content="Khoj AI'
-          - 'khoj.dev'
-        condition: or
+  host-redirects: true
+  max-redirects: 2
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Khoj AI'
+    - 'content="Khoj AI'
+    - 'khoj.dev'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502200d7f7063f3a24c9bad724a3a10d85e9b93c510d4e273a475dfa58981b2513d9b0221009453c30a52a12a909e0af92f1570389f0e02ad51fb065d9490f349467036ef8d:922c64590222798bb761d5b6d8e72950

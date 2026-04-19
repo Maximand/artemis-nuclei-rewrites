@@ -4,10 +4,10 @@ info:
   name: Kiteworks PCN Panel - Detect
   author: righettod
   severity: info
-  description: |
-    Kiteworks PCN Login Panel was detected.
+  description: |-
+    A Kiteworks PCN login panel has been identified. This indicates a system that may contain sensitive information is accessible. The IT team should confirm this access is intended and properly secured.
   reference:
-    - https://www.kiteworks.com/platform/private-content-network/
+  - https://www.kiteworks.com/platform/private-content-network/
   classification:
     cpe: cpe:2.3:a:accellion:kiteworks:*:*:*:*:*:*:*:*
   metadata:
@@ -20,26 +20,26 @@ info:
   tags: panel,kiteworks,login,detect,accellion,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login/locales/login_en.json'
+- method: GET
+  path:
+  - '{{BaseURL}}/login/locales/login_en.json'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Secured by Kiteworks'
-          - 'Return to sign in'
-        condition: and
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Secured by Kiteworks'
+    - 'Return to sign in'
+    condition: and
+    case-insensitive: true
 
-      - type: word
-        part: header
-        words:
-          - 'application/octet-stream'
+  - type: word
+    part: header
+    words:
+    - 'application/octet-stream'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100c603b72a63ec75339558b04053c657578465929774cfa475f305e34f974c8ad6022071c898fce1d0d7aa7f783e133b3d7cbb4ef2dec4be490782d78f55f0caf1fd2e:922c64590222798bb761d5b6d8e72950

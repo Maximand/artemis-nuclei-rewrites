@@ -13,18 +13,19 @@ info:
     shodan-query: http.title:"Microsoft Internet Information Services 8"
   tags: tech,iis,microsoft,discovery
 
+  description: Microsoft Internet Information Services (IIS) version 8 was detected. This is an older version of the web server software. Older software may contain known security vulnerabilities. The IT team should review this system to ensure it is updated or replaced with a supported version.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - "<title>Microsoft Internet Information Services 8</title>"
+  - type: word
+    words:
+    - "<title>Microsoft Internet Information Services 8</title>"
 # digest: 4a0a004730450220763d85f0481f918ffe2a23cf05d3407b2b95c00f8839a4fff5daf1ab78c04a830221009254bf85b108de3cf09f0684ce4e34c78dadcc68b826f48af8f2998751a94493:922c64590222798bb761d5b6d8e72950

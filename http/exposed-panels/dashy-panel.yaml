@@ -5,7 +5,7 @@ info:
   author: ritikchaddha
   severity: info
   reference:
-    - https://dashy.to/
+  - https://dashy.to/
   classification:
     cpe: cpe:2.3:a:dashy:dashy:*:*:*:*:*:*:*:*
   metadata:
@@ -17,23 +17,24 @@ info:
     fofa-query: icon_hash=-1013024216
   tags: panel,dashy,detect,discovery
 
+  description: A Dashy Panel, a web-based dashboard, was identified. Its presence means it could be a target for attackers if not properly secured. The IT team should confirm if this exposure is intended and ensure robust access controls are in place.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Dashy'
-          - 'content="Dashy'
-          - '/css/dashy.'
-          - 'web-icons/dashy-logo.png'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Dashy'
+    - 'content="Dashy'
+    - '/css/dashy.'
+    - 'web-icons/dashy-logo.png'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220784c746eff3008c9cba30a62d28c69a8eab4b4f69095d133e96d05784665d2e30220765fd2acdcbab86b9bd5cbae2f7b0b089e21f86afef56c9df34894025bdb879e:922c64590222798bb761d5b6d8e72950

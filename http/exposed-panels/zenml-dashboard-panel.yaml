@@ -15,19 +15,20 @@ info:
     fofa-query: body="ZenML"
   tags: zenml,panel,login,discovery
 
+  description: A ZenML dashboard login panel was found publicly accessible. This entry point could be targeted for unauthorized access attempts. The IT team should verify its intended exposure and security.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login?route=%2Fworkspaces%2Fdefault%3F"
+- method: GET
+  path:
+  - "{{BaseURL}}/login?route=%2Fworkspaces%2Fdefault%3F"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "ZenML - Dashboard"
-        part: body
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "ZenML - Dashboard"
+    part: body
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100d5fc0bf271d55c9f0a573e818d2baa5700b153000522f0ef702ec5324206972e022100d70871908e624ae8d8f4211b7942933ad6f46f74db3601961d66b798fcda3531:922c64590222798bb761d5b6d8e72950

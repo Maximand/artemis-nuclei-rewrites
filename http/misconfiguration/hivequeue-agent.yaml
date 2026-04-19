@@ -4,9 +4,9 @@ info:
   name: HiveQueue Agent
   author: DhiyaneshDk
   severity: low
-  description: HiveQueue Agent is exposed.
+  description: A HiveQueue Agent is accessible from the internet. This exposure could allow unauthorized parties to interact with internal systems or data. The IT team should review and restrict access to this agent.
   reference:
-    - https://www.facebook.com/ExWareLabs/photos/a.361854183878462/5555061814557647/
+  - https://www.facebook.com/ExWareLabs/photos/a.361854183878462/5555061814557647/
   metadata:
     verified: true
     max-request: 1
@@ -14,23 +14,23 @@ info:
   tags: misconfig,hivequeue,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/monitoring"
+- method: GET
+  path:
+  - "{{BaseURL}}/monitoring"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>HiveQueue Agent</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>HiveQueue Agent</title>'
 
-      - type: word
-        part: header
-        words:
-          - text/html
+  - type: word
+    part: header
+    words:
+    - text/html
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502200bcbbf6dd93b3671eb2c9eab0451c7719606aa146cb5b7683e3cf961f92eb3d0022100e9ed7bb7046536b001a67ba7e56a4d3341e366dd34394a0156e1e50a57703b95:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Garmin connect User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Garmin connect user name information check was conducted.
+  description: A Garmin Connect profile associated with a specific username was detected. Publicly available profiles can be used for social engineering or reconnaissance. Individuals should review their privacy settings on Garmin Connect.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://connect.garmin.com/modern/profile/{{user}}"
+- method: GET
+  path:
+  - "https://connect.garmin.com/modern/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "window.ERROR_VIEW = null"
+  - type: word
+    part: body
+    words:
+    - "window.ERROR_VIEW = null"
 # digest: 4b0a00483046022100ce346a2da6538e21e11bb96fe09121636b9d31495345654e4784208c67cf70fb022100acf55120c9789a42c52e86954395b821d34e21e2b67475290f08464d660f0490:922c64590222798bb761d5b6d8e72950

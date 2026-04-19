@@ -4,9 +4,9 @@ info:
   name: ExacqVision Default Login
   author: ELSFA7110
   severity: high
-  description: ExacqVision Web Service default login credentials (admin/admin256) were discovered.
+  description: The ExacqVision Web Service is using default 'admin/admin256' credentials. This creates a significant security risk, allowing unauthorized access to surveillance systems. The IT team must immediately change these default credentials to strong, unique ones.
   reference:
-    - https://cdn.exacq.com/auto/manspec/files_2/exacqvision_user_manuals/web_service/exacqVision_Web_Service_Configuration_User_Manual_(version%208.8).pdf
+  - https://cdn.exacq.com/auto/manspec/files_2/exacqvision_user_manuals/web_service/exacqVision_Web_Service_Configuration_User_Manual_(version%208.8).pdf
   classification:
     cwe-id: cwe-798
   metadata:
@@ -14,37 +14,37 @@ info:
   tags: exacqvision,default-login,vuln
 
 http:
-  - raw:
-      - |
-        POST /service.web HTTP/1.1
-        Host: {{Hostname}}
-        Content-Type: application/x-www-form-urlencoded; charset=UTF-8
-        Connection: close
+- raw:
+  - |
+    POST /service.web HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+    Connection: close
 
-        action=login&u={{username}}&p={{password}}
+    action=login&u={{username}}&p={{password}}
 
-    payloads:
-      username:
-        - admin
-      password:
-        - admin256
-    attack: pitchfork
+  payloads:
+    username:
+    - admin
+    password:
+    - admin256
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: header
-        words:
-          - "application/json"
+  - type: word
+    part: header
+    words:
+    - "application/json"
 
-      - type: word
-        part: body
-        condition: and
-        words:
-          - '"auth":'
-          - '"success": true'
+  - type: word
+    part: body
+    condition: and
+    words:
+    - '"auth":'
+    - '"success": true'
 # digest: 4b0a00483046022100cb67fee8b181c34c891ead9adf619f76f219a76c4fc46fa044c380dcd42ef428022100835ade21632696c39f2ccae557559e4bce926c14a6f243bd4db96f1a34b0661c:922c64590222798bb761d5b6d8e72950

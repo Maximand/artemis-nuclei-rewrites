@@ -4,7 +4,7 @@ info:
   name: Orangescrum Exposed Installation
   author: ritikchaddha
   severity: high
-  description: Orangescrum is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Orangescrum setup page is openly accessible. This could allow unauthorized individuals to configure or compromise the system. The IT team should secure this page immediately.
   classification:
     cpe: cpe:2.3:a:orangescrum:orangescrum:*:*:*:*:*:*:*:*
   metadata:
@@ -16,17 +16,17 @@ info:
   tags: misconfig,orangescrum,install,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Orangescrum Setup Wizard'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Orangescrum Setup Wizard'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221009d1be4909a09d07a172d7c05ec65f31d148f0207a5bf92bb22d00c21601ccf5802203fbe2855718048698db8ca71dc6b9a608832f36427a8bc46a5b9bf83a4fb6b98:922c64590222798bb761d5b6d8e72950

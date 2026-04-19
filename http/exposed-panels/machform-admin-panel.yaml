@@ -4,9 +4,9 @@ info:
   name: MachForm Admin Panel - Detect
   author: ritikchaddha
   severity: info
-  description: MachForm Admin panel was detected.
+  description: A MachForm admin panel was found. This panel manages important settings and data, increasing the risk of unauthorized access if not properly secured. The IT team should review its exposure and ensure strong access controls.
   reference:
-    - https://www.machform.com/
+  - https://www.machform.com/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -20,23 +20,23 @@ info:
   tags: panel,machform,admin,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'alt="MachForm"'
-          - '<title>MachForm Admin Panel</title>'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'alt="MachForm"'
+    - '<title>MachForm Admin Panel</title>'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450220495367301bde32b9c62e3d3a412e85b6b446c3fcff8a682b98112a89268cd8a8022100c43b24322229f3da1e15040b30f662f1d8cf67cd67b9fb00d70ee789b70c875f:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Python History File Disclosure
   author: pussycat0x
   severity: low
-  description: |
-    Detected exposed .python_history files on web servers.These files contained Python REPL command history that could have leaked sensitive information such as credentials, API keys, internal paths, database queries, and system commands.
+  description: |-
+    A .python_history file is publicly accessible on the web server. This file can contain sensitive information like credentials or API keys from past Python commands, risking unauthorized access. The IT team should review and restrict public access to this file.
   classification:
     cwe-id: CWE-538
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
@@ -16,15 +16,15 @@ info:
   tags: exposure,python,config,misconfig
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/.python_history"
+- method: GET
+  path:
+  - "{{BaseURL}}/.python_history"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(body, "import ", "from ", "print(", "def ", "class ", ">>>", "exit()", "quit()", "pip install", "python -")'
-          - 'contains_all(header, "application/octet-stream", "Server: SimpleHTTP")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(body, "import ", "from ", "print(", "def ", "class ", ">>>", "exit()", "quit()", "pip install", "python -")'
+    - 'contains_all(header, "application/octet-stream", "Server: SimpleHTTP")'
+    condition: and
 # digest: 490a0046304402200e87aa175f7b282c098dc257074143268bc786cc464d8a461e0d2f60f6dd3e6f022028475c9f3d110637fa6cafcaee91ba4d1afb4d04b516a4c006f0746cdd95912f:922c64590222798bb761d5b6d8e72950

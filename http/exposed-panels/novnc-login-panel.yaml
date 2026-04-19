@@ -4,7 +4,7 @@ info:
   name: noVNC Login Panel - Detect
   author: tess
   severity: info
-  description: noVNC login panel was detected.
+  description: A noVNC remote access login panel was detected. This means a service allowing remote control of a system is accessible. The IT team should verify if this exposure is intended and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,23 +18,23 @@ info:
   tags: panel,novnc,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/vnc.html"
-      - "{{BaseURL}}:6080/vnc.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/vnc.html"
+  - "{{BaseURL}}:6080/vnc.html"
 
-    host-redirects: true
-    max-redirects: 2
-    stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>noVNC</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>noVNC</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022055ccb300c0bf28905da3666e72cca9a2d2b1b22307fca05b35bfc5e5e14072c5022100a4315404c90705fa78a7a126774f0c1f22c19437095408e067e9952af3551eb9:922c64590222798bb761d5b6d8e72950

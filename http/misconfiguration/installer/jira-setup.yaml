@@ -4,7 +4,7 @@ info:
   name: Atlassian JIRA Setup - Installer
   author: ritikchaddha
   severity: high
-  description: Atlassian JIRA is susceptible to the Installation page exposure due to misconfiguration.
+  description: The JIRA installation page is accessible, which could allow unauthorized individuals to set up or reconfigure the system. This poses a high risk of unauthorized access or data compromise. The IT team should review and secure this configuration.
   classification:
     cpe: cpe:2.3:a:atlassian:jira:*:*:*:*:*:*:*:*
   metadata:
@@ -16,26 +16,26 @@ info:
   tags: misconfig,jira,atlassian,installer,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/secure/SetupMode!default.jspa'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/secure/SetupMode!default.jspa'
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'JIRA - JIRA setup'
-          - 'jira.webresources:jira-setup"'
-        case-insensitive: true
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'JIRA - JIRA setup'
+    - 'jira.webresources:jira-setup"'
+    case-insensitive: true
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204ac4ee6fed7732c94e2d610822d322aca0faaef89d4916c933f7bb6d320d9cbf02201b35f355ee5df029ebd92e139ec31073499e30fa20d1b5825d9b4cdd81c04401:922c64590222798bb761d5b6d8e72950

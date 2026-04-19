@@ -4,7 +4,7 @@ info:
   name: Voices.com User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Voices.com user name information check was conducted.
+  description: A username associated with your organization was found to be discoverable on Voices.com. This information could be used by attackers to identify valid accounts for targeted phishing or credential stuffing. Your IT team should review policies on external platform usage and user privacy.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.voices.com/profile/{{user}}/"
+- method: GET
+  path:
+  - "https://www.voices.com/profile/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Last Online</h3>"
+  - type: word
+    part: body
+    words:
+    - "Last Online</h3>"
 # digest: 4a0a00473045022016838b0170983d2ad6f3a493f95c6d042ec8740b1e916cce52a8a79bce47d6ab022100c92252f4a129154fbfbe5453b7eb4fc2c17fcfa86a85e22757eab3e78a33a5bd:922c64590222798bb761d5b6d8e72950

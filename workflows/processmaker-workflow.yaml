@@ -3,10 +3,10 @@ id: processmaker-workflow
 info:
   name: ProcessMaker Security Checks
   author: daffainfo
-  description: A simple workflow that runs all ProcessMaker related nuclei templates on a given target.
+  description: This workflow performs a series of automated security checks on your ProcessMaker system. It helps identify potential vulnerabilities or misconfigurations that could compromise data or access. Your IT team should use this to regularly assess and enhance ProcessMaker security.
 workflows:
-  - template: http/technologies/fingerprinthub-web-fingerprints.yaml
-    matchers:
-      - name: processmaker
-        subtemplates:
-          - tags: processmaker
+- template: http/technologies/fingerprinthub-web-fingerprints.yaml
+  matchers:
+  - name: processmaker
+    subtemplates:
+    - tags: processmaker

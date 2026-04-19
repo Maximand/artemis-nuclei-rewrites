@@ -4,9 +4,9 @@ info:
   name: WebcamXP 5 Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: WebcamXP 5 login panel was detected.
+  description: A WebcamXP 5 login panel is publicly accessible. This indicates an IoT device is exposed, which could pose a risk if not properly secured. The IT team should review this exposure to confirm it's intended and adequately protected.
   reference:
-    - https://www.exploit-db.com/ghdb/7448
+  - https://www.exploit-db.com/ghdb/7448
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,17 +17,17 @@ info:
   tags: iot,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/home.html'
+- method: GET
+  path:
+  - '{{BaseURL}}/home.html'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>webcamXP 5</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>webcamXP 5</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100fee39576abf77560bc9f63d1abf0648cbaec2c50dedc4b2e65c02a81ecc0e2b902200333ca087b687f1d7f372dc49bc9b54b710ae18cd338644b73d70a5734ceceab:922c64590222798bb761d5b6d8e72950

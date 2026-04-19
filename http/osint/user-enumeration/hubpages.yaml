@@ -4,7 +4,7 @@ info:
   name: HubPages User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: HubPages user name information check was conducted.
+  description: This system has publicly accessible user account names on HubPages. This information could be used by attackers to identify valid accounts for targeted phishing or password guessing attempts. The IT team should review if these accounts are associated with organizational roles and advise affected users on security best practices.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://hubpages.com/@{{user}}"
+- method: GET
+  path:
+  - "https://hubpages.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "name\">Followers"
+  - type: word
+    part: body
+    words:
+    - "name\">Followers"
 # digest: 4a0a00473045022100d1a8edd5a92021a75dc40d72e2b308664fa6de2b02103bc9ee8c20ab61ba5081022010c5c28ad92f124f52f5ed58c294468b8cce054c8b5438fd8b45259fb4d115d8:922c64590222798bb761d5b6d8e72950

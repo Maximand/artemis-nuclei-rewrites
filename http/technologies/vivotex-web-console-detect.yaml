@@ -14,24 +14,25 @@ info:
     fofa-query: app="VIVOTEK-Web-Console"
   tags: tech,vivotex,console,discovery
 
+  description: A VIVOTEK web console has been identified on the network. Knowing all connected devices is essential for maintaining an accurate asset inventory and understanding potential access points. IT teams should confirm this device's purpose and ensure it is authorized and properly managed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>VIVOTEK Web Console</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>VIVOTEK Web Console</title>"
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402203f7b3ce6423e9b7c6b9b61cc4b2cf3575c02d16bed0430a8aa752dc8c6a5afb502200202f35597d72eb20939ebd3c516167455782cd82ffef2d132e3c01e39470f45:922c64590222798bb761d5b6d8e72950

@@ -14,16 +14,17 @@ info:
     shodan-query: http.html:"LANDESK(R)"
   tags: tech,landesk,discovery
 
+  description: This system is running the LANDESK Management Agent. Knowing what software is installed helps your IT team manage assets and ensure all systems are properly secured. The IT team should verify this software is authorized and kept up-to-date.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "LANDesk(R)"
-          - "Management Agent"
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "LANDesk(R)"
+    - "Management Agent"
+    condition: and
 # digest: 4b0a004830460221008e7f7a4559b72f5832c1625d0ae665e4a8971f8cf6edc6e9b385331ff6d6677b022100a91891a837995f511d59f90ad104364927d2ba15a0073f7c451cf31b98195e42:922c64590222798bb761d5b6d8e72950

@@ -4,30 +4,30 @@ info:
   name: Getresponse Takeover Detection
   author: pdteam
   severity: high
-  description: Getresponse takeover was detected.
+  description: A vulnerability has been identified that could allow an attacker to take control of your GetResponse account. This could lead to unauthorized email campaigns, data breaches, or reputational damage. The IT team should investigate and secure the GetResponse account immediately.
   reference:
-    - https://github.com/EdOverflow/can-i-take-over-xyz/issues/235
+  - https://github.com/EdOverflow/can-i-take-over-xyz/issues/235
   metadata:
     max-request: 1
   tags: takeover,getresponse,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - Host != ip
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
 
-      - type: word
-        words:
-          - 'With GetResponse Landing Pages, lead generation has never been easier'
+  - type: word
+    words:
+    - 'With GetResponse Landing Pages, lead generation has never been easier'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - cname
+  extractors:
+  - type: dsl
+    dsl:
+    - cname
 # digest: 4a0a004730450221008a447500547f30e2e4b05af591e2e39b06d3ba64321cb40ab2959fbdbe6c399d022056096d2e6720beb2fd120d9e59ec24a3914f2379ad1a310f530a0fe266af006b:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Restrict Anonymous Access Disabled
   author: princechaddha
   severity: high
-  description: Verifies if anonymous access restrictions are disabled.
+  description: Anonymous access restrictions are disabled on a Windows system. This allows unauthenticated users to access resources, potentially exposing sensitive information. The IT team should enable these restrictions to improve security.
   impact: |
     Disabling restrictions on anonymous access could expose sensitive information and increase the attack surface.
   remediation: |
@@ -14,21 +14,21 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      $restrictAnonymous = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RestrictAnonymous'
-      Write-Host "RestrictAnonymous: $($restrictAnonymous.RestrictAnonymous)"
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    $restrictAnonymous = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RestrictAnonymous'
+    Write-Host "RestrictAnonymous: $($restrictAnonymous.RestrictAnonymous)"
 
-    matchers:
-      - type: word
-        words:
-          - "RestrictAnonymous: 0"
+  matchers:
+  - type: word
+    words:
+    - "RestrictAnonymous: 0"
 # digest: 490a004630440220302018a51e25deddf2e713e2f715feaa0d993f330bc3540a1231daa119016f1a022050ed95a1686cf7d7d92fd816f602bf5ce499511b1081ff5ef4d7556e778aafef:922c64590222798bb761d5b6d8e72950

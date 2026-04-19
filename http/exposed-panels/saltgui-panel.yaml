@@ -4,7 +4,7 @@ info:
   name: SaltGUI Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: SaltGUI login panel was detected.
+  description: A SaltGUI management login panel was found. This indicates a system management interface is accessible, which should be reviewed by the IT team to ensure it is intentionally exposed and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,21 +13,21 @@ info:
   tags: panel,saltgui,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>SaltGUI</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>SaltGUI</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221009f4cba6f382197509103be2bb5f0f5433b17c58afa02be3fe68f09c41fb5236202203da94ef16afc2522813f598bace556053107a34430ea3d5046a5473493336e37:922c64590222798bb761d5b6d8e72950

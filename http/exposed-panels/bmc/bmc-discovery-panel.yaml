@@ -4,9 +4,9 @@ info:
   name: BMC Discovery Login Panel - Detect
   author: daffainfo
   severity: info
-  description: BMC Discovery login panel was detected.
+  description: A BMC Discovery login panel is openly accessible. This exposure means the system could be targeted for unauthorized access attempts. The IT team should review network access and restrict it if direct internet exposure is not required.
   reference:
-    - https://docs.bmc.com/docs/discovery/documentation-home-1098837931.html
+  - https://docs.bmc.com/docs/discovery/documentation-home-1098837931.html
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,27 +17,27 @@ info:
   tags: panel,bmc,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/ui/"
+- method: GET
+  path:
+  - "{{BaseURL}}/ui/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "BMC Discovery:"
-          - '<span class="logo-product">Discovery</span>'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "BMC Discovery:"
+    - '<span class="logo-product">Discovery</span>'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<span class="logo-version">Version ([0-9.]+)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<span class="logo-version">Version ([0-9.]+)'
 # digest: 4a0a004730450220411155147e3bf68e9f234e00f62e23bfa63f330174cbaac9898a66481131f076022100dbebdd365f8df2029d838027ada8deead020e189128c3dfed7c8e8287f9d082c:922c64590222798bb761d5b6d8e72950

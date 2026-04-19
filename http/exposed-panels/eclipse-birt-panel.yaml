@@ -4,9 +4,9 @@ info:
   name: Eclipse BIRT Panel - Detect
   author: Shiva (Strobes Security)
   severity: info
-  description: Eclipse BIRT (Business Intelligence Reporting Tool) detected
+  description: An Eclipse BIRT (Business Intelligence Reporting Tool) panel was detected. This indicates that internal reporting capabilities might be accessible. The IT team should verify if this exposure is intended and secure it if not.
   reference:
-    - https://eclipse.github.io/birt-website/
+  - https://eclipse.github.io/birt-website/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -21,34 +21,34 @@ info:
   tags: panel,eclipsebirt,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/reportviewer/'
-      - '{{BaseURL}}/birt/'
-      - '{{BaseURL}}/birt-viewer/'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/reportviewer/'
+  - '{{BaseURL}}/birt/'
+  - '{{BaseURL}}/birt-viewer/'
 
-    host-redirects: true
-    max-redirects: 2
-    stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'alt="Eclipse Logo'
-          - 'Eclipse BIRT Home'
-        condition: or
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'alt="Eclipse Logo'
+    - 'Eclipse BIRT Home'
+    condition: or
+    case-insensitive: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Viewer Version : ([0-9.-]+)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Viewer Version : ([0-9.-]+)'
 # digest: 4a0a004730450220413b1b34402469cdf2fe7f216951737847e1854c497d7bdbac7382e6d9165228022100935a4e9255f05f6ffbbcd53da4f3da1708f636820a781173f668beb9bae54ef4:922c64590222798bb761d5b6d8e72950

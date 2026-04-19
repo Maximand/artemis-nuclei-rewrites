@@ -4,10 +4,10 @@ info:
   name: Veritas NetBackup OpsCenter Analytics Login - Detect
   author: rxerium
   severity: info
-  description: |
-    A Veritas NetBackup OpsCenter Analytics page was detected.
+  description: |-
+    A login page for Veritas NetBackup OpsCenter Analytics was identified. This system manages critical data backups. Its presence should be reviewed by the IT team to confirm intended accessibility and proper security controls.
   reference:
-    - https://www.veritas.com/
+  - https://www.veritas.com/
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: panel,veritas,netbackup,opscenter,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/opscenter/"
+- method: GET
+  path:
+  - "{{BaseURL}}/opscenter/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>Veritas NetBackup OpsCenter Analytics'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>Veritas NetBackup OpsCenter Analytics'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220370a29798b8658f3d23aa91a92ad82947ec534c0b85e5633226343d42424890b0220091bc5829e1f1acb1bf1e1aff5a42fb3379a5740dcc6dd1ba6bee2ab7462ffdd:922c64590222798bb761d5b6d8e72950

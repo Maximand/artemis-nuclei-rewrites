@@ -5,7 +5,7 @@ info:
   author: pikpikcu
   severity: info
   reference:
-    - http://www.jeecg.com/
+  - http://www.jeecg.com/
   classification:
     cpe: cpe:2.3:a:jeecg:jeecg_boot:*:*:*:*:*:*:*:*
   metadata:
@@ -15,18 +15,19 @@ info:
     fofa-query: title="Jeecg-Boot"
   tags: jeecg-boot,tech,discovery
 
+  description: This system is identified as running Jeecg-Boot software. Knowing all software in use is crucial for maintaining an accurate asset inventory and identifying potential security risks. The IT team should verify this software's authorization and ensure it is kept updated.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/jeecg-boot/"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/jeecg-boot/"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Jeecg-Boot"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Jeecg-Boot"
 # digest: 4a0a00473045022100d525efea91d1e6887fffb73f4a4f194691fd9ea1fb402f271a7a2799f61faea002206652a1fd3242f805775bd4dffccccdaeb3d2f726fc2d49011e6aa39e083fe45a:922c64590222798bb761d5b6d8e72950

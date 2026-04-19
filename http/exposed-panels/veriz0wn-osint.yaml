@@ -10,19 +10,20 @@ info:
     shodan-query: title:"Veriz0wn"
   tags: veriz0wn,panel,discovery
 
+  description: A Veriz0wn OSINT (Open Source Intelligence) panel is openly accessible. This could allow unauthorized access to data collection tools or exposed information, increasing risk. The IT team should review and restrict access to this panel.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Veriz0wn : OSINT"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Veriz0wn : OSINT"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402205780f9442b209cab3e629db325383dbc00259841594154a8c558f1809e72b1f502202b29bfded20ad945052761943c93b681ca84b45781713dfbbbf3b071919382c0:922c64590222798bb761d5b6d8e72950

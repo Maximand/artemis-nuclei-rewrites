@@ -4,7 +4,7 @@ info:
   name: TurnKey OpenVPN Panel - Detect
   author: ritikchaddha
   severity: info
-  description: TurnKey OpenVPN panel was detected.
+  description: A TurnKey OpenVPN administration panel was identified. While not a vulnerability, its presence indicates a VPN service is running. This panel could be a target for attackers if not properly secured. The IT team should verify if this panel is intentionally exposed and ensure all security configurations are up-to-date.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,20 +15,20 @@ info:
   tags: panel,openvpn,turnkey,webshell,vpn,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'TurnKey OpenVPN'
-          - 'Web Shell'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'TurnKey OpenVPN'
+    - 'Web Shell'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022077a18a1d0c7d868b5537197bb7e6a16de66a3fea8809bc3413b41187c5fb19f302205e47d71dc2e0704bb4d51c3fa9c4e5efc901dbea34adcb4dd28e0c2f8d185efb:922c64590222798bb761d5b6d8e72950

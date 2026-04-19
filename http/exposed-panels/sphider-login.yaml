@@ -4,9 +4,9 @@ info:
   name: Sphider Admin Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Sphider admin login panel was detected.
+  description: A Sphider admin login panel was found. While not a direct vulnerability, exposed admin panels can be targets for unauthorized access attempts. The IT team should be aware of its presence and ensure it is properly secured.
   reference:
-    - https://www.exploit-db.com/ghdb/6641
+  - https://www.exploit-db.com/ghdb/6641
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,21 +18,21 @@ info:
   tags: edb,panel,sphider,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/admin/spider.php'
-      - '{{BaseURL}}/sphider/admin/admin.php'
-      - '{{BaseURL}}/search/admin/admin.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/admin/spider.php'
+  - '{{BaseURL}}/sphider/admin/admin.php'
+  - '{{BaseURL}}/search/admin/admin.php'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Sphider Admin Login</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Sphider Admin Login</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207016029b013129e69b9c9a7886feec51d21527d6a45b89822e91f1de16d55154022100f51e42e9090635fa23c0307698a5672326e7420adfba94702b1feada62f039ac:922c64590222798bb761d5b6d8e72950

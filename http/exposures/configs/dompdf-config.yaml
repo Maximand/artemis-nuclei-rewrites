@@ -4,8 +4,8 @@ info:
   name: DomPDF - Configuration Page
   author: kazet
   severity: low
-  description: |
-    DOMPDF Configuration page was detected, which contains paths, library versions and other potentially sensitive information
+  description: |-
+    A DomPDF configuration page is publicly accessible, revealing internal system paths and software versions. This information could aid attackers in understanding your system. The IT team should review and restrict access to this page.
   classification:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:dompdf_project:dompdf:*:*:*:*:*:*:*:*
@@ -18,26 +18,26 @@ info:
   tags: config,exposure,dompdf,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/www/setup.php"
-      - "{{BaseURL}}/dompdf/dompdf/www/setup.php"
-      - "{{BaseURL}}/js/dompdf/www/setup.php"
-      - "{{BaseURL}}/portal/application/libraries/dompdf/www/setup.php"
-      - "{{BaseURL}}/sites/all/libraries/dompdf/www/setup.php"
-      - "{{BaseURL}}/vendor/dompdf/dompdf/www/setup.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/www/setup.php"
+  - "{{BaseURL}}/dompdf/dompdf/www/setup.php"
+  - "{{BaseURL}}/js/dompdf/www/setup.php"
+  - "{{BaseURL}}/portal/application/libraries/dompdf/www/setup.php"
+  - "{{BaseURL}}/sites/all/libraries/dompdf/www/setup.php"
+  - "{{BaseURL}}/vendor/dompdf/dompdf/www/setup.php"
 
-    stop-at-first-match: true
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'HTML to PDF Converter</title>'
-          - '<td class="title">DOMPDF_PDF_BACKEND</td>'
-        condition: and
+  stop-at-first-match: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'HTML to PDF Converter</title>'
+    - '<td class="title">DOMPDF_PDF_BACKEND</td>'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022013a3e6473cee1de1146b920ee4930ce161fe2964a5bcca4b869726733df8e741022024670bd41976c73f14d77e4e07384629e03da87d4091edd1bb7c072be22b21a3:922c64590222798bb761d5b6d8e72950

@@ -5,12 +5,13 @@ info:
   author: gaurang
   severity: high
   tags: file,keys,token,stripe
+  description: A Stripe API key was detected. These keys control financial transactions and sensitive customer data. Exposure could lead to fraud or data breaches. The IT team should immediately revoke this key and investigate how it was exposed.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        regex:
-          - "(?i)stripe(.{0,20})?[sr]k_live_[0-9a-zA-Z]{24}"
+  extractors:
+  - type: regex
+    regex:
+    - "(?i)stripe(.{0,20})?[sr]k_live_[0-9a-zA-Z]{24}"
 # digest: 4b0a00483046022100f2a897c5115bcf7d359de1af9308d5a5d01e93f45eb7380db9965f9b6323bcfd0221009ff170c3f8971782e53939bfcffaaf4c508baaec38bbcb345050e745929614fa:922c64590222798bb761d5b6d8e72950

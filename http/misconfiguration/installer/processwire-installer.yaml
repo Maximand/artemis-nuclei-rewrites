@@ -4,7 +4,7 @@ info:
   name: ProcessWire 3.x Installer Exposure
   author: pussycat0x
   severity: high
-  description: ProcessWire 3.x is susceptible to the Installation page exposure due to misconfiguration.
+  description: The ProcessWire installation page is exposed, which could allow unauthorized setup or compromise of the system. The IT team should secure or remove this page immediately.
   classification:
     cpe: cpe:2.3:a:processwire:processwire:*:*:*:*:*:*:*:*
   metadata:
@@ -16,21 +16,21 @@ info:
   tags: misconfig,processwire,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/install.php'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/install.php'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>ProcessWire 3.x Installer'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>ProcessWire 3.x Installer'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502203d8b79254cab63ab6f66d606f20af0e841be642deb9da9c623e502a628f6f01e022100983f8d65dfa1d9c3cd3c110477663300e023370a4c6e02f35f426dcb1b77621a:922c64590222798bb761d5b6d8e72950

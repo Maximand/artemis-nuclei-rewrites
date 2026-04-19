@@ -14,13 +14,14 @@ info:
     shodan-query: title:"Vmware Horizon"
   tags: vmware,tech,discovery
 
+  description: This finding identifies the version of VMware Horizon in use. Knowing software versions is crucial for managing updates, ensuring compatibility, and proactively addressing potential security risks. The IT team should maintain an accurate software inventory.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/portal/info.jsp"
+- method: GET
+  path:
+  - "{{BaseURL}}/portal/info.jsp"
 
-    extractors:
-      - type: regex
-        regex:
-          - '"clientVersion":"[^"]*"'
+  extractors:
+  - type: regex
+    regex:
+    - '"clientVersion":"[^"]*"'
 # digest: 4b0a00483046022100e4c6ec8bfb4060e04f16eeda9a38a37880959ad803ab90cf31026b5e057b9919022100deedfab93c771b811fc2c9d8a8d11e49ef17495c37985aef58405854ec1f06a4:922c64590222798bb761d5b6d8e72950

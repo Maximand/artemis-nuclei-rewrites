@@ -4,9 +4,9 @@ info:
   name: Heatmiser Wifi Thermostat Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Heatmiser Wifi Thermostat panel was detected.
+  description: A Heatmiser Wifi Thermostat panel was detected on the network. Identifying all connected devices is crucial for maintaining an accurate inventory and understanding potential security exposures. The IT team should verify this device's presence and ensure it is authorized and properly secured.
   reference:
-    - https://www.exploit-db.com/ghdb/7445
+  - https://www.exploit-db.com/ghdb/7445
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,17 +17,17 @@ info:
   tags: iot,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/index.htm'
+- method: GET
+  path:
+  - '{{BaseURL}}/index.htm'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Heatmiser Wifi Thermostat</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Heatmiser Wifi Thermostat</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402201f60be15d7412e61d710a44743c3a6151c3dbe78d83b79953c02e98b2018815b022060b84f934d93b7b2ac613940c21c0cc39b01ce59587cfd3ee25f48129550b360:922c64590222798bb761d5b6d8e72950

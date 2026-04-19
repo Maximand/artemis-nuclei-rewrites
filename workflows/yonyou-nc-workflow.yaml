@@ -3,10 +3,10 @@ id: yonyou-ufida-nc-workflow
 info:
   name: Yonyou Ufida NC Security Checks
   author: Arm!tage
-  description: A simple workflow that runs all Yonyou Network Technology Co. (Ufida) NC related nuclei templates on a given target.
+  description: This tool conducts a security assessment for Yonyou Ufida NC systems, identifying common security weaknesses. The IT team should review the findings to address any identified issues.
 workflows:
-  - template: http/technologies/fingerprinthub-web-fingerprints.yaml
-    matchers:
-      - name: yonyou-ism
-        subtemplates:
-          - tags: yonyou
+- template: http/technologies/fingerprinthub-web-fingerprints.yaml
+  matchers:
+  - name: yonyou-ism
+    subtemplates:
+    - tags: yonyou

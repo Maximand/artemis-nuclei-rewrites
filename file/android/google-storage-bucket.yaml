@@ -9,12 +9,13 @@ info:
     github-query: "/[a-z0-9.-]+\\.appspot\\.com/"
   tags: file,android,google
 
+  description: A Google Storage Bucket has been identified. These buckets often store critical organizational data. The IT team should verify its intended purpose and ensure access controls are correctly configured to prevent unauthorized data exposure.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        regex:
-          - "[a-z0-9.-]+\\.appspot\\.com"
+  extractors:
+  - type: regex
+    regex:
+    - "[a-z0-9.-]+\\.appspot\\.com"
 # digest: 490a004630440220552a20c54dee333491c8792c6a13dbf0cd2aa636914729ff0f46532661ace75602204580c181da7b3c323ec91545da5af3ee641ad8151985812658a66a6e7733a02e:922c64590222798bb761d5b6d8e72950

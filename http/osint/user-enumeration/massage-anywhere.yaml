@@ -4,7 +4,7 @@ info:
   name: Massage Anywhere User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Massage Anywhere user name information check was conducted.
+  description: Usernames on the Massage Anywhere platform can be identified. This makes it easier for attackers to guess passwords or target specific users. The IT team should review user enumeration prevention settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.massageanywhere.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.massageanywhere.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>MassageAnywhere.com Profile for "
+  - type: word
+    part: body
+    words:
+    - "<title>MassageAnywhere.com Profile for "
 # digest: 4a0a0047304502204441297fc02f8778f3e39c8c84b96c0b695fb40d57742c569f064bb45678f95f0221009f63220f7ac28c47a84b9d5af58b066840d706b3c49289eb7fc4e0b5bf57529d:922c64590222798bb761d5b6d8e72950

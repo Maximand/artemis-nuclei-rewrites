@@ -5,12 +5,13 @@ info:
   author: gaurang
   severity: high
   tags: file,keys,token
+  description: A Shopify private app access token was found in an accessible file. This token grants full programmatic access to your Shopify store, risking data breaches or unauthorized changes. The IT team or developers should immediately secure this token and ensure it's not publicly exposed.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        regex:
-          - "shppa_[a-fA-F0-9]{32}"
+  extractors:
+  - type: regex
+    regex:
+    - "shppa_[a-fA-F0-9]{32}"
 # digest: 4a0a0047304502201288df1deddf294b6982985e3db033377bb18c77cb773eeaf469e7b98dbeb6fa022100e49d05215358572ebf79753729390cfd0045c068b8432ef8b996733015b88ffc:922c64590222798bb761d5b6d8e72950

@@ -4,24 +4,24 @@ info:
   name: Webtools Home
   author: dhiyaneshDK
   severity: info
-  description: Webtools panel was detected.
+  description: A web-based management panel (webtools) has been identified. Such panels are often used for system administration and should be known and protected to prevent unauthorized access. The IT team should confirm its purpose and ensure appropriate access controls are in place.
   metadata:
     max-request: 1
     shodan-query: http.title:"Webtools"
   tags: iot,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wt2parser.cgi?home_en"
+- method: GET
+  path:
+  - "{{BaseURL}}/wt2parser.cgi?home_en"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>WebTools | Home</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>WebTools | Home</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502206b745b67db1e78ccee992f70ef5ff99b2125dd78ca940d43370481127183a636022100bd611cdd34ddb34165bc8d25898c24441f00a260cb1fa62f1bad325640fbb121:922c64590222798bb761d5b6d8e72950

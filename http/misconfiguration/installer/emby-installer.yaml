@@ -4,8 +4,8 @@ info:
   name: Emby Installation Page - Exposure
   author: DhiyaneshDk
   severity: high
-  description: |
-    Checks for the presence of a Emby Installer Page.
+  description: |-
+    An Emby media server installation page is publicly accessible. This could allow unauthorized setup or misconfiguration, potentially compromising the server. The IT team should secure or remove this page immediately.
   metadata:
     verified: true
     max-request: 1
@@ -13,20 +13,20 @@ info:
   tags: install,emby,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/web/index.html?start=wizard#!/wizard/wizardstart.html"
+- method: GET
+  path:
+  - "{{BaseURL}}/web/index.html?start=wizard#!/wizard/wizardstart.html"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Auto-Install"
-          - "emby-elements"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Auto-Install"
+    - "emby-elements"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221008603ae0e93dd35c3680735e35761061f42359b5d276ae2b5716aaf1ddc76730f022056eef82dde8aa40402b04198f7eb984f4f74a487cf76a333a744fd151069ed68:922c64590222798bb761d5b6d8e72950

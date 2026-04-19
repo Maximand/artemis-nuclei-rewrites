@@ -4,7 +4,7 @@ info:
   name: Moxfield User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Moxfield user name information check was conducted.
+  description: This finding indicates that user names associated with Moxfield are publicly discoverable. This information could be used by attackers for targeted phishing or social engineering. Organizations should be aware of employee data exposure on third-party platforms.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.moxfield.com/users/{{user}}"
+- method: GET
+  path:
+  - "https://www.moxfield.com/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Moxfield Profile"
+  - type: word
+    part: body
+    words:
+    - "Moxfield Profile"
 # digest: 4b0a00483046022100c7b3db9858f201641bf77dcda99d340715cf1fa0b653e823f9cbeac0a06c5822022100fca1a70f56f0d6f5fa2e7013894c7533ffab69cef62d66d01546387ebf9a31ef:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Camaleon CMS Login - Panel
   author: DhiyaneshDK
   severity: info
-  description: |
-    Camaleon CMS admin login panel was discovered.
+  description: |-
+    A login panel for the Camaleon CMS was identified. This panel is an access point to your website's content management system. Your IT team should verify its purpose and ensure it is properly secured.
   metadata:
     vendor: tuzitio
     product: camaleon_cms
@@ -13,23 +13,23 @@ info:
   tags: camaleon,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin/login"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'camaleon_cms'
-          - 'Forgot your password'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'camaleon_cms'
+    - 'Forgot your password'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100b71cc6047252ad0e675af4dadbf4f7ed1f925fa51cc25911439a4fcfc7e9acd00221008cb241e3a676cbeeb9a0e26febac727afc24125b6d20852872ea32e0e3c86d26:922c64590222798bb761d5b6d8e72950

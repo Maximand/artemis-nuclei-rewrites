@@ -4,8 +4,8 @@ info:
   name: ICTBroadcast Installation Wizard
   author: DhiyaneshDK
   severity: high
-  description: |
-    ICTBroadcast is susceptible to the Installation page exposure due to misconfiguration.
+  description: |-
+    An ICTBroadcast installation page is publicly accessible. This could allow unauthorized individuals to set up or reconfigure the system, posing a high security risk. The IT team should secure this page immediately.
   metadata:
     verified: true
     max-request: 1
@@ -13,23 +13,23 @@ info:
   tags: misconfig,exposure,install,ictbroadcast,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/install.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "ICTBroadcast[ICTBroadcast :: Installation]"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "ICTBroadcast[ICTBroadcast :: Installation]"
 
-      - type: word
-        part: content_type
-        words:
-          - "text/html"
+  - type: word
+    part: content_type
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204909b48db3f5db826bcad8c1633d56bd3ff2c9c1086094f1801a23c80df29233022061da6b2e0f18eeba21f133661ac18fdf8dfc0c9fe78db157da2ff57cef972815:922c64590222798bb761d5b6d8e72950

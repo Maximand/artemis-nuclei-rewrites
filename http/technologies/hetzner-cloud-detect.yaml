@@ -10,21 +10,22 @@ info:
     shodan-query: title:"Hetzner Cloud"
   tags: tech,hetzner,discovery
 
+  description: This system has been identified as hosted on Hetzner Cloud infrastructure. Knowing your hosting providers is crucial for asset management and applying appropriate security policies. Your IT team should verify and document this information.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Hetzner Cloud'
-          - 'Hetzner Logo'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Hetzner Cloud'
+    - 'Hetzner Logo'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100f7bfca47df2b21440fa2c9685fb85393aca73744dc1d35e2976c5eb88cff8787022100d1761d95b5c0b6b55ef369e9bbb69cbdd9b0a8bd17cbe3fcdfdc357bfb75df2d:922c64590222798bb761d5b6d8e72950

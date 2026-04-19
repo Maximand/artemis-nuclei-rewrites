@@ -4,7 +4,7 @@ info:
   name: Mastodon-API User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Mastodon-API user name information check was conducted.
+  description: This finding indicates that Mastodon user names are publicly discoverable through the API. This information could be used by attackers for targeted social engineering or phishing. The IT team should be aware of this public data exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://mastodon.social/api/v2/search?q={{user}}"
+- method: GET
+  path:
+  - "https://mastodon.social/api/v2/search?q={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 490a004630440220617a9694c18c1fe4d1d0e83c6dcb300aac3e9fd37169caba7ad71671f7441d890220378e42787879782243e5b2d0bba382f5f8c9b89ee10cd9292692d1b92c483c52:922c64590222798bb761d5b6d8e72950

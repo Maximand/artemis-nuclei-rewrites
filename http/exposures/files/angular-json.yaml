@@ -12,35 +12,36 @@ info:
     vendor: angularjs
     product: angular
     shodan-query:
-      - html:"angular.json"
-      - html:"angular-cli.json"
+    - html:"angular.json"
+    - html:"angular-cli.json"
   tags: exposure,angularjs,files,vuln
 
+  description: An Angular application's JSON configuration file is publicly accessible. This could expose internal application details or sensitive settings. The IT team should review and restrict access to this file.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/.angular-cli.json"
-      - "{{BaseURL}}/angular-cli.json"
-      - "{{BaseURL}}/angular.json"
-      - "{{BaseURL}}/.angular.json"
+- method: GET
+  path:
+  - "{{BaseURL}}/.angular-cli.json"
+  - "{{BaseURL}}/angular-cli.json"
+  - "{{BaseURL}}/angular.json"
+  - "{{BaseURL}}/.angular.json"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"root":'
-          - '"config":'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"root":'
+    - '"config":'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "application/json"
+  - type: word
+    part: header
+    words:
+    - "application/json"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402207a3e08136e5eec37cbee89215014d05c31199173b152ef4dc5f4f5b4d80d8400022052a7e48e8afcb8345772cae0c540469fd452983331f33190a1d9cdfa3c43bbc9:922c64590222798bb761d5b6d8e72950

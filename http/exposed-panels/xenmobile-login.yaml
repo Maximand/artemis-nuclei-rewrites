@@ -4,9 +4,9 @@ info:
   name: Xenmobile Console Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: Xenmobile Console login panel was detected.
+  description: The Xenmobile Console login panel was found. This panel is used to manage mobile devices and applications, making it a critical access point. The IT team should verify its purpose and ensure it is properly secured with strong authentication and access controls.
   reference:
-    - https://www.exploit-db.com/ghdb/6675
+  - https://www.exploit-db.com/ghdb/6675
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,17 +18,17 @@ info:
   tags: panel,edb,citrix,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/zdm/login_xdm_uc.jsp'
+- method: GET
+  path:
+  - '{{BaseURL}}/zdm/login_xdm_uc.jsp'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>XenMobile - Console - Logon</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>XenMobile - Console - Logon</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100a705e3c33850ad1f04452cc7963874b5dfd717cce24b6d264e5e329ca28006c8022100ef76e5fc10e2050c15fa48000a138d9f08c5b7ca680e78b2f42a6dcfe46ed9e7:922c64590222798bb761d5b6d8e72950

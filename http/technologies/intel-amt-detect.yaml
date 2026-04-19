@@ -4,8 +4,8 @@ info:
   name: Intel Active Management Technology Server Detection
   author: Shivam Kamboj
   severity: info
-  description: |
-    Detected Intel Active Management Technology (AMT) web interfaces by identifying the Server header in HTTP responses.
+  description: |-
+    An Intel Active Management Technology (AMT) web interface has been detected. As AMT allows powerful remote management, the IT team should review this finding to confirm if its exposure is intended and adequately secured to prevent unauthorized access.
   metadata:
     verified: true
     max-request: 1
@@ -14,21 +14,21 @@ info:
   tags: tech,intel,amt,detect,server,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/"
+- method: GET
+  path:
+  - "{{BaseURL}}/"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(tolower(header), "intel", "active management technology")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(tolower(header), "intel", "active management technology")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: header
-        group: 1
-        regex:
-          - '(?i)Intel\(R\)\s*Active\s*Management\s*Technology\s*([0-9.]+)'
+  extractors:
+  - type: regex
+    part: header
+    group: 1
+    regex:
+    - '(?i)Intel\(R\)\s*Active\s*Management\s*Technology\s*([0-9.]+)'
 # digest: 4a0a00473045022100d10487e84d0b8489527e9db26b89d5fca807c618ed4c3a450aa9eed839448daa022059edeeb5fa6efe0298015df3d6490aa8757ba516bab9e864712f6fcfb77f586c:922c64590222798bb761d5b6d8e72950

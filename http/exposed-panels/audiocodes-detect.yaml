@@ -4,7 +4,7 @@ info:
   name: AudioCodes Login - Panel Detect
   author: princechaddha
   severity: info
-  description: AudioCodes login panel was detected.
+  description: An AudioCodes device's login panel is publicly accessible. This exposure could attract unauthorized access attempts. The IT team should review if this access is intended and restrict it if not.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,20 +18,20 @@ info:
   tags: panel,audiocodes,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "AudioCodes"
-          - "login"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "AudioCodes"
+    - "login"
+    condition: and
 
-      - type: status
-        status:
-          - 203
+  - type: status
+    status:
+    - 203
 # digest: 490a0046304402200ddfd21d7661ef7aa0a14851e408a998aaf9496fb22d1c3995358076f7e6b59e02201002c524c5d467df1841af24c5487667b295198283861282a00bd4f4aff1a1f0:922c64590222798bb761d5b6d8e72950

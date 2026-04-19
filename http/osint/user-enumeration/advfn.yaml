@@ -4,7 +4,7 @@ info:
   name: ADVFN User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: ADVFN user name information check was conducted.
+  description: User names linked to ADVFN accounts appear to be publicly discoverable. This could allow attackers to identify individuals or aid in unauthorized access attempts. The IT team should review account privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://uk.advfn.com/forum/profile/{{user}}"
+- method: GET
+  path:
+  - "https://uk.advfn.com/forum/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Profile | ADVFN"
+  - type: word
+    part: body
+    words:
+    - "Profile | ADVFN"
 # digest: 490a00463044022048048a61906613c1577cdb0a71f8a5eed6fabafae43db8d3330f276a083a3382022067b46ef219950701aacacdf4a9abba9f6e3dd69b6223aa3bac658546994e7fee:922c64590222798bb761d5b6d8e72950

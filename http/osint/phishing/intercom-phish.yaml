@@ -4,34 +4,34 @@ info:
   name: Intercom phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Intercom phishing website was detected
+  description: |-
+    A website designed to impersonate Intercom, a customer support platform, has been identified. Such sites are often used for phishing attacks, which could trick staff or customers into revealing sensitive information. The IT team should investigate this site to determine if it poses a threat to the organization or its users.
   reference:
-    - https://intercom.com
+  - https://intercom.com
   metadata:
     max-request: 1
   tags: phishing,intercom,customer-support,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>The AI customer service company'
-          - 'Intercom'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>The AI customer service company'
+    - 'Intercom'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"intercom.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"intercom.com")'
 # digest: 4b0a00483046022100af790e0da409f63442ee51860d24ac0c40764b8a04bc3d17adb72fc1962d6a85022100f1a4987be19c49efec7c129f7d0d5b2d753e9ac901ab137dc6e899804b46cade:922c64590222798bb761d5b6d8e72950

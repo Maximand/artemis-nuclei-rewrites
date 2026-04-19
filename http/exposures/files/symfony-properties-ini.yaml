@@ -14,25 +14,26 @@ info:
     google-query: intitle:"index of" "properties.ini"
   tags: symfony,exposure,files,vuln
 
+  description: A Symfony configuration file (properties.ini) is publicly accessible. This file may contain sensitive system details, increasing the risk of unauthorized access. The IT team should review and restrict access to this file immediately.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/properties.ini'
-      - '{{BaseURL}}/config/properties.ini'
+- method: GET
+  path:
+  - '{{BaseURL}}/properties.ini'
+  - '{{BaseURL}}/config/properties.ini'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'name='
-          - 'author='
-          - 'orm='
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'name='
+    - 'author='
+    - 'orm='
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022033dbde7318e8fb0c3d5db7c65340bcd005be658548a2a2f95dd90481bf7599870220762b3c4c3c7396838f70caa8056c840ed5ec81cde8b0d847abe38e742a1f127a:922c64590222798bb761d5b6d8e72950

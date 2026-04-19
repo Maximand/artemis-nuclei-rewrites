@@ -4,9 +4,9 @@ info:
   name: Webalizer Xtended Statistics Exposed
   author: ritikchaddha
   severity: low
-  description: Webalizer Xtended Statistics is exposed.
+  description: Webalizer Xtended Statistics are publicly accessible. This exposure could reveal sensitive website usage patterns or visitor data. The IT team should review and restrict access to these statistics.
   reference:
-    - https://www.patrickfrei.ch/webalizer/
+  - https://www.patrickfrei.ch/webalizer/
   metadata:
     verified: true
     max-request: 1
@@ -14,21 +14,21 @@ info:
   tags: exposure,stats,webalizer,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/usage/"
+- method: GET
+  path:
+  - "{{BaseURL}}/usage/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<TITLE>Webalizer</TITLE>'
-          - 'SRC=menu.html'
-        condition: and
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<TITLE>Webalizer</TITLE>'
+    - 'SRC=menu.html'
+    condition: and
+    case-insensitive: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402203e58940f1db8a92ef2ce8c3f71f7a85e2aa10b50cd6e497b790fc6248b8f863b0220157b1788c378cbc68721772f7cabb0d016c6fedbd1fb9738bdd7ff25ec31a4c1:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Netvibes User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Netvibes user name information check was conducted.
+  description: A Netvibes user account linked to the organization or its staff was found publicly. This information can be used for social engineering or targeted attacks. Individuals should review their public profiles, and the IT team should assess associated risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.netvibes.com/{{user}}"
+- method: GET
+  path:
+  - "https://www.netvibes.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "userId"
+  - type: word
+    part: body
+    words:
+    - "userId"
 # digest: 4a0a00473045022100ede604997d19eaa1782b43e2a5dff79b902a85ab25d6adbfa8725df3b58e0695022067f9822bf78a4912bf0040f6f0e82f825ead286823bce1b9a51ffca94dcc1d96:922c64590222798bb761d5b6d8e72950

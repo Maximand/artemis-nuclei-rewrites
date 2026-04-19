@@ -4,11 +4,11 @@ info:
   name: Redfish API - Detect
   author: righettod
   severity: info
-  description: |
-    Redfish API was detected.
+  description: |-
+    A Redfish API, used for server management, was detected. The IT team should review its network exposure and security to ensure it's not accessible to unauthorized parties, protecting critical infrastructure controls.
   reference:
-    - https://en.wikipedia.org/wiki/Redfish_(specification)
-    - https://www.dmtf.org/standards/redfish
+  - https://en.wikipedia.org/wiki/Redfish_(specification)
+  - https://www.dmtf.org/standards/redfish
   metadata:
     verified: true
     max-request: 1
@@ -16,22 +16,22 @@ info:
   tags: config,exposure,redfish,api,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/redfish/v1/"
+- method: GET
+  path:
+  - "{{BaseURL}}/redfish/v1/"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains_any(body, "\"@odata.type\":", "/redfish/v1/$metadata#Message")'
-          - 'contains(header, "application/json")'
-          - 'status_code == 200 || status_code == 502'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_any(body, "\"@odata.type\":", "/redfish/v1/$metadata#Message")'
+    - 'contains(header, "application/json")'
+    - 'status_code == 200 || status_code == 502'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '[a-z]+\.v?([0-9_\.]+)\.'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '[a-z]+\.v?([0-9_\.]+)\.'
 # digest: 4b0a00483046022100e41b0a1db6a727b93a3b9b16229ec41c8b2a701642cf061188360d99684bf1e00221009b073931313d8bd52585572c547ef0173031f93170a374d005ad4d39f2e6c076:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Behance User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Behance user name information check was conducted.
+  description: A username linked to your organization was identified on Behance. This public information could be used by attackers for social engineering or targeted phishing. Your IT team should review this finding and manage public online profiles.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.behance.net/{{user}}"
+- method: GET
+  path:
+  - "https://www.behance.net/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Behance</title>"
+  - type: word
+    part: body
+    words:
+    - "<title>Behance</title>"
 # digest: 4b0a004830460221009fdaafd23ff003b88659e9a7213a5c62e0f89eaeb07c38216f24cfa10de07ff4022100af67d4354166304951e0ba13f530927fb925e0dfa4367a029e996aecc99bd483:922c64590222798bb761d5b6d8e72950

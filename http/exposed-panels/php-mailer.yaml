@@ -4,7 +4,7 @@ info:
   name: PHPMailer Panel - Detect
   author: ritikchaddha
   severity: info
-  description: PHPMailer panel was detected.
+  description: A PHPMailer administration panel was found. This panel might expose sensitive email configuration or allow unauthorized email sending. The IT team should review its accessibility and ensure it is properly secured or removed if not needed.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,18 +18,18 @@ info:
   tags: panel,php,mailer,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>PHP Mailer</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>PHP Mailer</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100bc624984ebc6de48c6a783c75a727654e8b04acb9588da4496ba7ff22bd2aa73022079b06a085450bc77daeaaabc687277638c029b251251df2a667de2f2167d001e:922c64590222798bb761d5b6d8e72950

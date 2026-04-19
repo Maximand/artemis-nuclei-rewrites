@@ -4,7 +4,7 @@ info:
   name: 1001mem User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: 1001mem user name information check was conducted.
+  description: User names on the 1001mem platform are publicly discoverable. This exposure could aid attackers in targeted phishing or unauthorized access attempts. The IT team should review and restrict the public visibility of user data on 1001mem.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://1001mem.ru/{{user}}"
+- method: GET
+  path:
+  - "http://1001mem.ru/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Новости - Приколы - Комиксы - Мемы"
+  - type: word
+    part: body
+    words:
+    - "| Новости - Приколы - Комиксы - Мемы"
 # digest: 4b0a0048304602210092a331d964b2ec87c7c9c6e5aafff2821bcdadf3d2aa006a8635a8fc90430f15022100f661a017fef53ceba8a603554383ec257f1d427a0e94c651d01174b73705d12b:922c64590222798bb761d5b6d8e72950

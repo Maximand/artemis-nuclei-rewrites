@@ -3,7 +3,7 @@ info:
   name: FirstClass FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: FirstClass FTP service was detected.
+  description: A FirstClass FTP service has been identified on your network. FTP services, especially older ones, can pose security risks if not properly configured and monitored, potentially exposing sensitive data. Your IT team should review this service to confirm its necessity and ensure it meets current security standards.
   metadata:
     verified: true
     shodan-query: "FTP server (FirstClass"
@@ -11,24 +11,24 @@ info:
   tags: network,ftp,firstclass,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "FTP server (FirstClass"
+  matchers:
+  - type: word
+    words:
+    - "FTP server (FirstClass"
 
-    extractors:
-      - type: regex
-        group: 1
-        name: version
-        regex:
-          - "FirstClass v([0-9.]+)"
+  extractors:
+  - type: regex
+    group: 1
+    name: version
+    regex:
+    - "FirstClass v([0-9.]+)"
 # digest: 4b0a00483046022100baafee60ea0749856865836bec7a35dd09c59bb588909cbe8d5ca87bed374b140221008dc1add08d1fc2f0250d96be68a44e7aa1f9750d7f29bd37863c0ead17279109:922c64590222798bb761d5b6d8e72950

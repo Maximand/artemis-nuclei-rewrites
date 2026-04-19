@@ -4,8 +4,8 @@ info:
   name: Mattermost Login - Panel
   author: darses
   severity: info
-  description: |
-    Mattermost Login Panel was discovered.
+  description: |-
+    A Mattermost login panel was identified. This indicates an active Mattermost collaboration system, requiring appropriate security measures. The IT team should verify its intended exposure and security controls.
   metadata:
     verified: true
     max-requests: 1
@@ -15,27 +15,27 @@ info:
   tags: login,mattermost,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - content="Mattermost"
-        case-insensitive: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - content="Mattermost"
+    case-insensitive: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        name: version
-        part: header
-        group: 1
-        regex:
-          - 'X-Version-Id: (\d+\.\d+\.\d+)'
+  extractors:
+  - type: regex
+    name: version
+    part: header
+    group: 1
+    regex:
+    - 'X-Version-Id: (\d+\.\d+\.\d+)'
 # digest: 4a0a004730450220664d81dc65add34ad9ca1db26db0a1decefff1b08bae754355f876ce23328062022100b965be15d22b2193e67ff36cec05e01b628c142bc03092d4d1c18012316c0b64:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Open Journal Systems Installer - Exposure
   author: DhiyaneshDK
   severity: high
-  description: Open Journal Systems is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Open Journal Systems (OJS) installation page is publicly accessible. This misconfiguration could allow unauthorized setup or compromise of the system. The IT team should secure or remove this page immediately.
   classification:
     cpe: cpe:2.3:a:openjournalsystems:open_journal_systems:*:*:*:*:*:*:*:*
   metadata:
@@ -16,21 +16,21 @@ info:
   tags: misconfig,ojs,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/index/install'
-      - '{{BaseURL}}/index.php/index/install'
+- method: GET
+  path:
+  - '{{BaseURL}}/index/install'
+  - '{{BaseURL}}/index.php/index/install'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'OJS Installation'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'OJS Installation'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207608a6dddd46ff71110200a413ecefff420018830bffe8074f8a48f8706fac74022100c03c18d8739bba0ac395380b7145fd740c95d729822b320ba272089682dfab84:922c64590222798bb761d5b6d8e72950

@@ -4,25 +4,25 @@ info:
   name: MicroStrategy tinyurl - Server-Side Request Forgery (Blind)
   author: organiccrap
   severity: high
-  description: Blind server-side (SSRF) request forgery vulnerability on MicroStrategy URL shortener.
+  description: A vulnerability in the MicroStrategy URL shortener could allow an attacker to force the server to access internal systems. This could lead to unauthorized access or data exposure. The IT team should update or reconfigure the MicroStrategy URL shortener.
   reference:
-    - https://medium.com/@win3zz/how-i-made-31500-by-submitting-a-bug-to-facebook-d31bb046e204
+  - https://medium.com/@win3zz/how-i-made-31500-by-submitting-a-bug-to-facebook-d31bb046e204
   metadata:
     max-request: 2
   tags: microstrategy,ssrf,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
-      - '{{BaseURL}}/MicroStrategy/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
+- method: GET
+  path:
+  - '{{BaseURL}}/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
+  - '{{BaseURL}}/MicroStrategy/servlet/taskProc?taskId=shortURL&taskEnv=xml&taskContentType=xml&srcURL=https://google.com'
 
-    stop-at-first-match: true
-    matchers:
-      - type: word
-        words:
-          - taskResponse
-          - The source URL is not valid
-        condition: and
-        part: body
+  stop-at-first-match: true
+  matchers:
+  - type: word
+    words:
+    - taskResponse
+    - The source URL is not valid
+    condition: and
+    part: body
 # digest: 4b0a004830460221009a583f11970c444390b3a2b55afa9ee41a08f2038505e18b7b46da3f18450ca3022100ca70b50b6639230e46f22ca4de5f664d2986b3ed075435e83bcaa199e82edd9d:922c64590222798bb761d5b6d8e72950

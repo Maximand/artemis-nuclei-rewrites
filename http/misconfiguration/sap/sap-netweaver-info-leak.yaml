@@ -4,10 +4,10 @@ info:
   name: SAP NetWeaver ICM Info page leak
   author: randomstr1ng
   severity: medium
-  description: Detection of SAP NetWeaver ABAP Webserver /public/info page
+  description: An SAP NetWeaver information page is publicly accessible, potentially exposing system details. This could aid attackers in understanding the system. The IT team should review and restrict access to this page.
   reference:
-    - https://www.acunetix.com/vulnerabilities/web/sap-icf-sap-public-info-sensitive-information-disclosure/
-    - https://github.com/Jean-Francois-C/SAP-Security-Audit
+  - https://www.acunetix.com/vulnerabilities/web/sap-icf-sap-public-info-sensitive-information-disclosure/
+  - https://github.com/Jean-Francois-C/SAP-Security-Audit
   metadata:
     max-request: 1
     shodan-query: http.favicon.hash:-266008933
@@ -17,19 +17,19 @@ info:
   tags: sap,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/sap/public/info"
+- method: GET
+  path:
+  - "{{BaseURL}}/sap/public/info"
 
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - "RFC_SYSTEM_INFO.Response"
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - "RFC_SYSTEM_INFO.Response"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - "<RFCDEST>.*</RFCDEST>"
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - "<RFCDEST>.*</RFCDEST>"
 # digest: 4b0a004830460221008e0346dcec14148be6946008bd46b5501c212cfeebbe6eb3705e8bb428651e84022100dcc70e4039058c7f8f8321b856cef38419bc865c6ddaf5d25d25b7e2b431ed53:922c64590222798bb761d5b6d8e72950

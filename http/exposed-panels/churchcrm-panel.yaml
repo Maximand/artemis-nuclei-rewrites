@@ -4,10 +4,10 @@ info:
   name: ChurchCRM Panel - Detect
   author: Kazgangap
   severity: info
-  description: |
-    ChurchCRM panel was discovered.
+  description: |-
+    A ChurchCRM administrative panel was found. This system is accessible online, which means it needs to be properly secured. Your IT team should confirm its intended exposure and review its security settings.
   reference:
-    - https://github.com/ChurchCRM/CRM
+  - https://github.com/ChurchCRM/CRM
   metadata:
     vendor: churchcrm
     product: churchcrm
@@ -16,16 +16,16 @@ info:
   tags: panel,login,churchcrm,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/session/begin"
+- method: GET
+  path:
+  - "{{BaseURL}}/session/begin"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains_all(body, "<title>ChurchCRM", "Login")'
-          - "status_code == 200"
-        condition: and
+  host-redirects: true
+  max-redirects: 2
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains_all(body, "<title>ChurchCRM", "Login")'
+    - "status_code == 200"
+    condition: and
 # digest: 4a0a0047304502210090d7baa7f66a21700af3887db05f3e886f059ef0267d1184138613b5480ce63402202cf02bdee4de91e93ac11d61e91372a667d728f72dd22bc6e18c317edbdd7c97:922c64590222798bb761d5b6d8e72950

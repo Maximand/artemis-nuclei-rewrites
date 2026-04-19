@@ -4,7 +4,7 @@ info:
   name: Contactos.sex User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Contactos.sex user name information check was conducted.
+  description: A username associated with your organization was detected on contactos.sex, a non-business-related website. This could create reputational risks or indicate a policy violation. The HR or IT security team should investigate this finding.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.contactossex.com/profile/{{user}}"
+- method: GET
+  path:
+  - "https://www.contactossex.com/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Información Personal"
+  - type: word
+    part: body
+    words:
+    - "Información Personal"
 # digest: 4a0a004730450220189b590154a8bba05a08a92b216264f6ed0077d1268acce90530dcad3fb3ae0d0221009e10a659e43a5f27386adf3c6a6c7b87ca473b8bff668a577ba17efe9764b86c:922c64590222798bb761d5b6d8e72950

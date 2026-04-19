@@ -4,7 +4,7 @@ info:
   name: UVDesk Installation Wizard
   author: DhiyaneshDk
   severity: high
-  description: UVDesk is susceptible to the Installation page exposure due to misconfiguration.
+  description: The UVDesk installation page is publicly accessible due to a misconfiguration. This could allow unauthorized setup, creating a severe security risk. The IT team should secure or remove this page promptly.
   classification:
     cpe: cpe:2.3:a:webkul:uvdesk:*:*:*:*:*:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: misconfig,uvdesk,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "UVDesk Helpdesk Community Edition"
-          - "Installation Wizard"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "UVDesk Helpdesk Community Edition"
+    - "Installation Wizard"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100df5b27c3536fdedefcfdf06ecb6832568e11f75ea0823e1645ad8dbced3c9597022079e31d6e8087f204c32dc2a13e619c141e837d3c4af0703b06661ae3c8497247:922c64590222798bb761d5b6d8e72950

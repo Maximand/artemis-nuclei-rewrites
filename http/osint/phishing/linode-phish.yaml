@@ -4,34 +4,34 @@ info:
   name: Linode phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A Linode phishing website was detected
+  description: |-
+    A website impersonating Linode, a cloud service provider, has been detected. This phishing site could trick staff into revealing sensitive information. The IT team should investigate this site, warn users, and report it.
   reference:
-    - https://linode.com
+  - https://linode.com
   metadata:
     max-request: 1
   tags: phishing,linode,cloud,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Linode'
-          - "<title>The World&#39;s Most Distributed Cloud Computing Platform | Akamai"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Linode'
+    - "<title>The World&#39;s Most Distributed Cloud Computing Platform | Akamai"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"linode.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"linode.com")'
 # digest: 4a0a0047304502204ec2ab49ff9b1a19ca7df17b301acacba542230b7c65c0841afe9309704faaa4022100a6dad6f63f4df7d4693d36601e6061ff9465cc9b8110a20ed4df864b734c2e81:922c64590222798bb761d5b6d8e72950

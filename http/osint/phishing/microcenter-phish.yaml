@@ -4,32 +4,32 @@ info:
   name: microcenter phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A microcenter phishing website was detected
+  description: |-
+    A website impersonating Micro Center has been identified. Such sites are used to trick individuals into revealing sensitive information, posing a risk of data theft or fraud. The IT team should review this finding to assess potential impact and consider blocking access or issuing an alert.
   reference:
-    - https://microcenter.com
+  - https://microcenter.com
   metadata:
     max-request: 1
   tags: phishing,microcenter,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Micro Center - Computer & Electronics Retailer - Shop Now'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Micro Center - Computer & Electronics Retailer - Shop Now'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"microcenter.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"microcenter.com")'
 # digest: 4b0a00483046022100957efafb74f48c326e791d36923b45135f60c7e7f872ca00a2772e23a7232f75022100b2bff0eef4660b17446c23f8b9088ccb71c8a843e8173dd6b6524c2f91814f1b:922c64590222798bb761d5b6d8e72950

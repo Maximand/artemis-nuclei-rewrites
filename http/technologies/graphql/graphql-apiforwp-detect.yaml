@@ -4,30 +4,31 @@ info:
   author: princechaddha
   severity: info
   reference:
-    - https://github.com/dolevf/graphw00f/blob/main/graphw00f/lib.py
+  - https://github.com/dolevf/graphw00f/blob/main/graphw00f/lib.py
   tags: tech,graphql,wordpress
 
+  description: A GraphQL API for WordPress was identified. This service exposes data and functionality, which should be reviewed by the IT team to confirm its purpose and ensure it is securely configured.
 http:
-  - method: POST
-    path:
-      - "{{BaseURL}}/graphql"
-      - "{{BaseURL}}/api/graphql"
-      - "{{BaseURL}}/query"
-      - "{{BaseURL}}/"
-    body: '{"query":"query aa#aa { __typename }"}'
-    headers:
-      Content-Type: application/json
-    redirects: true
+- method: POST
+  path:
+  - "{{BaseURL}}/graphql"
+  - "{{BaseURL}}/api/graphql"
+  - "{{BaseURL}}/query"
+  - "{{BaseURL}}/"
+  body: '{"query":"query aa#aa { __typename }"}'
+  headers:
+    Content-Type: application/json
+  redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
-          - 400
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
+    - 400
 
-      - type: word
-        words:
-          - "Unexpected token \"END\""
-        part: body
+  - type: word
+    words:
+    - "Unexpected token \"END\""
+    part: body
 # digest: 4b0a00483046022100c99c5d35b7603ce7290a9d45d85bce47a05061bfc11b0fb030d7a0e84272528a0221008798960926795b8ee747cb17303b5cb8b60b8b00b8907e565fe8a75afc4b6041:922c64590222798bb761d5b6d8e72950

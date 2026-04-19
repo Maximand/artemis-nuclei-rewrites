@@ -4,7 +4,7 @@ info:
   name: MAGABOOK User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: MAGABOOK user name information check was conducted.
+  description: User account names associated with your organization are publicly visible on MAGABOOK. This information can be used for social engineering or targeted attacks, increasing risk. The social media or IT team should review MAGABOOK privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://magabook.com/{{user}}"
+- method: GET
+  path:
+  - "https://magabook.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Recent Updates"
+  - type: word
+    part: body
+    words:
+    - "Recent Updates"
 # digest: 4a0a00473045022100f1d085550977246ce0b08106a3215f00e8b5a704b725d79d717ba14a31197afb0220659adc68a28af6723392c68b116384d7fbfd28234457cd3875215991e612b45d:922c64590222798bb761d5b6d8e72950

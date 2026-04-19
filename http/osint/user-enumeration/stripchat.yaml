@@ -4,7 +4,7 @@ info:
   name: Stripchat User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Stripchat user name information check was conducted.
+  description: This finding indicates that a specific username is publicly registered on the Stripchat platform. Such public association can be sensitive personal information, potentially used in social engineering. Organizations should be aware of publicly discoverable employee information.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://stripchat.com/{{user}}"
+- method: GET
+  path:
+  - "https://stripchat.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "I Do in My Shows:"
+  - type: word
+    part: body
+    words:
+    - "I Do in My Shows:"
 # digest: 4a0a0047304502201982d7638154c558e369f3438757cdc1a27cfbc8857c888e57d24639b80cea240221009e782047f4e99abd7ad9f4ee8f72530e47bd516584726ab37ab0c9ce6c0d12eb:922c64590222798bb761d5b6d8e72950

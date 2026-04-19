@@ -4,7 +4,7 @@ info:
   name: SolarWinds Serv-U File Server Panel - Detect
   author: johnk3r
   severity: info
-  description: SolarWinds Serv-U File Server panel was detected.
+  description: A SolarWinds Serv-U File Server panel was detected. This indicates a file transfer system is accessible. The IT team should verify if this public exposure is intended and ensure it is securely configured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -17,24 +17,24 @@ info:
   tags: solarwinds,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: header
-        regex:
-          - "Serv-U"
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: header
+    regex:
+    - "Serv-U"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: kval
-        part: header
-        kval:
-          - Server
+  extractors:
+  - type: kval
+    part: header
+    kval:
+    - Server
 # digest: 4a0a004730450220505d403b900ec98c2a91b236cf215333fb02c0368f618b65bf575d8bb8e275220221009c24bf9afa103119b2c66aaae7b82ac50c28cb034eb9b35167fac8b211ca2d0c:922c64590222798bb761d5b6d8e72950

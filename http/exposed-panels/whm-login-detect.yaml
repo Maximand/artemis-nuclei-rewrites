@@ -4,9 +4,9 @@ info:
   name: WHM Login Panel - Detect
   author: pussycat0x
   severity: info
-  description: WHM login panel was detected.
+  description: A WebHost Manager (WHM) login panel was found publicly accessible. This administrative interface could be targeted by unauthorized users. The IT team should review its exposure and ensure strong security controls are in place.
   reference:
-    - https://www.exploit-db.com/ghdb/7128
+  - https://www.exploit-db.com/ghdb/7128
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,17 +18,17 @@ info:
   tags: edb,whm,panel,login,cpanel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/"
+- method: GET
+  path:
+  - "{{BaseURL}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<title>WHM Login</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<title>WHM Login</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402203ea3e1b89d95557a1bde14060dee0a32cd01b4f3037d802d9ead324c511589f802203347a5538863717df097b90a3d8f17362b9903fc93c76afb859ccb504ff01787:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Neo4j Neodash Config - Exposure
   author: icarot
   severity: medium
-  description: |
-    Detects the file config.json from Neo4j Neodash web application, it contains information about DB connection with Neo4J.
+  description: |-
+    A Neo4j Neodash configuration file containing database connection details is exposed. This could allow unauthorized access to the database. The IT team should review and restrict access to this file.
   classification:
     cpe: cpe:2.3:a:neo4j:*:*:*:*:*:*:*:*:*
   metadata:
@@ -17,33 +17,33 @@ info:
   tags: config,exposure,neodash,neo4j,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/config.json"
+- method: GET
+  path:
+  - "{{BaseURL}}/config.json"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'standaloneHost'
-          - 'standalonePort'
-          - 'standaloneDatabase'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'standaloneHost'
+    - 'standalonePort'
+    - 'standaloneDatabase'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'application/json'
+  - type: word
+    part: header
+    words:
+    - 'application/json'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: json
-        name: config
-        part: body
-        json:
-          - '.standaloneDatabase,.standaloneUsername,.standalonePassword'
+  extractors:
+  - type: json
+    name: config
+    part: body
+    json:
+    - '.standaloneDatabase,.standaloneUsername,.standalonePassword'
 # digest: 4a0a0047304502200dcb8881074012a06548cb484f6c6e0a2261349191d1117eefe83c5876c4178c0221009ba92f37e5e341b80bf7e3a9a4033993b1948983eee85c44ed57f04dbf8f94d2:922c64590222798bb761d5b6d8e72950

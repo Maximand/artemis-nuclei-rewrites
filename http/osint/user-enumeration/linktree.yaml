@@ -4,7 +4,7 @@ info:
   name: Linktree User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Linktree user name information check was conducted.
+  description: A Linktree profile associated with a specific username was found. This public information could be used by attackers for targeted phishing or to guess credentials. The IT team should review if this exposure poses a risk and consider privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://linktr.ee/{{user}}"
+- method: GET
+  path:
+  - "https://linktr.ee/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Linktree"
+  - type: word
+    part: body
+    words:
+    - "| Linktree"
 # digest: 4b0a00483046022100adc9c9bfb2e00269d27fb9eaa6e3493ef880b82a2e63ec9c873a8eb4e5e1213f022100b6e881d0524d3edb3f801a2bc66e3ea92d49a9c07b606627936befe601a8209d:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: Ivanti(R) Cloud Services Appliance - Panel
   author: rxerium
   severity: info
-  description: |
-    An Ivanti Cloud Services Appliance panel was detected.
+  description: |-
+    An Ivanti Cloud Services Appliance (CSA) administrative panel is accessible. This panel manages critical Ivanti services and could be targeted by attackers if not properly secured. The IT team should review its exposure and ensure robust access controls.
   reference:
-    - https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/csa-h-help.htm
+  - https://help.ivanti.com/ld/help/en_US/LDMS/10.0/Windows/csa-h-help.htm
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: ivanti,csa,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Ivanti(R) Cloud Services Appliance</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Ivanti(R) Cloud Services Appliance</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204a7f026a9fecb327d5675fc952db909829a8cf3180f1056eae464788fbc2aa8102200dff77af65b517302478172704d14601376608ead0a1c7a76e5ad4d3b29a03b8:922c64590222798bb761d5b6d8e72950

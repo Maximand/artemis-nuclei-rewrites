@@ -4,7 +4,7 @@ info:
   name: Cornerstone OnDemand Panel - Detect
   author: righettod
   severity: info
-  description: Cornerstone OnDemand panel was detected.
+  description: A Cornerstone OnDemand panel was found publicly accessible. While not an immediate vulnerability, its exposure should be noted for asset inventory and to ensure it's secured appropriately. The IT team should review its intended accessibility.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,17 +13,17 @@ info:
   tags: panel,csod,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 5
-    matchers:
-      - type: word
-        words:
-          - "csod-custom"
-          - "csodcommon"
-        part: body
-        condition: or
+  host-redirects: true
+  max-redirects: 5
+  matchers:
+  - type: word
+    words:
+    - "csod-custom"
+    - "csodcommon"
+    part: body
+    condition: or
 # digest: 4a0a00473045022100d3ea878292f4d71afccd4c49f6c9eed9800ced1b50b9269cddebe3b5b8ee52c402200bdc5b221a613458f5eb320932f90e42391a781a99d755d187745d0eecd06ab3:922c64590222798bb761d5b6d8e72950

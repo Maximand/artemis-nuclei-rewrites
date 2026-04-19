@@ -4,7 +4,7 @@ info:
   name: SMF Installer
   author: DhiyaneshDk
   severity: high
-  description: SMF is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Simple Machines Forum (SMF) installation page is publicly accessible. This exposure could allow unauthorized setup or compromise of the forum, potentially leading to data loss. The IT team should secure or remove this page immediately.
   classification:
     cpe: cpe:2.3:a:simplemachines:simple_machine_forum:*:*:*:*:*:*:*:*
   metadata:
@@ -16,25 +16,25 @@ info:
   tags: misconfig,smf,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/install.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'SMF Installer'
-          - 'Progress'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'SMF Installer'
+    - 'Progress'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a00463044022064da4205cf81e540f0c9f4d86857a68ef0bb7e53f68bfab0b92f8e6d552df10702201aaf4a257e7dca736d5da78d13a7a2b79f6ce3afdb902191e67efe4bab39100c:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Engadget User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Engadget user name information check was conducted.
+  description: A username was found to be publicly associated with an Engadget account. This information could be used by attackers for social engineering or to guess credentials. The IT team should review public information linked to staff accounts on third-party platforms.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.engadget.com/about/editors/{{user}}/"
+- method: GET
+  path:
+  - "https://www.engadget.com/about/editors/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- Engadget</title>"
+  - type: word
+    part: body
+    words:
+    - "- Engadget</title>"
 # digest: 490a0046304402201685ab821e70bc64d8cffe62d169154231e9005409ccf5417896431f9ba8a0e6022050099de248a8c7dd982d10d4743ef75c140b6fbe067c1e04dfe9eb6f356c1f76:922c64590222798bb761d5b6d8e72950

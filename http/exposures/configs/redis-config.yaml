@@ -4,9 +4,9 @@ info:
   name: Redis Configuration File - Detect
   author: geeknik
   severity: medium
-  description: Redis configuration file was detected.
+  description: A Redis database configuration file was found to be accessible. This file often contains sensitive settings, which could allow unauthorized access to your data. Your IT team should review and restrict access to this file immediately.
   reference:
-    - https://redis.io/docs/manual/config/
+  - https://redis.io/docs/manual/config/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -21,26 +21,26 @@ info:
   tags: redis,exposure,config,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/redis.conf"
+- method: GET
+  path:
+  - "{{BaseURL}}/redis.conf"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "bind"
-          - "protected-mode"
-          - "port "
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "bind"
+    - "protected-mode"
+    - "port "
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "application/octet-stream"
+  - type: word
+    part: header
+    words:
+    - "application/octet-stream"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100b2ad2fd273fe5115ffb32a28f8f3fc0fee7d9a4f6bf455fa4042dc935593f5570221009b423c409f265d9df09c6aa370d0e995f505a658c472554d2f9087639dc36a60:922c64590222798bb761d5b6d8e72950

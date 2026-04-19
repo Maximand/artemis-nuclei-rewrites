@@ -4,7 +4,7 @@ info:
   name: Do Not Display Last User Name Disabled
   author: princechaddha
   severity: medium
-  description: Verifies if the system displays the last logged-in username, which may aid unauthorized access attempts.
+  description: The system is configured to display the last logged-in username. This information could help attackers guess accounts, increasing the risk of unauthorized access. The IT team should disable this setting.
   impact: |
     Displaying the last user name on the login screen can assist attackers in targeting accounts.
   remediation: |
@@ -14,20 +14,20 @@ info:
 self-contained: true
 
 code:
-  - pre-condition: |
-      IsWindows();
-    engine:
-      - powershell
-      - powershell.exe
-    args:
-      - -ExecutionPolicy
-      - Bypass
-    pattern: "*.ps1"
-    source: |
-      Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DontDisplayLastUserName'
+- pre-condition: |
+    IsWindows();
+  engine:
+  - powershell
+  - powershell.exe
+  args:
+  - -ExecutionPolicy
+  - Bypass
+  pattern: "*.ps1"
+  source: |
+    Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DontDisplayLastUserName'
 
-    matchers:
-      - type: word
-        words:
-          - "0"
+  matchers:
+  - type: word
+    words:
+    - "0"
 # digest: 4a0a0047304502203d4b16268980d52ea1eef5e0b031e08229d104330d98d9eacf2b577a4402ca7a02210098aeb19e8a84d84f6313df06f81d07d777f2ae9043cab3ca3cad6d499f1cab6d:922c64590222798bb761d5b6d8e72950

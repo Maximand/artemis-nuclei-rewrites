@@ -4,10 +4,10 @@ info:
   name: VMware Workspace ONE UEM Airwatch Self-Service Portal - Detect
   author: KoratSec
   severity: info
-  description: |
-    VMware Workspace ONE UEM Airwatch Self-Service Portal (SSP) login panel was detected.
+  description: |-
+    A VMware Workspace ONE UEM Self-Service Portal login page is publicly accessible. This portal manages mobile devices and applications, making it a potential target for unauthorized access. The IT team should review its exposure and ensure robust access controls are in place.
   reference:
-    - https://docs.vmware.com/en/VMware-Workspace-ONE-UEM/2209/UEM_ConsoleBasics/GUID-AWT-SELFSERVICEPORTALOVERVIEW.html
+  - https://docs.vmware.com/en/VMware-Workspace-ONE-UEM/2209/UEM_ConsoleBasics/GUID-AWT-SELFSERVICEPORTALOVERVIEW.html
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,22 +18,22 @@ info:
     vendor: vmware
     product: workspace_one_uem
     shodan-query:
-      - http.favicon.hash:"321909464"
-      - http.html:"Self-Service Portal"
+    - http.favicon.hash:"321909464"
+    - http.html:"Self-Service Portal"
     fofa-query: body="ssp loginscreen"
   tags: panel,workspaceone,vmware,airwatch,ssp,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/MyDevice/Login"
+- method: GET
+  path:
+  - "{{BaseURL}}/MyDevice/Login"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Self-Service Portal"
-          - "AirWatch"
-        condition: and
-        case-insensitive: true
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Self-Service Portal"
+    - "AirWatch"
+    condition: and
+    case-insensitive: true
 # digest: 490a0046304402201d63deb5f72baaaa3322e42c7017e5cf8f448f058a902aa51c954c3528b73ccf02207678dfebdb9ef095ffe57de7324d4a304fd1ace61cd67cb7d5c7e5167a0467e0:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Amazon ECS Sample App Default Page - Detect
   author: Splint3r7
   severity: info
-  description: |
-    Amazon ECS Sample App Default Page was detected.
+  description: |-
+    The default sample application page for Amazon ECS was found. Its presence can expose system details or suggest an incomplete configuration, which could create security vulnerabilities. The IT team should review and secure this page, or remove it if not needed.
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,14 +14,14 @@ info:
   tags: amazon,tech,default,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'contains(body, "<title>Amazon ECS Sample App")'
-          - 'status_code == 200'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'contains(body, "<title>Amazon ECS Sample App")'
+    - 'status_code == 200'
+    condition: and
 # digest: 4a0a00473045022100827c3cb8e0a09c3570facaffe641563871dde51d62922897819a45ea648f59fb02205f3f90d5e99d22a2cb3907719e28a94d1016f52fe625559a07170d23bd717ddc:922c64590222798bb761d5b6d8e72950

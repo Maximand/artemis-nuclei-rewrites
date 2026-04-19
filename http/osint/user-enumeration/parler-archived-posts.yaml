@@ -4,7 +4,7 @@ info:
   name: Parler archived posts User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Parler archived posts user name information check was conducted.
+  description: Publicly available archived posts from Parler contain user name information. This data could be used by attackers for social engineering or targeted phishing. The IT team should be aware of this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://archive.org/wayback/available?url=https://parler.com/profile/{{user}}/posts"
+- method: GET
+  path:
+  - "http://archive.org/wayback/available?url=https://parler.com/profile/{{user}}/posts"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "\"archived_snapshots\": {\"closest\""
+  - type: word
+    part: body
+    words:
+    - "\"archived_snapshots\": {\"closest\""
 # digest: 490a0046304402200dd49ec608b4c462c26e912a894501c7739e675c3090287a42eecd64c0f6ed240220147e25e7f6c943927de54f3e904fcd3af828351c4e3c8d2a2c878a685c61e87b:922c64590222798bb761d5b6d8e72950

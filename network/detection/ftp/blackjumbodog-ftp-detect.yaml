@@ -3,7 +3,7 @@ info:
   name: BlackJumboDog FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: BlackJumboDog FTP service was detected.
+  description: The BlackJumboDog FTP service was detected. This helps maintain an accurate inventory of your network services. Your IT team should verify if this service is authorized and appropriately secured.
   metadata:
     verified: true
     shodan-query: "FTP ( BlackJumboDog"
@@ -11,24 +11,24 @@ info:
   tags: network,ftp,blackjumbodog,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "FTP ( BlackJumboDog"
+  matchers:
+  - type: word
+    words:
+    - "FTP ( BlackJumboDog"
 
-    extractors:
-      - type: regex
-        group: 1
-        name: version
-        regex:
-          - "BlackJumboDog Version ([0-9.]+)"
+  extractors:
+  - type: regex
+    group: 1
+    name: version
+    regex:
+    - "BlackJumboDog Version ([0-9.]+)"
 # digest: 490a0046304402206a8db74aa0e3a5c4fa2279646163abd7839db41871e7fd0ea3d7afaa32af75040220733442c95420712d5e5805178dc6c0f387aa4008948fc2dc67419174c418f084:922c64590222798bb761d5b6d8e72950

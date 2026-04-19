@@ -4,9 +4,9 @@ info:
   name: Akamai CloudTest Panel
   author: emadshanab
   severity: info
-  description: An Akamai CloudTest panel was discovered.
+  description: An Akamai CloudTest management panel is accessible. If not properly secured, this could allow unauthorized access to system configurations or sensitive data. The IT team should review its purpose and access controls.
   reference:
-    - https://techdocs.akamai.com/cloudtest/docs
+  - https://techdocs.akamai.com/cloudtest/docs
   classification:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:akamai:cloudtest:*:*:*:*:*:*:*:*
@@ -17,19 +17,19 @@ info:
   tags: panel,akamai,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/concerto/Login?goto=Central"
+- method: GET
+  path:
+  - "{{BaseURL}}/concerto/Login?goto=Central"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Akamai Inc. All rights reserved"
-          - "Akamai CloudTest"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Akamai Inc. All rights reserved"
+    - "Akamai CloudTest"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210092ac0a854e51edd60b18f8cecca4cf3952029011e933134ad340fdd21f80cb1d022016ab1e9109a50434f67c17ae0e4877b7c379832d8412dea77c8daa513bb29deb:922c64590222798bb761d5b6d8e72950

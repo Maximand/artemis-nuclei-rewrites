@@ -5,45 +5,46 @@ info:
   author: ricardomaia
   severity: info
   reference:
-    - https://wordpress.org/plugins/wp-smushit/
+  - https://wordpress.org/plugins/wp-smushit/
   metadata:
     plugin_namespace: wp-smushit
     wpscan: https://wpscan.com/plugin/wp-smushit
   tags: tech,wordpress,wp-plugin,top-100,top-200,discovery
 
+  description: The 'Smush Image Optimization' WordPress plugin was detected. This information helps your IT team maintain an accurate software inventory. IT should ensure all installed plugins are documented and kept up-to-date.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/wp-smushit/readme.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/wp-smushit/readme.txt"
 
-    payloads:
-      last_version: helpers/wordpress/plugins/wp-smushit.txt
+  payloads:
+    last_version: helpers/wordpress/plugins/wp-smushit.txt
 
-    extractors:
-      - type: regex
-        part: body
-        internal: true
-        name: internal_detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  extractors:
+  - type: regex
+    part: body
+    internal: true
+    name: internal_detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-      - type: regex
-        part: body
-        name: detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    name: detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        name: "outdated_version"
-        dsl:
-          - compare_versions(internal_detected_version, concat("< ", last_version))
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    name: "outdated_version"
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
 
-      - type: regex
-        part: body
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 # digest: 4a0a00473045022100c760cc806acefd78ef6367bca906246b5ab524e21e72b7a75c71e71932c78b9b022003b99e40eca7053bcce57db7ffce3289c5f2fcfe8d4ef79d1fd020b9ac63a02d:922c64590222798bb761d5b6d8e72950

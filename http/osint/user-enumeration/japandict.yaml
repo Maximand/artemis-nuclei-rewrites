@@ -4,7 +4,7 @@ info:
   name: Japandict User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Japandict user name information check was conducted.
+  description: Usernames associated with the Japandict service are publicly visible. This information could be used by attackers for targeted phishing or to guess passwords. The IT team should review if these accounts are linked to organizational identities and assess potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://forum.japandict.com/u/{{user}}"
+- method: GET
+  path:
+  - "https://forum.japandict.com/u/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Mentions"
+  - type: word
+    part: body
+    words:
+    - "Mentions"
 # digest: 490a0046304402201f6f7eeb9e14f9de780725f2f8506d07a63d93ac0d184b2a446effdb4f81c21202201a458cf9136a812acd83e1842f70f7cd4eb89822b4484095f9dd32aab695f9bc:922c64590222798bb761d5b6d8e72950

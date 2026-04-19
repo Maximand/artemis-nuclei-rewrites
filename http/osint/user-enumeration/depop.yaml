@@ -4,7 +4,7 @@ info:
   name: Depop User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Depop user name information check was conducted.
+  description: This finding indicates that it's possible to confirm if a specific username exists on the Depop platform. This information could be used by attackers for targeted social engineering or phishing attempts against your staff. Your IT security team should be aware of this public information exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.depop.com/{{user}}/"
+- method: GET
+  path:
+  - "https://www.depop.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s Shop - Depop"
+  - type: word
+    part: body
+    words:
+    - "s Shop - Depop"
 # digest: 4b0a00483046022100f55e5f446ab8cbd05477ee242e8f77fe6f7f5027b53a4b6a4e453b066ea20531022100ee2beaddce328ded5bdd759446ea0a26c32f3a7f55dfc3877a1b87ed933f3feb:922c64590222798bb761d5b6d8e72950

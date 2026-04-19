@@ -4,7 +4,7 @@ info:
   name: Opencollective User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Opencollective user name information check was conducted.
+  description: User names linked to your organization are publicly discoverable on Opencollective. This information can aid attackers in reconnaissance or targeted phishing. The IT team should review and restrict public visibility of user profiles on Opencollective.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://opencollective.com/{{user}}"
+- method: GET
+  path:
+  - "https://opencollective.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- Open Collective"
+  - type: word
+    part: body
+    words:
+    - "- Open Collective"
 # digest: 4a0a00473045022100d5a2f7da1c4ccc374d9b69d7fcbf0aa60644b3d950f8c78e76d45cf402174cee02202bf5e262f6aa6215fa2f4b85a888c9c12a80f1cc051798298e3f2191c8efa1ab:922c64590222798bb761d5b6d8e72950

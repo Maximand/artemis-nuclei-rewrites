@@ -4,7 +4,7 @@ info:
   name: Acunetix Login Panel - Detect
   author: tess
   severity: info
-  description: Acunetix login panel was detected.
+  description: An Acunetix Web Vulnerability Scanner login panel has been detected. While not a direct vulnerability, its public exposure could reveal information about your security tools or present an unintended access point if not properly secured. The IT team should verify if this panel's public accessibility is intentional and ensure it is adequately protected.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,25 +18,25 @@ info:
   tags: panel,acunetix,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/#/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/#/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Acunetix</title>"
-          - "assets/images/invicti-acunetix-logo.svg"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Acunetix</title>"
+    - "assets/images/invicti-acunetix-logo.svg"
+    condition: or
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100e36ad9f0b618269982250410074a95a3a23d8ab838f25ad4f8bdbc64095704de02210091ea27c8162931c79b2f92982137fc3f5a21e5ffa8e89fda9768e5c65b2e1ac8:922c64590222798bb761d5b6d8e72950

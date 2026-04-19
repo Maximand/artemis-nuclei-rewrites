@@ -4,14 +4,14 @@ info:
   name: Pub/Sub Topics Not Encrypted with Customer-Managed Encryption Keys
   author: princechaddha
   severity: high
-  description: |
-    Ensure that your Google Cloud Pub/Sub topics are encrypted using Customer-Managed Encryption Keys (CMEKs) to have full control over the data encryption and decryption process. Customer-Managed Encryption Keys (CMEKs) allow you to create and manage your own encryption keys with Cloud Key Management Service (Cloud KMS).
+  description: |-
+    Google Cloud Pub/Sub topics are not using Customer-Managed Encryption Keys (CMEK). This reduces control over data encryption, potentially exposing sensitive information. The IT team should enable CMEK for these topics to enhance data security.
   impact: |
     Not using CMEKs for Pub/Sub topics can result in less control over data encryption and potential exposure to unauthorized access.
   remediation: |
     Configure your Pub/Sub topics to use Customer-Managed Encryption Keys (CMEKs) by specifying a Cloud KMS key during the topic creation or update process.
   reference:
-    - https://cloud.google.com/pubsub/docs/encryption
+  - https://cloud.google.com/pubsub/docs/encryption
   tags: cloud,devops,gcp,gcloud,google-cloud-pubsub,gcp-cloud-config
 
 flow: |
@@ -28,45 +28,45 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud projects list --format="json(projectId)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud projects list --format="json(projectId)"
 
-    extractors:
-      - type: json
-        name: projectIds
-        internal: true
-        json:
-          - '.[].projectId'
+  extractors:
+  - type: json
+    name: projectIds
+    internal: true
+    json:
+    - '.[].projectId'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud pubsub topics list --project $projectId --format="json(name)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud pubsub topics list --project $projectId --format="json(name)"
 
-    extractors:
-      - type: json
-        name: topics
-        internal: true
-        json:
-          - '.[].name'
+  extractors:
+  - type: json
+    name: topics
+    internal: true
+    json:
+    - '.[].name'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      gcloud pubsub topics describe $pubsubTopic --format="json(kmsKeyName)"
+- engine:
+  - sh
+  - bash
+  source: |
+    gcloud pubsub topics describe $pubsubTopic --format="json(kmsKeyName)"
 
-    matchers:
-      - type: word
-        words:
-          - 'null'
+  matchers:
+  - type: word
+    words:
+    - 'null'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"Pub/Sub Topic " + pubsubTopic + " in project " + projectId + " is not encrypted with Customer-Managed Encryption Key (CMEK)"'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"Pub/Sub Topic " + pubsubTopic + " in project " + projectId + " is not encrypted with Customer-Managed Encryption Key (CMEK)"'
 # digest: 4b0a00483046022100f2496beaf38e13932578c6da9f3f3374d0276e060879452a8b3c3a8ca2ef7821022100de6502bce0556b10d1d677c2aec29432b4793b79853ad0dd18ac4c682f7dc9c9:922c64590222798bb761d5b6d8e72950

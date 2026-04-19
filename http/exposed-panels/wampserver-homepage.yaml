@@ -4,7 +4,7 @@ info:
   name: WampServer Panel - Detect
   author: DhiyaneshDk
   severity: info
-  description: WampServer panel was detected.
+  description: A WampServer development panel was found to be accessible. While informational, exposed development environments can sometimes contain sensitive data or misconfigurations. The IT team should review this access to ensure it is intended and properly secured.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,18 +18,18 @@ info:
   tags: panel,wampserver,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>WAMPSERVER Homepage</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>WAMPSERVER Homepage</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100bd7d0abef803731f6143ddf449671d000e476639d1efc2a3824552a15bf1afd20220677c32a06fd56b573540806ec46708e0858d92da40b099abcc5530a8c4f86d3c:922c64590222798bb761d5b6d8e72950

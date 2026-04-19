@@ -4,10 +4,10 @@ info:
   name: ZTE Panel - Detect
   author: its0x08,idealphase
   severity: info
-  description: |
-    ZTE panel was detected. ZTE Corporation is a global leader in telecommunications and information technology. Founded in 1985 and listed on both the Hong Kong and Shenzhen Stock Exchanges, the company has been committed to providing innovative technologies and integrated solutions for global operators, government and enterprise, and consumers from over 160 countries across the globe. ZTE Corporation is a global leader in telecommunications and information technology. Founded in 1985 and listed on both the Hong Kong and Shenzhen Stock Exchanges, the company has been committed to providing innovative technologies and integrated solutions for global operators, government and enterprise, and consumers from over 160 countries across the globe.
+  description: |-
+    A ZTE device panel was detected and is accessible. This reveals information about your network infrastructure, which could be used by attackers. Your IT team should review all publicly accessible devices to ensure they are secured and necessary.
   reference:
-    - https://www.zte.com.cn/global/
+  - https://www.zte.com.cn/global/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -21,27 +21,27 @@ info:
   tags: panel,zte,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "ZTE Corporation. All rights reserved. </div>"
-          - '<form name="fLogin" id="fLogin" method="post"  onsubmit="return false;" action="">'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "ZTE Corporation. All rights reserved. </div>"
+    - '<form name="fLogin" id="fLogin" method="post"  onsubmit="return false;" action="">'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "Mini web server 1.0 ZTE corp 2005."
+  - type: word
+    part: header
+    words:
+    - "Mini web server 1.0 ZTE corp 2005."
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<div class="type"><font id="">(.+)<\/font><\/div>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<div class="type"><font id="">(.+)<\/font><\/div>'
 # digest: 4a0a00473045022100917418e575ff9e0c04b0f2ff5ab6dae2aa8e355374361cc35fdbd0abe617538f02204f3bc5f10fa205dbb29c4a216f6644ca80ef650dcba8500a5ca20849cbcc4df9:922c64590222798bb761d5b6d8e72950

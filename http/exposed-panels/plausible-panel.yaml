@@ -4,11 +4,11 @@ info:
   name: Plausible Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    Plausible is intuitive, lightweight and open source web analytics.
+  description: |-
+    A Plausible web analytics panel was identified. This indicates the organization is using Plausible for website data collection. The IT team should review its purpose and confirm that access is appropriately restricted.
   reference:
-    - https://plausible.io/
-    - https://github.com/plausible/analytics
+  - https://plausible.io/
+  - https://github.com/plausible/analytics
   metadata:
     verified: true
     max-request: 1
@@ -16,19 +16,19 @@ info:
   tags: panel,plausible,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Login'
-          - 'Plausible · Web analytics'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'Login'
+    - 'Plausible · Web analytics'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502201fb7814be46f087b552217f59adf6c74ded458337e8977bc7bf59d59d2a66f26022100a1e468a18782d90717c3a5c47479885c6dd5e22048d7b52e2708a3e4c97aa722:922c64590222798bb761d5b6d8e72950

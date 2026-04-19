@@ -4,10 +4,10 @@ info:
   name: NPM Debug Log Disclosure
   author: Hardik-Solanki
   severity: low
-  description: NPM Debug log file exposed.
+  description: An NPM debug log file is publicly exposed. This could reveal sensitive system details, increasing risk. The IT team should review and restrict access to prevent information disclosure.
   reference:
-    - https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt
-    - https://docs.npmjs.com/generating-and-locating-npm-debug.log-files
+  - https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt
+  - https://docs.npmjs.com/generating-and-locating-npm-debug.log-files
   classification:
     cpe: cpe:2.3:a:npmjs:npm:*:*:*:*:*:*:*:*
   metadata:
@@ -19,23 +19,23 @@ info:
   tags: exposure,npm,logs,debug,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/npm-debug.log"
-      - "{{BaseURL}}/assets/npm-debug.log"
+- method: GET
+  path:
+  - "{{BaseURL}}/npm-debug.log"
+  - "{{BaseURL}}/assets/npm-debug.log"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'verbose cli'
-          - 'verbose stack'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'verbose cli'
+    - 'verbose stack'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207e6686c4e3c5bd891749eb7f1d6747fa5f71bb7df6382c7b33a75c5cea67afab0221008c02c4dec9c7bce699ffe3642487cba04354883fb38836f97f857d85a42c8e2d:922c64590222798bb761d5b6d8e72950

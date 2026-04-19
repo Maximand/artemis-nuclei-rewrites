@@ -4,7 +4,7 @@ info:
   name: Vimeo User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Vimeo user name information check was conducted.
+  description: A public Vimeo user profile linked to your organization was identified. This public information contributes to your digital footprint and could be used for reconnaissance. The IT or communications team should review the profile's content and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://vimeo.com/{{user}}"
+- method: GET
+  path:
+  - "https://vimeo.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "is a member of Vimeo, the"
+  - type: word
+    part: body
+    words:
+    - "is a member of Vimeo, the"
 # digest: 490a004630440220714f28a7af59b973bb357bd1da87664bac1042e4ca15a98978236c7eb4503f7c022073d84e703e689b80fd01c012d8ca5d9441b1abba3502500201fe8d8617284097:922c64590222798bb761d5b6d8e72950

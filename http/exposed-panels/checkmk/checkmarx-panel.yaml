@@ -4,10 +4,10 @@ info:
   name: Checkmarx Login Panel - Detect
   author: joanbonon,righettod
   severity: info
-  description: |
-    Checkmarx login panel was detected.
+  description: |-
+    A Checkmarx login panel was detected. This system typically manages sensitive application security findings. The IT Security team should verify its intended exposure and ensure appropriate access controls are in place to protect sensitive data.
   reference:
-    - https://docs.checkmarx.com/en/34965-44074-checkmarx-sast.html
+  - https://docs.checkmarx.com/en/34965-44074-checkmarx-sast.html
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,24 +18,24 @@ info:
   tags: panel,checkmarx,detect,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/cxrestapi/help/system/version"
-      - "{{BaseURL}}/cxwebclient/Login.aspx"
-      - "{{BaseURL}}/cxrestapi/auth/identity/.well-known/openid-configuration"
+- method: GET
+  path:
+  - "{{BaseURL}}/cxrestapi/help/system/version"
+  - "{{BaseURL}}/cxwebclient/Login.aspx"
+  - "{{BaseURL}}/cxrestapi/auth/identity/.well-known/openid-configuration"
 
-    stop-at-first-match: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(to_lower(body), "cxsastmanageruri", "cxauthorityconfigurations", "/cxwebclient/webapp/", "sast_api", "sast_rest_api" , "sast-permissions", "hotfix")'
-        condition: and
+  stop-at-first-match: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(to_lower(body), "cxsastmanageruri", "cxauthorityconfigurations", "/cxwebclient/webapp/", "sast_api", "sast_rest_api" , "sast-permissions", "hotfix")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?i)"version":\s*"([0-9.]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?i)"version":\s*"([0-9.]+)"'
 # digest: 490a004630440220040429bc0ecc85b68f759948347a179090fd2eb8fbf0bac84e6a1f18bbca4c2102205e9e906ddea6f170ac8f758fd725ee6b48c2ea1bf24554e0d4fb5c28deaa18a5:922c64590222798bb761d5b6d8e72950

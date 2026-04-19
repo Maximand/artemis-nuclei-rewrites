@@ -3,14 +3,14 @@ info:
   name: Customer-Managed Key Not Tagged in Azure App Tier
   author: princechaddha
   severity: high
-  description: |
-    Ensure that a Customer-Managed Key (CMK), also known as Bring Your Own Key (BYOK), is created and configured for your Microsoft Azure application tier to meet cloud security and compliance requirements. The conformity rule assumes all Azure cloud resources in your app tier are tagged with <app_tier_tag>:<app_tier_tag_value>. The tag set for your Azure application tier must be pre-configured in the Cloud Conformity console.
+  description: |-
+    A Customer-Managed Key (CMK) in your Azure environment is not properly tagged. This hinders tracking and management of critical encryption assets, potentially affecting compliance. Your IT team should review and apply the necessary tags.
   impact: |
     Not using properly tagged CMKs may lead to non-compliance with security standards and make cloud resources difficult to manage and audit.
   remediation: |
     Ensure all Customer-Managed Keys used in the application tier are properly tagged according to organizational policies. Update the key's metadata through the Azure portal or Azure CLI.
   reference:
-    - https://docs.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+  - https://docs.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
   tags: cloud,devops,azure,microsoft,keyvault,azure-cloud-config
 
 flow: |
@@ -26,45 +26,45 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      az keyvault list --query '[*].name' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    az keyvault list --query '[*].name' --output json
 
-    extractors:
-      - type: json
-        name: vaultNames
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: vaultNames
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az keyvault key list --vault-name $vaultName --query '[?(attributes.enabled==`true`)].kid' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    az keyvault key list --vault-name $vaultName --query '[?(attributes.enabled==`true`)].kid' --output json
 
-    extractors:
-      - type: json
-        name: keyIds
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: keyIds
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az keyvault key show --id $keyId --query 'tags' --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    az keyvault key show --id $keyId --query 'tags' --output json
 
-    matchers:
-      - type: word
-        words:
-          - '{}'
+  matchers:
+  - type: word
+    words:
+    - '{}'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'vaultName + " CMK " + keyId + " is not properly tagged as part of the app-tier resource"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'vaultName + " CMK " + keyId + " is not properly tagged as part of the app-tier resource"'
 # digest: 490a004630440220569cd95798e47c183ab44f75a846703ea0c3e9a6f9295809da50faa4bf400302022061aa5ba50dfd36eb233af955be3f2eb315207a2094c03cb7dac560acfd1a8c6b:922c64590222798bb761d5b6d8e72950

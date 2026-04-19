@@ -4,10 +4,10 @@ info:
   name: iSAMS Panel - Detect
   author: righettod
   severity: info
-  description: |
-    iSAMS was detected.
+  description: |-
+    An iSAMS administrative panel was identified. This helps your organization maintain an accurate inventory of its internet-facing systems. The IT team should confirm this panel's intended exposure and ensure it is properly secured.
   reference:
-    - https://www.isams.com/platform/the-platform
+  - https://www.isams.com/platform/the-platform
   classification:
     cpe: cpe:2.3:a:iris:isams:*:*:*:*:*:*:*:*
   metadata:
@@ -19,30 +19,30 @@ info:
   tags: panel,isams,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/auth'
+- method: GET
+  path:
+  - '{{BaseURL}}/auth'
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'iSAMS Ltd'
-          - 'iSAMS Authentication Server'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'iSAMS Ltd'
+    - 'iSAMS Authentication Server'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Version&nbsp;([0-9\.]+)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Version&nbsp;([0-9\.]+)'
 # digest: 4a0a0047304502210093fe9c5b2feba1b58fd973d8de99388e2f8faa136cdaeebcccb7f94b6daa431802207482a33a88bb0359b9a1e47dbb9e7364afa4348d16d90e3db97c62c19e05c45d:922c64590222798bb761d5b6d8e72950

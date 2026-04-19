@@ -10,23 +10,24 @@ info:
     shodan-query: ssl:"ou=fortiauthenticator"
   tags: ssl,tls,fortinet,fortiauthenticator,discovery
 
+  description: This system is identified as a Fortinet FortiAuthenticator based on its SSL/TLS certificate. This discovery helps the IT team maintain an accurate inventory of network devices and ensure all assets are properly managed and secured.
 ssl:
-  - address: "{{Host}}:{{Port}}"
+- address: "{{Host}}:{{Port}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: subject_dn
-        words:
-          - "O=Fortinet, L=Sunnyvale, ST=California, C=US, emailAddress=support@fortinet.com"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: subject_dn
+    words:
+    - "O=Fortinet, L=Sunnyvale, ST=California, C=US, emailAddress=support@fortinet.com"
 
-      - type: word
-        part: subject_dn
-        words:
-          - "OU=FortiAuthenticator"
+  - type: word
+    part: subject_dn
+    words:
+    - "OU=FortiAuthenticator"
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'subject_cn'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'subject_cn'
 # digest: 490a00463044022007ab08ecf76d62d24948661350094792a055ef50978e655421e96e6ba86ecdb80220509aecb34236bb9135e3cda851d714eaa078a2f97749882e4b02f5c07c208737:922c64590222798bb761d5b6d8e72950

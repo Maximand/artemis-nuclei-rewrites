@@ -4,7 +4,7 @@ info:
   name: Poweredbygay.social (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Poweredbygay.social (Mastodon Instance) user name information check was conducted.
+  description: Usernames on the `poweredbygay.social` Mastodon instance are publicly visible. This allows external parties to identify individuals, which could be used for social engineering or targeted attacks. Users should understand their public profile visibility, and the IT team should be aware of this potential information exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://poweredbygay.social/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://poweredbygay.social/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 490a0046304402204bdba79fc6fba09f12bca5191c8f64eb2e9b7439323b5ab016394603c0d074e20220023a333d1d8246c21169966201ae13794315b9dfe2ae86b258e0a9a34ace311c:922c64590222798bb761d5b6d8e72950

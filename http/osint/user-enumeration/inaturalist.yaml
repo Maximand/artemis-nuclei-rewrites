@@ -4,7 +4,7 @@ info:
   name: Inaturalist User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Inaturalist user name information check was conducted.
+  description: A specific username was found to be publicly discoverable on the iNaturalist platform. This public information can be used by attackers for social engineering or targeted phishing campaigns. Individuals should review their public online profiles and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://inaturalist.nz/people/{{user}}"
+- method: GET
+  path:
+  - "https://inaturalist.nz/people/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s Profile"
+  - type: word
+    part: body
+    words:
+    - "s Profile"
 # digest: 490a0046304402205983d8e949acdcf29d0a8d7ff7e63fe1120febd11c2a7717c0187c89da2fde1602200dd179d8d60ef8fc4df6951eb4739f43d3493295de27700ad4be657b3b03f441:922c64590222798bb761d5b6d8e72950

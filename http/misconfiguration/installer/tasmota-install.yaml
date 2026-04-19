@@ -4,7 +4,7 @@ info:
   name: Tasmota Installer Exposure
   author: ritikchaddha
   severity: high
-  description: Tasmota is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Tasmota device's installer page is publicly accessible. This exposure could allow unauthorized individuals to configure or reset the device, posing a security risk. The IT team should secure or remove this page.
   classification:
     cpe: cpe:2.3:o:tasmota_project:tasmota:*:*:*:*:*:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: misconfig,tasmota,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/install/"
+- method: GET
+  path:
+  - "{{BaseURL}}/install/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Install Tasmota"
-          - "Tasmota Installer"
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Install Tasmota"
+    - "Tasmota Installer"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502201ac26403ad8d68bc051e8adc425fb1431042ca76c5ae114f4316a054edadb068022100ed5fcf2ebb7d1c20026f878077b21119527cd1ea96baa45cf7e587464a2da997:922c64590222798bb761d5b6d8e72950

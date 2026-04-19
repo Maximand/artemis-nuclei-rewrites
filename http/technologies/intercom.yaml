@@ -5,20 +5,21 @@ info:
   author: tess
   severity: info
   reference:
-    - https://www.intercom.com
+  - https://www.intercom.com
   metadata:
     max-request: 1
   tags: intercom,tech,discovery
 
+  description: The Intercom chat widget was detected on the website. This indicates the use of a third-party customer support service. The IT team should ensure this service is documented and its data handling practices align with organizational policies.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 3
-    matchers:
-      - type: word
-        words:
-          - 'intercom'
+  host-redirects: true
+  max-redirects: 3
+  matchers:
+  - type: word
+    words:
+    - 'intercom'
 # digest: 4a0a0047304502205156e98fbdaa07f9e72315eab0d624740c46bd88ec443d20b879785571caea0c022100821b8b5622ea50750a009d06438cf8d5118912f92030b48ff024181a0d429aae:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: ActionTec Modem Advanced Setup Login Panel
   author: dhiyaneshDK
   severity: info
-  description: An ActionTec Modem Advanced Setup login panel was detected.
+  description: An administrative login page for an ActionTec modem's advanced setup was detected. Unauthorized access could allow network configuration changes or disruption. The IT team should review its accessibility and restrict access.
   reference:
-    - https://www.exploit-db.com/ghdb/6819
-    - https://www.actiontec.com/dsl/
+  - https://www.exploit-db.com/ghdb/6819
+  - https://www.actiontec.com/dsl/
   classification:
     cwe-id: CWE-200
   metadata:
@@ -15,17 +15,17 @@ info:
   tags: panel,setup,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/cgi-bin/webcm?getpage=../html/login.html'
+- method: GET
+  path:
+  - '{{BaseURL}}/cgi-bin/webcm?getpage=../html/login.html'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Advanced Setup - Security - Admin User Name &amp; Password</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Advanced Setup - Security - Admin User Name &amp; Password</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220767bab5c3e56ce5be6ee59f734faa16b08631541bca3093e9a4a14426523bf1b0220548cffcfe1f00d0b1511946e2eea4f35940b48c82ae863fa61c182d5d7582f31:922c64590222798bb761d5b6d8e72950

@@ -13,26 +13,27 @@ info:
     shodan-query: http.title:"Centreon"
   tags: tech,chevereto,discovery
 
+  description: The Chevereto image hosting application was detected. Identifying all software is crucial for maintaining an accurate inventory and managing security risks. The IT team should verify its authorized use and ensure it is properly secured and updated.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        part: body
-        regex:
-          - 'content="Chevereto(.*)">'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    part: body
+    regex:
+    - 'content="Chevereto(.*)">'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<meta name="generator" content="(.*)">'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<meta name="generator" content="(.*)">'
 # digest: 4b0a00483046022100ac46aec350db1b9eb7cb332f41f96427151f6b64128849034f29d5522227a6050221009d287be7f67fce53343cd44de411a6b111b18d35d687135a5e3ba448a10f3fbb:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: NodeBB Web Installer
   author: DhiyaneshDk
   severity: high
-  description: NodeBB Web is susceptible to the Installation page exposure due to misconfiguration.
+  description: The NodeBB installation page is publicly accessible. This misconfiguration could allow unauthorized setup or compromise of the application. The IT team should secure this page immediately.
   classification:
     cpe: cpe:2.3:a:nodebb:nodebb:*:*:*:*:*:*:*:*
   metadata:
@@ -16,25 +16,25 @@ info:
   tags: misconfig,nodebb,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'NodeBB Web Installer'
-          - 'Create an Administrator account'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'NodeBB Web Installer'
+    - 'Create an Administrator account'
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022065bbdbf4e3e1df22292ea0485fbb1c3a2f52ef76127795de6671e0e5c2b96cde022100acd44b9f3e55bb831d85c7ce29d2754b80170aedd37aca84e4358a4528ca3a90:922c64590222798bb761d5b6d8e72950

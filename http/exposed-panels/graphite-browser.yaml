@@ -4,9 +4,9 @@ info:
   name: Graphite Browser Login Panel - Detect
   author: 0x_Akoko
   severity: info
-  description: Graphite Browser login panel was detected.
+  description: A Graphite Browser login panel was detected, meaning this system component is accessible. This exposure could attract unauthorized access attempts. The IT team should review its accessibility and ensure robust security controls are in place.
   reference:
-    - https://graphiteapp.org/
+  - https://graphiteapp.org/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,18 +19,18 @@ info:
   tags: graphite,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/"
+- method: GET
+  path:
+  - "{{BaseURL}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Graphite Browser</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Graphite Browser</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100c1ae29d74fc65b8d071d00fc931656c5c0aed715908dac0c2e2f5df2fc3d592d02201d80e5004cc106ff643ceed273fac62ef1cd122eceb3ae6988272eb8a7846484:922c64590222798bb761d5b6d8e72950

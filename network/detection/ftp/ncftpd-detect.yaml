@@ -3,7 +3,7 @@ info:
   name: NcFTPd Service - Detect
   author: pussycat0x
   severity: info
-  description: NcFTPd FTP service was detected.
+  description: An NcFTPd FTP service was found running. FTP often transfers data without encryption, which could expose sensitive information. The IT team should verify if this service is needed and ensure secure alternatives (like SFTP/FTPS) are used for sensitive data.
   metadata:
     verified: true
     shodan-query: "NcFTPd Server"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,ncftpd,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "NcFTPd Server"
+  matchers:
+  - type: word
+    words:
+    - "NcFTPd Server"
 # digest: 4a0a0047304502206fab7ef8f60e7915aff4a177ac8e2b5f59b0e9738d0e73c5869dd4080f821b830221009a402842ff01c04eaa4349f77cfb4cbfb513867f61a691eca50bb9ab0140f4b6:922c64590222798bb761d5b6d8e72950

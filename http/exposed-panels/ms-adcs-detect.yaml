@@ -4,7 +4,7 @@ info:
   name: Microsoft Active Directory Certificate Services Panel - Detect
   author: divya_mudgal
   severity: info
-  description: Microsoft Active Directory Certificate Services panel was detected.
+  description: A Microsoft Active Directory Certificate Services (AD CS) panel was identified. This service is vital for managing digital certificates. The IT team should confirm its exposure is intentional and that robust security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,24 +13,24 @@ info:
   tags: microsoft,ad,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 302
-          - 301
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 302
+    - 301
+    condition: or
 
-      - type: dsl
-        dsl:
-          - "contains(tolower(header), '/certsrv')"
+  - type: dsl
+    dsl:
+    - "contains(tolower(header), '/certsrv')"
 
-    extractors:
-      - type: kval
-        kval:
-          - location
+  extractors:
+  - type: kval
+    kval:
+    - location
 # digest: 490a0046304402204d357dcfb8679d41cee606aa40598c085637395ef5c884f0839615f2e3b1331402207555c837e56c630d752261664d6ec272c1eb7b17512f76fa4ced702c08773787:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: PHPCI Configuration Exposure "phpci.yml" Exposure
   author: DhiyaneshDk
   severity: info
-  description: |
-    PHPCI Configuration "phpci.yml" File was exposed.
+  description: |-
+    A PHPCI configuration file (`phpci.yml`) is publicly exposed. This could reveal sensitive system details, increasing risk of unauthorized access. The IT team should review and restrict access to this file.
   reference:
-    - https://github.com/dancryer/PHPCI/blob/master/.phpci.yml
+  - https://github.com/dancryer/PHPCI/blob/master/.phpci.yml
   metadata:
     verified: true
     max-request: 1
@@ -15,32 +15,32 @@ info:
   tags: phpci,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/phpci.yml"
-      - "{{BaseURL}}/ci/phpci.yml"
+- method: GET
+  path:
+  - "{{BaseURL}}/phpci.yml"
+  - "{{BaseURL}}/ci/phpci.yml"
 
-    stop-at-first-match: true
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'build_settings:'
-          - 'setup:'
-          - 'php_unit:'
-        condition: and
+  stop-at-first-match: true
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'build_settings:'
+    - 'setup:'
+    - 'php_unit:'
+    condition: and
 
-      - type: word
-        part: content_type
-        words:
-          - 'application/octet-stream'
-          - "application/x-yaml"
-          - "text/yaml"
-          - "text/plain"
-        condition: or
+  - type: word
+    part: content_type
+    words:
+    - 'application/octet-stream'
+    - "application/x-yaml"
+    - "text/yaml"
+    - "text/plain"
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100a3a11da8e5b4efea4b9df458b6fb02b9f1a434102e2144b518693b242ed34869022044eb3777907cd2cfd6059c27c2678387ca9c95345b7dd6e7f4f54cebbf473dd5:922c64590222798bb761d5b6d8e72950

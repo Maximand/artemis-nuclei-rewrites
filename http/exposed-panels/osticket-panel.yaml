@@ -4,7 +4,7 @@ info:
   name: osTicket Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: osTicket login panel was detected.
+  description: An osTicket login panel was found. This means your IT support system is accessible online, which could be a target for attackers. Your IT team should review its security configuration.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -15,39 +15,39 @@ info:
     vendor: osticket
     product: osticket
     shodan-query:
-      - http.html:"powered by osTicket"
-      - http.title:"osticket"
-      - http.html:"powered by osticket"
-      - http.title:"osticket installer"
+    - http.html:"powered by osTicket"
+    - http.title:"osticket"
+    - http.html:"powered by osticket"
+    - http.title:"osticket installer"
     fofa-query:
-      - body="powered by osticket"
-      - title="osticket"
-      - title="osticket installer"
+    - body="powered by osticket"
+    - title="osticket"
+    - title="osticket installer"
     google-query:
-      - intitle:"osticket"
-      - intitle:"osticket installer"
+    - intitle:"osticket"
+    - intitle:"osticket installer"
   tags: panel,osticket,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-      - "{{BaseURL}}/login.php"
+- method: GET
+  path:
+  - "{{BaseURL}}"
+  - "{{BaseURL}}/login.php"
 
-    stop-at-first-match: true
-    host-redirects: true
-    max-redirects: 2
+  stop-at-first-match: true
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'powered by osTicket'
-          - 'content="osTicket'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'powered by osTicket'
+    - 'content="osTicket'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100c5d074de267d8806752b88b909f289e72d0351fbf78a504b73dbab9039018dd9022100d2c8738cf45f5e9b8c4a65b2316b26be28dee6f771e811f1da5f170ea476fca4:922c64590222798bb761d5b6d8e72950

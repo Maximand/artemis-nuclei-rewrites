@@ -14,20 +14,21 @@ info:
     shodan-query: html:"pipeline.yaml"
   tags: devops,exposure,cicd,files,vuln
 
+  description: Sensitive pipeline configuration files are exposed. This could reveal internal system details, credentials, or how software is built, increasing the risk of unauthorized access or system compromise. The IT or DevOps team should review and restrict access to these files immediately.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/pipeline.yaml"
+- method: GET
+  path:
+  - "{{BaseURL}}/pipeline.yaml"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'system:'
-          - 'project_name:'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'system:'
+    - 'project_name:'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100bd5e3239f496e5bfcbbba803e8f870b67a53cae594fbcfabcc099d29f638f32402201b7cf704a7437ddcb7eb78684f1ad6adf2755ac3d351763a7573529d4fef7e02:922c64590222798bb761d5b6d8e72950

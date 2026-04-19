@@ -4,7 +4,7 @@ info:
   name: Soup User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Soup user name information check was conducted.
+  description: Usernames associated with the 'Soup' platform are publicly discoverable. This information could be used by attackers for targeted phishing or credential stuffing attempts. The IT team should review 'Soup' platform settings to limit public exposure of user data.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.soup.io/author/{{user}}"
+- method: GET
+  path:
+  - "https://www.soup.io/author/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Author at Soup.io"
+  - type: word
+    part: body
+    words:
+    - "Author at Soup.io"
 # digest: 4a0a0047304502202679668cfc36b6b9b1a4be244569976c0342cad1c2ceaf7fe4257aff8619e1650221009b3a7ffac90d231a9cf457ee3e488a8497b6fdf5d846d82eb105fa65a32316ec:922c64590222798bb761d5b6d8e72950

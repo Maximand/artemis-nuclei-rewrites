@@ -4,7 +4,7 @@ info:
   name: Wordnik User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Wordnik user name information check was conducted.
+  description: A user account linked to your organization was found on the Wordnik platform. This public information could be used by attackers for targeted phishing or social engineering. The IT team should be aware of this data exposure and consider advising staff on online privacy.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.wordnik.com/users/{{user}}"
+- method: GET
+  path:
+  - "https://www.wordnik.com/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Welcome,"
+  - type: word
+    part: body
+    words:
+    - "Welcome,"
 # digest: 4a0a0047304502206a04b30f3a2d0cbd2b980fdb00442cc1bb88b94956fb4ad6fcc4f104044927af02210081326ad3cc157ed8dbe4c919ae6b3692d3f736648020ba363376b68c8698eaed:922c64590222798bb761d5b6d8e72950

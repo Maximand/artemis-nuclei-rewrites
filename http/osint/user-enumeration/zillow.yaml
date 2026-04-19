@@ -4,7 +4,7 @@ info:
   name: Zillow User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Zillow user name information check was conducted.
+  description: A Zillow account username was found to be publicly discoverable. This information could be used for targeted phishing or social engineering. The IT team should be aware of public information exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.zillow.com/profile/{{user}}/"
+- method: GET
+  path:
+  - "https://www.zillow.com/profile/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- Real Estate Agent"
+  - type: word
+    part: body
+    words:
+    - "- Real Estate Agent"
 # digest: 4b0a00483046022100fe5ec7dbd2dbe4ad0bdf476a08f2bc37c7ec7602d8a31bb39154ceaf915dd7b6022100d6e2b5e138c86dcca71831eb2f33ac12ac1a38c257270b9586396145db8dd3bc:922c64590222798bb761d5b6d8e72950

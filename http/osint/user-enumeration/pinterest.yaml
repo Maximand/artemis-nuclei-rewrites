@@ -4,7 +4,7 @@ info:
   name: Pinterest User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Pinterest user name information check was conducted.
+  description: This check confirms if a specific username is registered on Pinterest. This information could be used by attackers for social engineering or reconnaissance. Individuals should review their public social media presence, and the IT team should assess the risk of public employee information.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.pinterest.com/{{user}}/"
+- method: GET
+  path:
+  - "https://www.pinterest.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - " - Profile | Pinterest"
+  - type: word
+    part: body
+    words:
+    - " - Profile | Pinterest"
 # digest: 4a0a00473045022100c42da6852621bff7549aa2b7f9b520412618b5323992cd57913474cb760ded6702202f06c03bcb700ae0731a7f8686a6af63c5a77ff248810f085a321cb49500eae4:922c64590222798bb761d5b6d8e72950

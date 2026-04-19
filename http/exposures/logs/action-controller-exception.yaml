@@ -9,19 +9,20 @@ info:
     fofa-query: 'title="Action Controller: Exception caught"'
   tags: error,debug,log,vuln
 
+  description: An 'Action Controller Exception' page is accessible, exposing detailed error messages. This can reveal sensitive system information, which attackers could use to find vulnerabilities. The IT team should configure the application to suppress these details in production environments.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Action Controller: Exception caught'
-          - 'config.hosts'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Action Controller: Exception caught'
+    - 'config.hosts'
+    condition: and
 # digest: 4a0a00473045022100b3da9c62c4eff540812e754d80959dffe4af86ee360e29757ba02ba75afb12fd02203be9a233e0750919a5b4ec5c22b28636b386e6d44af1c3c7aaad8690f647507f:922c64590222798bb761d5b6d8e72950

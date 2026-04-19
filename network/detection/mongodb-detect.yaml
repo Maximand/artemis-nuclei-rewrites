@@ -4,10 +4,10 @@ info:
   name: MongoDB Service - Detect
   author: pdteam
   severity: info
-  description: |
-    MongoDB service was detected.
+  description: |-
+    A MongoDB database service was found running on your network. It's crucial to track all active services to ensure they are authorized and properly secured. Your IT team should confirm its purpose and security configuration.
   reference:
-    - https://github.com/orleven/Tentacle
+  - https://github.com/orleven/Tentacle
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,18 +16,18 @@ info:
   tags: network,mongodb,detect,detection,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 3a000000a741000000000000d40700000000000061646d696e2e24636d640000000000ffffffff130000001069736d6173746572000100000000
-        type: hex
+- inputs:
+  - data: 3a000000a741000000000000d40700000000000061646d696e2e24636d640000000000ffffffff130000001069736d6173746572000100000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 27017
-    read-size: 2048
+  host:
+  - "{{Hostname}}"
+  port: 27017
+  read-size: 2048
 
-    matchers:
-      - type: word
-        words:
-          - "logicalSessionTimeout"
-          - "localTime"
+  matchers:
+  - type: word
+    words:
+    - "logicalSessionTimeout"
+    - "localTime"
 # digest: 490a00463044022047c4a3845188eea6694e662b1afbe42d4b7b8daa1f4350a01cb17263219fde23022021a0b4540bae1629c14b5a8f38e5c3bf8ae332e7ce7f86fbd7b418847ef668db:922c64590222798bb761d5b6d8e72950

@@ -5,20 +5,21 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/aws.yml
+  - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/aws.yml
   metadata:
     verified: true
     max-request: 1
   tags: aws,amazon,token,exposure,vuln
 
+  description: An AWS Account ID is publicly accessible. This information, while not secret, can help attackers identify and target your organization's cloud resources. Your IT team should review where this ID is exposed and restrict its public visibility.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - '(?i)aws_?(?:account)_?(?:id)?["''`]?\s{0,30}(?::|=>|=)\s{0,30}["''`]?([0-9]{4}-?[0-9]{4}-?[0-9]{4})'
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - '(?i)aws_?(?:account)_?(?:id)?["''`]?\s{0,30}(?::|=>|=)\s{0,30}["''`]?([0-9]{4}-?[0-9]{4}-?[0-9]{4})'
 # digest: 4a0a00473045022100894f73f22cfa2ae64fe34d9afe461d453924898feb0801f1818a303d644fd35402205a30d0a98ceae8cdb5d05f11efe19e2fa62a44ba49d386196e0564f1d8237137:922c64590222798bb761d5b6d8e72950

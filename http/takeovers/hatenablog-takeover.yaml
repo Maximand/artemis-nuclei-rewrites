@@ -4,31 +4,31 @@ info:
   name: Hatenablog Takeover Detection
   author: pdteam
   severity: high
-  description: Hatenablog takeover was detected.
+  description: A Hatenablog service linked to your domain is vulnerable to takeover. An attacker could claim it, hosting malicious content or impersonating your organization, which damages reputation and misleads users. Your IT team should remove the associated DNS record or secure the Hatenablog account.
   reference:
-    - https://beaglesecurity.com/blog/vulnerability/hatenablog-takeover-detection.html
-    - https://github.com/EdOverflow/can-i-take-over-xyz
+  - https://beaglesecurity.com/blog/vulnerability/hatenablog-takeover-detection.html
+  - https://github.com/EdOverflow/can-i-take-over-xyz
   metadata:
     max-request: 1
   tags: takeover,hatenablog,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - Host != ip
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
 
-      - type: word
-        words:
-          - "404 Blog is not found"
+  - type: word
+    words:
+    - "404 Blog is not found"
 
-    extractors:
-      - type: dsl
-        dsl:
-          - cname
+  extractors:
+  - type: dsl
+    dsl:
+    - cname
 # digest: 4a0a00473045022100eae099d542ac2a467850d1a59029ffaf171ef76920b113cf848bbc211192fec002203f9582840d040639971cbd97681bca8f51674d79c9a14bd940a9274dda1de894:922c64590222798bb761d5b6d8e72950

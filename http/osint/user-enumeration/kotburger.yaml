@@ -4,7 +4,7 @@ info:
   name: Kotburger User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Kotburger user name information check was conducted.
+  description: User name information related to 'Kotburger' was found to be publicly accessible. This could aid attackers in identifying valid accounts, increasing the risk of unauthorized access. The IT team should review and restrict this information's public exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://kotburger.pl/user/{{user}}"
+- method: GET
+  path:
+  - "https://kotburger.pl/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Zamieszcza kotburgery od:"
+  - type: word
+    part: body
+    words:
+    - "Zamieszcza kotburgery od:"
 # digest: 4a0a0047304502202b888c6fd4a6496eae115df99170f1e99c934dfb6a7443d9bc4ffc0675e32020022100c5a9ae456d9a5043bd6e037b2328cfd36f21ad08debf7d141c6374956801f262:922c64590222798bb761d5b6d8e72950

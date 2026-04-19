@@ -4,10 +4,10 @@ info:
   name: Cisco IOS XE - Detect
   author: bhutch
   severity: info
-  description: |
-    Cisco IOS XE login panel was detected.
+  description: |-
+    A Cisco IOS XE login panel was detected. This panel provides access to critical network devices, making it a potential entry point for unauthorized access. The IT team should ensure strong authentication and access controls are properly configured.
   reference:
-    - https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-webui-privesc-j22SaA4z
+  - https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-webui-privesc-j22SaA4z
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -20,22 +20,22 @@ info:
     shodan-query: http.html_hash:1076109428
   tags: panel,cisco,ssl,discovery
 ssl:
-  - address: "{{Host}}:{{Port}}"
+- address: "{{Host}}:{{Port}}"
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - contains(http_body,'webui')
-          - contains(ssl_issuer_dn,'IOS-Self-Signed-Certificate')
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - contains(http_body,'webui')
+    - contains(ssl_issuer_dn,'IOS-Self-Signed-Certificate')
+    condition: and
 
-    extractors:
-      - type: kval
-        kval:
-          - ssl_issuer_dn
+  extractors:
+  - type: kval
+    kval:
+    - ssl_issuer_dn
 # digest: 4a0a0047304502207baaf0f2923874f4babbd455244ed23cca5b2851072f6437e1a00f410c83bd210221009892c3032988e174958b32979f3ae20679d03df211df3770b19d7e5116e30351:922c64590222798bb761d5b6d8e72950

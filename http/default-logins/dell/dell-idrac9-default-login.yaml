@@ -4,10 +4,10 @@ info:
   name: DELL iDRAC9 - Default Login
   author: kophjager007,milo2012
   severity: high
-  description: |
-    DELL iDRAC9 default login credentials was discovered.
+  description: |-
+    Default login credentials were found for a DELL iDRAC9 server management interface. This poses a significant security risk, allowing unauthorized control over the server. The IT team should immediately change these default credentials to strong, unique passwords.
   reference:
-    - https://www.dell.com/support/kbdoc/en-us/000177787/how-to-change-the-default-login-password-of-the-idrac-9
+  - https://www.dell.com/support/kbdoc/en-us/000177787/how-to-change-the-default-login-password-of-the-idrac-9
   classification:
     cwe-id: cwe-798
   metadata:
@@ -15,29 +15,29 @@ info:
   tags: dell,idrac,default-login,vuln
 
 http:
-  - raw:
-      - |
-        POST /sysmgmt/2015/bmc/session HTTP/1.1
-        Host: {{Hostname}}
-        User: "{{username}}"
-        Password: "{{password}}"
+- raw:
+  - |
+    POST /sysmgmt/2015/bmc/session HTTP/1.1
+    Host: {{Hostname}}
+    User: "{{username}}"
+    Password: "{{password}}"
 
-    payloads:
-      username:
-        - root
-      password:
-        - calvin
-    attack: pitchfork
+  payloads:
+    username:
+    - root
+    password:
+    - calvin
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: regex
-        name: authresult
-        regex:
-          - '"authResult"\s*:\s*0'
+  matchers-condition: and
+  matchers:
+  - type: regex
+    name: authresult
+    regex:
+    - '"authResult"\s*:\s*0'
 
-      - type: status
-        status:
-          - 201
-          - 200
+  - type: status
+    status:
+    - 201
+    - 200
 # digest: 490a0046304402205c471e3c04992a1712056e0a74d45f8fc75b4b27b01ae2d399b884bce966778f022008749d741ec6b660f9744f6e94d907e6f71f6286eec6cde6ac32be6ef0c0ad11:922c64590222798bb761d5b6d8e72950

@@ -4,15 +4,15 @@ info:
   name: CloudFormation Stack Policy - Not In Use
   author: DhiyaneshDK
   severity: medium
-  description: |
-    Ensure your AWS CloudFormation stacks are using policies as a fail-safe mechanism in order to prevent accidental updates to stack resources.
+  description: |-
+    AWS CloudFormation stacks are missing protective policies, increasing the risk of accidental or unauthorized changes to critical cloud infrastructure. This could disrupt services or compromise data. The IT team should review and implement CloudFormation stack policies to prevent unintended updates.
   impact: |
     Lack of a CloudFormation Stack Policy allows unrestricted modifications to stack resources, increasing the risk of unintended or harmful changes.
   remediation: |
     Implement a CloudFormation Stack Policy to restrict updates to critical resources, defining explicit rules for which resources can be modified during stack updates.
   reference:
-    - https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/CloudFormation/cloudformation-stack-policy.html
-    - http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html
+  - https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/CloudFormation/cloudformation-stack-policy.html
+  - http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html
   tags: cloud,devops,aws,amazon,cloudformation,aws-cloud-config
 
 variables:
@@ -28,34 +28,34 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aws cloudformation list-stacks --region $region --output json --query 'StackSummaries[*].StackName'
+- engine:
+  - sh
+  - bash
+  source: |
+    aws cloudformation list-stacks --region $region --output json --query 'StackSummaries[*].StackName'
 
-    extractors:
-      - type: json
-        name: stacksummaries
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: stacksummaries
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-        aws cloudformation get-stack-policy --region $region --stack-name $stacksummary --output json
+- engine:
+  - sh
+  - bash
+  source: |
+    aws cloudformation get-stack-policy --region $region --stack-name $stacksummary --output json
 
-    matchers:
-      - type: word
-        words:
-          - 'StackPolicyBody'
-          - 'Effect'
-        negative: true
+  matchers:
+  - type: word
+    words:
+    - 'StackPolicyBody'
+    - 'Effect'
+    negative: true
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'stacksummary + " No Stack Policy In Use"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'stacksummary + " No Stack Policy In Use"'
 # digest: 4b0a00483046022100a746affd01686c4b233d818424db502ef0dd44c73af71e06408ad6643c49817b022100ec9758a323f48a9ec00e94eb8669ad58551fd8b2cbb8fc0d1ad835020645cd13:922c64590222798bb761d5b6d8e72950

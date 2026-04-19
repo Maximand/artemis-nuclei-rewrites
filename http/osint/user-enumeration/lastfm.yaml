@@ -4,7 +4,7 @@ info:
   name: Last.fm User Name Information - Detect
   author: princechaddha,rxerium
   severity: info
-  description: Last.fm user name information check was conducted.
+  description: This finding indicates that a specific username is publicly discoverable on Last.fm. Publicly available accounts can be used to gather information for social engineering or targeted attacks. The IT or security team should review the digital footprint of organizational accounts and key personnel.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,18 +17,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://last.fm/user/{{user}}"
+- method: GET
+  path:
+  - "https://last.fm/user/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Music Profile | Last.fm"
+  - type: word
+    part: body
+    words:
+    - "Music Profile | Last.fm"
 # digest: 490a0046304402204287b8f82e74c96543c59a9605252636a36ff02a3c5f7d6fcb7be7b5ec5177390220446f3b673caaa312a89df284eac1f880f8457e7a62d9d126c2996382ebdb7ac9:922c64590222798bb761d5b6d8e72950

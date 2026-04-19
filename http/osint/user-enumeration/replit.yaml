@@ -4,7 +4,7 @@ info:
   name: Replit User Name Information - Detect
   author: princechaddha,rxerium,gl0bal01
   severity: info
-  description: Replit user name information check was conducted.
+  description: Publicly discoverable Replit user names were identified. This information can be used by attackers for reconnaissance. The IT team should review Replit account privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,26 +17,26 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://replit.com/@{{user}}"
+- method: GET
+  path:
+  - "https://replit.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "@{{user}}"
-          - "CurrentUser"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "@{{user}}"
+    - "CurrentUser"
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - "Page not found"
-        negative: true
+  - type: word
+    part: body
+    words:
+    - "Page not found"
+    negative: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100dd890aa9064594dea54501e48e20d4e1d866ef51c3d0271f39fb414989eb3982022100c93c84295a00083572919ab8e7b8e112e00178b298d0cb181a85e72506466f62:922c64590222798bb761d5b6d8e72950

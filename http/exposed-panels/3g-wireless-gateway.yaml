@@ -4,9 +4,9 @@ info:
   name: 3G Wireless Gateway Detection
   author: pussycat0x
   severity: info
-  description: A 3G wireless gateway was detected.
+  description: An older 3G wireless gateway was identified. These devices can introduce security risks if not properly managed or updated. The IT team should investigate its purpose and security configuration.
   reference:
-    - https://www.exploit-db.com/ghdb/7050
+  - https://www.exploit-db.com/ghdb/7050
   classification:
     cwe-id: CWE-200
   metadata:
@@ -14,20 +14,20 @@ info:
   tags: panel,router,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/htmlcode/html/indexdefault.asp"
+- method: GET
+  path:
+  - "{{BaseURL}}/htmlcode/html/indexdefault.asp"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "g_i3gState"
-          - "g_sysinfo_sim_state"
-          - "g_iUID"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "g_i3gState"
+    - "g_sysinfo_sim_state"
+    - "g_iUID"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a004730450221008302dd77d4fdae1e4ab8ee4733f0003f6903889c558fa4be68891835a114b2ee022048552f4785ff3cc150f1ad18eabf32df8f979db26f207449b2d324563d26faaf:922c64590222798bb761d5b6d8e72950

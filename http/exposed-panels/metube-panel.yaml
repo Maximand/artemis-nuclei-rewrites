@@ -4,10 +4,10 @@ info:
   name: MeTube Instance Detected
   author: rxerium
   severity: info
-  description: |
-    A MeTube instance was detected.
+  description: |-
+    The MeTube video hosting application was identified on your network. Knowing all applications in use is crucial for security and compliance. The IT team should verify its presence and ensure it is authorized and properly managed.
   reference:
-    - https://github.com/alexta69/metube
+  - https://github.com/alexta69/metube
   metadata:
     verified: true
     shodan-query: http.title:MeTube
@@ -15,18 +15,18 @@ info:
   tags: metube,detect,panel,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>MeTube</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>MeTube</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502206c916be37f097a3436626b1bc3721cf576c720917e23414a3c86235e315a62ec022100f52837f587abc1136500bb2401c445cff4e4cb6303487dcd2e90fa7b1fa6f509:922c64590222798bb761d5b6d8e72950

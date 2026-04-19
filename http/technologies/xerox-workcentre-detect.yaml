@@ -14,21 +14,22 @@ info:
     shodan-query: title:"XEROX WORKCENTRE"
   tags: tech,xerox,workcentre,discovery
 
+  description: A Xerox Workcentre device has been identified on the network. This information is important for maintaining an accurate inventory of all connected equipment. The IT team should ensure this device is known and properly managed.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/index.dhtml"
+- method: GET
+  path:
+  - "{{BaseURL}}/index.dhtml"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "XEROX WORKCENTRE"
-          - "/header.php?tab=status"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "XEROX WORKCENTRE"
+    - "/header.php?tab=status"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100fb9a3b37f886d33d54caf024083f2b6fa232149383b793c2d63b54a641eb6dbf022060de11bcb5384fdbee77e0c83cfef5c2ea80c0f273480f76e8c4e5066e89eb29:922c64590222798bb761d5b6d8e72950

@@ -9,14 +9,15 @@ info:
     shodan-query: http.title:"Apache2 Ubuntu Default Page"
   tags: tech,apache,discovery
 
+  description: The server is displaying the default Apache2 Ubuntu page. This reveals server details and suggests the web server may not be fully configured. The IT team should ensure the intended website content is deployed.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - "<title>Apache2 Ubuntu Default Page: It works</title>"
-        part: body
+  matchers:
+  - type: word
+    words:
+    - "<title>Apache2 Ubuntu Default Page: It works</title>"
+    part: body
 # digest: 4a0a00473045022048fdc0597e6ef920e2afe7cea122e8e34948d2b58d3eb5caed7436bf4f2c9476022100e43479641f6d01801ba9be6db2854d4347de742fa743167665cba28eac00e739:922c64590222798bb761d5b6d8e72950

@@ -14,26 +14,27 @@ info:
     shodan-query: title:"Build Dashboard - Atlassian Bamboo"
   tags: misconfig,atlassian,bamboo,vuln
 
+  description: An Atlassian Bamboo build dashboard is publicly accessible. This exposes sensitive project and build information, increasing the risk of unauthorized access. The IT team should review and restrict external access to this dashboard.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/allPlans.action"
+- method: GET
+  path:
+  - "{{BaseURL}}/allPlans.action"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<th>Project</th>"
-          - "<th>Plan</th>"
-          - "<th>Build</th>"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<th>Project</th>"
+    - "<th>Plan</th>"
+    - "<th>Build</th>"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022004becea0b0db535b03906e6943583fe99f64b64978beeebf38ca768057cec1c902210099f05ffb6a1ae619ed65a5d388bfbdb7ad76121d8982d697426ef4efc450d23e:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Minds User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Minds user name information check was conducted.
+  description: Usernames associated with your organization were found on the Minds social media platform. This information could be used for targeted social engineering or phishing attempts. Your IT team should review organizational social media policies and advise staff on privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.minds.com/{{user}}/"
+- method: GET
+  path:
+  - "https://www.minds.com/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ") | Minds</title>"
+  - type: word
+    part: body
+    words:
+    - ") | Minds</title>"
 # digest: 4a0a004730450220180c1fcbef818b4f211bc653b2186187804ae5cdd09a342c54c22810dbb188e5022100f004b1d530cf74241d7a7c09bec03eebdc1fb897fc94ea8804dd687527ead1a0:922c64590222798bb761d5b6d8e72950

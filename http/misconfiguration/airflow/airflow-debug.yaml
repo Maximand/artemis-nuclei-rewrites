@@ -4,7 +4,7 @@ info:
   name: Airflow Debug Trace
   author: pdteam
   severity: low
-  description: Airflow Debug Trace enabled.
+  description: The Apache Airflow system has its debug trace feature enabled. This can expose sensitive system information, increasing the risk of unauthorized access or data breaches. The IT team should disable this feature in production environments.
   classification:
     cpe: cpe:2.3:a:apache:airflow:*:*:*:*:*:*:*:*
   metadata:
@@ -16,20 +16,20 @@ info:
   tags: apache,airflow,fpd,misconfig,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin/airflow/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin/airflow/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<h1> Ooops. </h1>"
-          - "Traceback (most recent call last)"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<h1> Ooops. </h1>"
+    - "Traceback (most recent call last)"
+    condition: and
 
-      - type: status
-        status:
-          - 500
+  - type: status
+    status:
+    - 500
 # digest: 4a0a00473045022100e2b7549f95afb2753aeec2dba41f9abe4c30912b9bffd27c87c25c55b8663b4b022063696102ef2d7ef23d19a21eca868bd80460db888c49b87e9219d212324132e1:922c64590222798bb761d5b6d8e72950

@@ -3,14 +3,14 @@ info:
   name: Azure SQL Transparent Data Encryption Not Enabled
   author: princechaddha
   severity: medium
-  description: |
-    Ensure that Transparent Data Encryption (also known as encryption at rest) is enabled for all SQL databases available within your Microsoft Azure cloud account for protecting your data at rest.
+  description: |-
+    Transparent Data Encryption (TDE) is not enabled for Azure SQL databases. This leaves data unencrypted when stored, increasing risk if the database storage is compromised. The IT team should enable TDE for all Azure SQL databases.
   impact: |
     Disabling TDE can expose sensitive data at rest to potential breaches, failing to comply with best security practices and regulatory requirements.
   remediation: |
     Enable Transparent Data Encryption on all your Azure SQL databases to protect data at rest using encryption.
   reference:
-    - https://docs.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview
+  - https://docs.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview
   tags: cloud,devops,azure,microsoft,sql-database,azure-cloud-config
 
 flow: |
@@ -26,45 +26,45 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      az sql server list --query '[*].id'
+- engine:
+  - sh
+  - bash
+  source: |
+    az sql server list --query '[*].id'
 
-    extractors:
-      - type: json
-        name: serverIds
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: serverIds
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az sql db list --ids "$serverId" --query '[*].id'
+- engine:
+  - sh
+  - bash
+  source: |
+    az sql db list --ids "$serverId" --query '[*].id'
 
-    extractors:
-      - type: json
-        name: databaseIds
-        internal: true
-        json:
-          - '.[]'
+  extractors:
+  - type: json
+    name: databaseIds
+    internal: true
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-      az sql db tde show --ids "$databaseId" --query 'status'
+- engine:
+  - sh
+  - bash
+  source: |
+    az sql db tde show --ids "$databaseId" --query 'status'
 
-    matchers:
-      - type: word
-        words:
-          - 'Disabled'
+  matchers:
+  - type: word
+    words:
+    - 'Disabled'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'serverId + " database " + databaseId + " has TDE disabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'serverId + " database " + databaseId + " has TDE disabled"'
 # digest: 4a0a004730450220047db714609f1a7668e36eb833ec8f8f0877d79cc64dacc972c5dc9428615a5c022100d7898b10e00ea726228cf623eeb6779b75786c992e270c7bae793e1524aa1bb0:922c64590222798bb761d5b6d8e72950

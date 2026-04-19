@@ -4,7 +4,7 @@ info:
   name: 3DNews User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: 3DNews user name information check was conducted.
+  description: Usernames potentially linked to your organization or staff were found publicly available on 3DNews. This public information could be used by attackers for targeted phishing or social engineering. Your IT security team should review these findings to understand potential risks and advise staff.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "http://forum.3dnews.ru/member.php?username={{user}}"
+- method: GET
+  path:
+  - "http://forum.3dnews.ru/member.php?username={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<title>Форум 3DNews - Просмотр профиля:"
+  - type: word
+    part: body
+    words:
+    - "<title>Форум 3DNews - Просмотр профиля:"
 # digest: 4a0a0047304502200d48d07581a1ed32e1277fa8a44b11bb637beefc6c9c9dabfd828767ee3f1007022100faeba9e7a98cacb73eccf5a3f7e5a2ab1401e33920fd84ec349e359395d5f947:922c64590222798bb761d5b6d8e72950

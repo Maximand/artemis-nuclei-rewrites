@@ -4,7 +4,7 @@ info:
   name: Jeuxvideo User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Jeuxvideo user name information check was conducted.
+  description: A username associated with your organization was found on the Jeuxvideo platform. This public information could be used by attackers for social engineering or targeted phishing. Your IT or security team should review and assess the implications of this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.jeuxvideo.com/profil/{{user}}?mode=infos"
+- method: GET
+  path:
+  - "https://www.jeuxvideo.com/profil/{{user}}?mode=infos"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "- jeuxvideo.com"
+  - type: word
+    part: body
+    words:
+    - "- jeuxvideo.com"
 # digest: 4a0a004730450220103e4f6eba5b67b49c8da56ac9eed6f2cb45726142e77efa7043b3c14eaad8b6022100a81304f065f77efeeb17f05bae8fab6719aa5de04bcb6518b94114b985bc0090:922c64590222798bb761d5b6d8e72950

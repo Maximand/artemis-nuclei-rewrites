@@ -4,7 +4,7 @@ info:
   name: Graphics.social (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Graphics.social (Mastodon Instance) user name information check was conducted.
+  description: This finding indicates that user names on the Graphics.social Mastodon instance are publicly visible. This information could be used for targeted attacks or social engineering. The IT team should be aware of this public data and review privacy settings if necessary.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://graphics.social/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://graphics.social/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022100c9db7d6c99c8a5a999e106ea32f60ece4f9a93056d02cc300b1c1e49aa6b2a38022069aa4d5db0df539ca043db01ec499c1c064ff6b95c8a713dd769855a0ea1cd00:922c64590222798bb761d5b6d8e72950

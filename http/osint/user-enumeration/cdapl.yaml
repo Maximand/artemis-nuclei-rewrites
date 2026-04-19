@@ -4,7 +4,7 @@ info:
   name: Cda.pl User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Cda.pl user name information check was conducted.
+  description: A specific username was detected on Cda.pl, indicating its public existence. This information can aid attackers in credential stuffing or phishing attempts. The IT team should assess if this public exposure is intended and necessary.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.cda.pl/{{user}}"
+- method: GET
+  path:
+  - "https://www.cda.pl/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Foldery"
+  - type: word
+    part: body
+    words:
+    - "Foldery"
 # digest: 4b0a004830460221009d0f393c728640d21e9c90e3a75f1573081ad877b873f614fd9737a5a8056523022100d6796313afd909ab8c020c8857674974c35fe1bfaf2b4d20e8867bb15f695fa0:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Mystic Stealer Panel - Detect
   author: pussycat0x
   severity: info
-  description: |
-    Mystic Stealer panel were detected.
+  description: |-
+    A server is hosting a Mystic Stealer command-and-control (C2) panel. This malware is used to steal sensitive data. Its presence indicates a potential compromise, increasing data theft risk. The IT security team should immediately investigate and respond.
   metadata:
     verified: "true"
     max-request: 1
@@ -13,14 +13,14 @@ info:
   tags: tech,rat,mystic-stealer,c2,panel,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    matchers:
-      - type: dsl
-        dsl:
-          - "status_code == 200 && contains(body, 'Mystic Stealer')"
-        condition: and
+  host-redirects: true
+  matchers:
+  - type: dsl
+    dsl:
+    - "status_code == 200 && contains(body, 'Mystic Stealer')"
+    condition: and
 # digest: 490a00463044022040bd46cb5dcdc3437ec7d7a898db5d2d252df9cae767f16fa3a157546bc769e30220366471c9ee66190b8d508d92d8ba2b8d4e34988d36a31bbaff46d2589a0e1e6d:922c64590222798bb761d5b6d8e72950

@@ -4,21 +4,21 @@ info:
   name: Rails Debug Mode
   author: pdteam
   severity: medium
-  description: Rails debug mode is enabled.
+  description: Rails debug mode is active, which can expose sensitive application details and increase vulnerability to attacks. The IT team should disable debug mode in production environments.
   metadata:
     max-request: 1
   tags: debug,rails,exposure,intrusive,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/{{randstr}}"
+- method: GET
+  path:
+  - "{{BaseURL}}/{{randstr}}"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Rails.root:"
-          - "Action Controller: Exception caught"
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Rails.root:"
+    - "Action Controller: Exception caught"
+    condition: and
 # digest: 490a0046304402207358911b14acd235da4e13049cee3dca4a467632204115665ecb6d2b12a65eb10220434d86d1f2be6c13f93f50ad8f8715019b1c95b763d33102395bcacf9564e8cf:922c64590222798bb761d5b6d8e72950

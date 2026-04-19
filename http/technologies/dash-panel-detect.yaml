@@ -14,24 +14,25 @@ info:
     shodan-query: html:"DashRenderer"
   tags: tech,dash,discovery
 
+  description: A 'Dash Panel' interface was detected. This indicates a web-based administration or monitoring tool is accessible. IT teams should verify its intended exposure and ensure it is adequately secured to prevent unauthorized access.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '_dash-config'
-          - 'DashRenderer'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '_dash-config'
+    - 'DashRenderer'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220402d416a7f7c62cd0c6ed40c3c3f03b03f7267b9d0445d8adb4aadfe278c121b0220535f10f73ffa7abaef7fcf76a9853995d1b459f72f7904664b9d5fbf023a626d:922c64590222798bb761d5b6d8e72950

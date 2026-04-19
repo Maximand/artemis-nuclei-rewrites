@@ -4,9 +4,9 @@ info:
   name: Monstra Admin Panel - Detect
   author: ritikchaddha
   severity: info
-  description: Monstra admin panel was detected.
+  description: An administration panel for Monstra CMS was identified. While not a direct vulnerability, its presence means it could be targeted by attackers. The IT team should verify its security and necessity.
   reference:
-    - https://github.com/monstra-cms/monstra/
+  - https://github.com/monstra-cms/monstra/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -21,25 +21,25 @@ info:
   tags: panel,monstra,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/admin/index.php"
+- method: GET
+  path:
+  - "{{BaseURL}}/admin/index.php"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'content="Monstra Admin Area'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'content="Monstra Admin Area'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - 'Version ([0-9.]+)'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - 'Version ([0-9.]+)'
 # digest: 4b0a00483046022100c2767aa7754c64554dad4040b83e6e7b3c9881dee9a2ad2041a2056a7bcccdf0022100fe8a5496f08b2c9b8cbcffddf5a34ba16ac0f13d4cf95fa2077a95916a75b51a:922c64590222798bb761d5b6d8e72950

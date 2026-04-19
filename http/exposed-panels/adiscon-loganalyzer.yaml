@@ -4,9 +4,9 @@ info:
   name: Adiscon LogAnalyzer - Information Disclosure
   author: geeknik
   severity: high
-  description: Adiscon LogAnalyzer was discovered. Adiscon LogAnalyzer is a web interface to syslog and other network event data. It provides easy browsing and analysis of real-time network events and reporting services.
+  description: An Adiscon LogAnalyzer interface, used for viewing system logs and network event data, is publicly accessible. This could expose sensitive operational details to unauthorized individuals. The IT team should review and restrict access to this interface.
   reference:
-    - https://loganalyzer.adiscon.com/
+  - https://loganalyzer.adiscon.com/
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
     cvss-score: 7.5
@@ -19,27 +19,27 @@ info:
   tags: adiscon,loganalyzer,syslog,exposure,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Adiscon LogAnalyzer'
-          - 'value="SYSLOG"'
-          - 'value="EVTRPT"'
-          - 'value="WEBLOG"'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Adiscon LogAnalyzer'
+    - 'value="SYSLOG"'
+    - 'value="EVTRPT"'
+    - 'value="WEBLOG"'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: header
-        words:
-          - 'text/html'
+  - type: word
+    part: header
+    words:
+    - 'text/html'
 # digest: 490a0046304402206f0a6283f05e7ec31506219c8c97b6b44a95ea238393ac8f0effb3c30428df990220549d9101a507cf0d89e58f6e3b48a83b9a3c545c2bbffdafb641788727c09dd4:922c64590222798bb761d5b6d8e72950

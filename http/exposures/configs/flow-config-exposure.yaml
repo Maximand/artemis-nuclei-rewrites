@@ -4,31 +4,31 @@ info:
   name: Flow Configuration - Exposure
   author: theamanrawat
   severity: medium
-  description: |
-    Detects an exposed Flow configuration file. These files may contain sensitive information such as credentials, internal endpoints, or environment settings.
+  description: |-
+    A Flow configuration file is publicly accessible. This file may contain sensitive data like credentials or internal system details, which could be misused. The IT team should review and restrict access to this file.
   reference:
-    - https://flow.org/en/docs/config/
+  - https://flow.org/en/docs/config/
   metadata:
     max-request: 1
   tags: exposure,config,flow,devops
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/.flowconfig"
+- method: GET
+  path:
+  - "{{BaseURL}}/.flowconfig"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "[include]"
-          - "[ignore]"
-          - "build"
-          - "lib"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "[include]"
+    - "[ignore]"
+    - "build"
+    - "lib"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502204b7abc3976e00e37cd1faee124645ef518ee236593c193f2d77f41a596a8bf2702210092bf93648f15367e164947654dd6375654f69078c6df88475efb94cb090b0a51:922c64590222798bb761d5b6d8e72950

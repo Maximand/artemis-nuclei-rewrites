@@ -3,7 +3,7 @@ info:
   name: SunOS 5.8 FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: SunOS 5.8 FTP service was detected.
+  description: An older SunOS 5.8 FTP service was found running on this system. Using outdated software can expose the organization to known security risks. The IT team should review if this service is still required and consider upgrading or disabling it.
   metadata:
     verified: true
     shodan-query: "FTP server (SunOS 5.8)"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,sunos,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "FTP server (SunOS 5.8)"
+  matchers:
+  - type: word
+    words:
+    - "FTP server (SunOS 5.8)"
 # digest: 490a00463044022064d9abe1114dbcd92b832738a80f4e80b93025de15386aa653800a0a0063c26002203e4001cecea3844191a46550cee6a86a6ea987424e858ddd282aa56345b1d565:922c64590222798bb761d5b6d8e72950

@@ -12,29 +12,30 @@ info:
     vendor: open-xchange
     product: open-xchange_appsuite
     shodan-query:
-      - html:"Appsuite"
-      - http.html:"appsuite"
+    - html:"Appsuite"
+    - http.html:"appsuite"
     fofa-query: body="appsuite"
   tags: panel,appsuite,detect,open-xchange,discovery
 
+  description: An Appsuite (Open-Xchange) login panel was found publicly accessible. This indicates the system is exposed to the internet, which could attract unauthorized access attempts. The IT team should confirm this exposure is intentional and properly secured.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/appsuite/"
+- method: GET
+  path:
+  - "{{BaseURL}}/appsuite/"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "/appsuite"
-          - "io-ox-login"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "/appsuite"
+    - "io-ox-login"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502203e55d1ab951b2092c329d9c0ba396f749ec64900b0dcfe5a578a0952ed743073022100c1d8f6c95d8521500f821e6cd321413be54b08cfea120694c95b34dde54383ff:922c64590222798bb761d5b6d8e72950

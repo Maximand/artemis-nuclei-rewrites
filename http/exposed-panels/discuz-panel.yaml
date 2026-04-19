@@ -15,28 +15,29 @@ info:
     fofa-query: title="Discuz!"
   tags: panel,discuz,detect,login,discovery
 
+  description: A Discuz! panel was detected. Identifying all internet-facing systems is crucial for managing potential security risks. The IT team should confirm if this panel is intentionally exposed and ensure it is properly secured.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    host-redirects: true
+  host-redirects: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'discuz_uid ='
-          - 'discuz</a>'
-          - 'Powered by Discuz!'
-          - 'content="Discuz'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'discuz_uid ='
+    - 'discuz</a>'
+    - 'Powered by Discuz!'
+    - 'content="Discuz'
+    condition: or
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '<em>X([0-9.]+)<\/em><\/p>'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '<em>X([0-9.]+)<\/em><\/p>'
 # digest: 4b0a004830460221009c1c133563a7b94fd5cc8ac7558644f2c53966fda42b8775ce7f7b35f508e734022100cf94baa03ab1d7ba2e0c8b4cbeea92c39ecea34f4fe2f03277edb6af552515f3:922c64590222798bb761d5b6d8e72950

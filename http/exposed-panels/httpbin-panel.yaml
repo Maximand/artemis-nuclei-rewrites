@@ -4,9 +4,9 @@ info:
   name: HTTPBin Login Panel - Detect
   author: Adam Crosser
   severity: info
-  description: HTTPBin login panel was detected.
+  description: An HTTPBin login panel was detected. This service is typically used for testing. Its public accessibility should be reviewed by the IT team to confirm it's intended and properly secured, preventing potential misuse or information exposure.
   reference:
-    - https://github.com/postmanlabs/httpbin
+  - https://github.com/postmanlabs/httpbin
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,17 +16,17 @@ info:
   tags: panel,httpbin,oss,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>httpbin.org</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>httpbin.org</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502203e1c7151801198ddc6e6b110873cd46ed4d3832efa4958fe28626596ceeafc55022100a55376a468d2bad6c9b8ae14a20acbe06f530d306784835d888aa69ce4329fa7:922c64590222798bb761d5b6d8e72950

@@ -10,18 +10,19 @@ info:
     fofa-query: "sucuri firewall"
   tags: tech,sucuri,firewall,discovery
 
+  description: The Sucuri Website Firewall is detected but not actively configured. This leaves the website without a critical layer of protection against common online threats. The IT team should review and ensure proper web application firewall protection is enabled.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Sucuri WebSite Firewall - Not Configured</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Sucuri WebSite Firewall - Not Configured</title>'
 
-      - type: status
-        status:
-          - 404
+  - type: status
+    status:
+    - 404
 # digest: 4a0a0047304502203c4e2fa59ad0af8731f240244a9335b37a281d5b6f1920f460ea3472aa8b436b022100d8e04349f7525d68831ea9dbabad083874919734e927c92d169feb2ad52f316e:922c64590222798bb761d5b6d8e72950

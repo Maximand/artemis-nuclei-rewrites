@@ -10,20 +10,21 @@ info:
     shodan-query: html:"<title>Webinterface</title>"
   tags: panel,login,loxone,detect,discovery
 
+  description: A Loxone building automation control panel was found. Identifying exposed systems is crucial for managing potential security risks. The IT team should verify its intended exposure and security configuration.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Webinterface</title>'
-          - 'loxone'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Webinterface</title>'
+    - 'loxone'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100d94612d18775b0ac61f09520d75d6bfa1ddad42f0b30b01754d4d144f55e1e80022006a08d3f99382b552c2e3947a3557940f71ff157ae0cca9d790220404128e410:922c64590222798bb761d5b6d8e72950

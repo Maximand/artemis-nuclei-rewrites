@@ -5,45 +5,46 @@ info:
   author: ricardomaia
   severity: info
   reference:
-    - https://wordpress.org/plugins/woocommerce/
+  - https://wordpress.org/plugins/woocommerce/
   metadata:
     plugin_namespace: woocommerce
     wpscan: https://wpscan.com/plugin/woocommerce
   tags: tech,wordpress,wp-plugin,top-100,top-200,discovery
 
+  description: This website uses WooCommerce, an e-commerce plugin for WordPress. This information helps the IT team maintain an accurate inventory of software and understand potential security considerations related to online sales.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/wp-content/plugins/woocommerce/readme.txt"
+- method: GET
+  path:
+  - "{{BaseURL}}/wp-content/plugins/woocommerce/readme.txt"
 
-    payloads:
-      last_version: helpers/wordpress/plugins/woocommerce.txt
+  payloads:
+    last_version: helpers/wordpress/plugins/woocommerce.txt
 
-    extractors:
-      - type: regex
-        part: body
-        internal: true
-        name: internal_detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  extractors:
+  - type: regex
+    part: body
+    internal: true
+    name: internal_detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-      - type: regex
-        part: body
-        name: detected_version
-        group: 1
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    name: detected_version
+    group: 1
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 
-    matchers-condition: or
-    matchers:
-      - type: dsl
-        name: "outdated_version"
-        dsl:
-          - compare_versions(internal_detected_version, concat("< ", last_version))
+  matchers-condition: or
+  matchers:
+  - type: dsl
+    name: "outdated_version"
+    dsl:
+    - compare_versions(internal_detected_version, concat("< ", last_version))
 
-      - type: regex
-        part: body
-        regex:
-          - '(?i)Stable.tag:\s?([\w.]+)'
+  - type: regex
+    part: body
+    regex:
+    - '(?i)Stable.tag:\s?([\w.]+)'
 # digest: 4a0a00473045022056209cb81566622c13975560c67c7d5ffa616376616f9b1241a6f3aefebef655022100e55829cc8cad811f1765a0062b84dac42e2c70082b561547acb36bd77d3ee154:922c64590222798bb761d5b6d8e72950

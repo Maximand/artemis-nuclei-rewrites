@@ -4,7 +4,7 @@ info:
   name: MyFitnessPal Community User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: MyFitnessPal Community user name information check was conducted.
+  description: This check identified that a specific username exists on the MyFitnessPal Community platform. Such public information can be used for social engineering or targeted attacks. Staff should be aware of their public online presence.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://community.myfitnesspal.com/en/profile/{{user}}"
+- method: GET
+  path:
+  - "https://community.myfitnesspal.com/en/profile/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ">Last Active<"
+  - type: word
+    part: body
+    words:
+    - ">Last Active<"
 # digest: 4a0a0047304502207ed84f29bfbe4dc629180aad3ac0188410cab4cecf94593b42eb363c3ddaf8be022100e62c33570b3c7631c10a1803af666ee5018713444a3f7eaf51ec06606b399379:922c64590222798bb761d5b6d8e72950

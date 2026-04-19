@@ -4,8 +4,8 @@ info:
   name: Fortiswitch Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    Fortiswitch panel was detected.
+  description: |-
+    A FortiSwitch network management panel is accessible. This could allow unauthorized individuals to attempt access, increasing risk to network operations. The IT team should review and restrict its accessibility.
   metadata:
     verified: true
     max-request: 1
@@ -15,18 +15,18 @@ info:
   tags: login,panel,fortiswitch,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>FortiSwitch"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>FortiSwitch"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100c5142a3bcfbdd7c6dbf80a42f458eca0eff53152b12abe3594e4d234f725d7b2022057394898eb52464182c21fff941b00999d4aa12602de45c2379cc90cfd4112ee:922c64590222798bb761d5b6d8e72950

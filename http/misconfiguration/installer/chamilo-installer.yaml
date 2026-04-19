@@ -4,7 +4,7 @@ info:
   name: Chamilo Installer Exposure
   author: DhiyaneshDk
   severity: high
-  description: Chamilo is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Chamilo learning platform's installation page is exposed. This allows unauthorized users to potentially set up or reconfigure the system, creating a security risk. The IT team should secure or remove this page.
   classification:
     cpe: cpe:2.3:a:chamilo:chamilo:*:*:*:*:*:*:*:*
   metadata:
@@ -16,24 +16,24 @@ info:
   tags: misconfig,chamilo,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/main/install/index.php'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/main/install/index.php'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Chamilo installation'
-          - 'Installation Language'
-        condition: and
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Chamilo installation'
+    - 'Installation Language'
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - '<title>Chamilo has not been installed</title>'
+  - type: word
+    part: body
+    words:
+    - '<title>Chamilo has not been installed</title>'
 # digest: 4a0a00473045022100c969537ba9f44ee924d6a11012b2d7376f500adff93fc7c18e09584e03e03f7802204f1cbd5d5262983713ccae2f641d44daff8294d7d4c8230bbceb5106bc466a96:922c64590222798bb761d5b6d8e72950

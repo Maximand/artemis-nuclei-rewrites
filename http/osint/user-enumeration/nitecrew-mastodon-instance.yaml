@@ -4,7 +4,7 @@ info:
   name: Nitecrew (Mastodon Instance) User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Nitecrew (Mastodon Instance) user name information check was conducted.
+  description: User name information for a Nitecrew Mastodon instance was found publicly accessible. This data could be used for social engineering or targeted attacks. The IT team should review what user information is publicly exposed on social platforms.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://nitecrew.rip/api/v1/accounts/lookup?acct={{user}}"
+- method: GET
+  path:
+  - "https://nitecrew.rip/api/v1/accounts/lookup?acct={{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "display_name"
+  - type: word
+    part: body
+    words:
+    - "display_name"
 # digest: 4a0a00473045022040325f9e387deb27196ce89d0e1c983bd08b3cbf24e0a41b7db7538b73ca5d7c022100ffa6706e5a7f91b89624c62cd5fcb18e6b5a9457f3955fee925cad4823765740:922c64590222798bb761d5b6d8e72950

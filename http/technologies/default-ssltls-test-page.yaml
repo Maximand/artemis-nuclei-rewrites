@@ -13,14 +13,15 @@ info:
     shodan-query: http.title:"Test Page for the SSL/TLS-aware Apache Installation on Web Site"
   tags: tech,ssltls,discovery
 
+  description: A default SSL/TLS test page was detected. Such pages are not intended for production and can expose server details. The IT team should remove or restrict access to this page.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers:
-      - type: word
-        words:
-          - "<TITLE>Test Page for the SSL/TLS-aware Apache Installation on Web Site</TITLE>"
-        part: body
+  matchers:
+  - type: word
+    words:
+    - "<TITLE>Test Page for the SSL/TLS-aware Apache Installation on Web Site</TITLE>"
+    part: body
 # digest: 4a0a0047304502206e4fd869aa00c909ca2462a4051c7087c1f42ca078498444d1cd548cf2eae426022100b64808db391ba944342ff7242c0f3ca29c167f0540f1f2fa42746c33041d4c16:922c64590222798bb761d5b6d8e72950

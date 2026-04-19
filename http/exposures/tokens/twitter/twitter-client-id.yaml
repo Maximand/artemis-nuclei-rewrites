@@ -5,21 +5,22 @@ info:
   author: DhiyaneshDK
   severity: info
   reference:
-    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/twitter.yml
-    - https://developer.twitter.com/en/docs/authentication/overview
+  - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/twitter.yml
+  - https://developer.twitter.com/en/docs/authentication/overview
   metadata:
     verified: true
     max-request: 1
   tags: twitter,exposure,tokens,vuln
 
+  description: A Twitter Client ID has been found publicly exposed. This could allow unauthorized parties to identify or potentially misuse your application's connection to Twitter. The IT team should review and secure this credential.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    extractors:
-      - type: regex
-        part: body
-        regex:
-          - (?i)\btwitter.?(?:api|app|application|client|consumer|customer)?.?(?:id|identifier|key).{0,2}\s{0,20}.{0,2}\s{0,20}.{0,2}\b([a-z0-9]{18,25})\b
+  extractors:
+  - type: regex
+    part: body
+    regex:
+    - (?i)\btwitter.?(?:api|app|application|client|consumer|customer)?.?(?:id|identifier|key).{0,2}\s{0,20}.{0,2}\s{0,20}.{0,2}\b([a-z0-9]{18,25})\b
 # digest: 4a0a0047304502203451eb552605fa450fbf7557ab27f2b5b9b002d2a706c4322737af4981f994d8022100f32292ac99499d9d1c0c01ad357b6fce42cf40e1e53bde50e125c91fc7d7ad01:922c64590222798bb761d5b6d8e72950

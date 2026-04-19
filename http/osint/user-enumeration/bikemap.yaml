@@ -4,7 +4,7 @@ info:
   name: Bikemap User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Bikemap user name information check was conducted.
+  description: A username associated with your organization was found on the public Bikemap platform. This information could be used by attackers for social engineering or targeted phishing attempts. Your IT team should review this exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.bikemap.net/en/u/{{user}}/routes/created/"
+- method: GET
+  path:
+  - "https://www.bikemap.net/en/u/{{user}}/routes/created/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: header
-        words:
-          - "- 🚲 Bikemap</title>"
+  - type: word
+    part: header
+    words:
+    - "- 🚲 Bikemap</title>"
 # digest: 4b0a00483046022100f07bc2b9a3b8f414f85311504dfd3379d6eb0697e34897ca200d393311a10dc902210094b882e091185ef6dac8a6e921352763beeff9c5f1ffc9e6ace5416a1cedb341:922c64590222798bb761d5b6d8e72950

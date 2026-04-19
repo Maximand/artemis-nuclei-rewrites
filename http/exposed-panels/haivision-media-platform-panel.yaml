@@ -4,9 +4,9 @@ info:
   name: Haivision Media Platform Login Panel - Detect
   author: righettod
   severity: info
-  description: Haivision Media Platform login panel was detected.
+  description: A login panel for the Haivision Media Platform was found. Its presence means this system is accessible online. The IT team should verify if this exposure is intended and properly secured.
   reference:
-    - https://www.haivision.com/
+  - https://www.haivision.com/
   metadata:
     verified: true
     max-request: 1
@@ -14,14 +14,14 @@ info:
   tags: panel,haivision,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_any(body, "<title>Haivision Media Platform", "content=\"Haivision Network Video")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_any(body, "<title>Haivision Media Platform", "content=\"Haivision Network Video")'
+    condition: and
 # digest: 490a0046304402201e645381d4a177169d79e5a6e72d1213227831675b948e7f08cf7e6f12558c820220287bcdabf5d1911a9332f841d182a72071885f5fd4610c96ac4302a1f7caddfe:922c64590222798bb761d5b6d8e72950

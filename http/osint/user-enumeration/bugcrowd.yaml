@@ -4,7 +4,7 @@ info:
   name: Bugcrowd User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Bugcrowd user name information check was conducted.
+  description: Publicly available Bugcrowd user names were identified. This information could be used by attackers for targeted phishing or password guessing. The IT or security team should review this public data exposure.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://bugcrowd.com/{{user}}"
+- method: GET
+  path:
+  - "https://bugcrowd.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s researcher profile on Bugcrowd"
+  - type: word
+    part: body
+    words:
+    - "s researcher profile on Bugcrowd"
 # digest: 4b0a0048304602210087fbbb7c9af6e3134c9ca18d439231b58b1b181e354cbcd2db635c61d7dc18fb022100b30eab96b5f89556afbe7678520cffa043b570a9ee169e7e39544485346cf021:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: SKYSEA Client View Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    SKYSEA Client View panel was detected.
+  description: |-
+    An administrative panel for SKYSEA Client View is publicly accessible. This panel manages devices and data, and its exposure could attract unauthorized access attempts. The IT team should review and restrict access to authorized personnel only.
   reference:
-    - https://www.skyseaclientview.net/
+  - https://www.skyseaclientview.net/
   metadata:
     verified: true
     max-request: 1
@@ -15,20 +15,20 @@ info:
   tags: panel,skysea,detect,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "SKYSEA Client View"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "SKYSEA Client View"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402201dd6bedcb33f72d83afcf86f32cc71cc3573f28c638f3c11e9b3c3273a08698e0220079991e3292850bcd43727f65b0fd1eb028e16872f1f68a04af13a0f9caa63cf:922c64590222798bb761d5b6d8e72950

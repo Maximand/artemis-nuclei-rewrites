@@ -4,7 +4,7 @@ info:
   name: Popl User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Popl user name information check was conducted.
+  description: A public Popl digital business card profile linked to your organization was found. Public profiles can expose employee names and contact details, which could be used for targeted attacks like phishing. Your IT team should review the profile's content and ensure it aligns with public information policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://poplme.co/{{user}}"
+- method: GET
+  path:
+  - "https://poplme.co/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "MuiTypography-root MuiTypography-body1 css-kj7pvm"
+  - type: word
+    part: body
+    words:
+    - "MuiTypography-root MuiTypography-body1 css-kj7pvm"
 # digest: 490a004630440220565780d9a6a807e068582636175f96bb8ee7d1c9e011fa8ce7e935e67fcd9f50022050c6cb09b2e966161a8435f1db464dcc7fb2a5ec3d5ce86eab905e81050d9884:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Weebly User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Weebly user name information check was conducted.
+  description: Weebly user names are publicly discoverable. This information could be used for targeted attacks like phishing or to guess login details for other services. The IT team should review Weebly privacy settings to limit public exposure of user details.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://{{user}}.weebly.com/"
+- method: GET
+  path:
+  - "https://{{user}}.weebly.com/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "<div id=\"navigation\">"
+  - type: word
+    part: body
+    words:
+    - "<div id=\"navigation\">"
 # digest: 4b0a00483046022100db8572fd73af0ea3d1d0e284fbebb18d7178b46fba7bbbae7fc4538b18ad5711022100f5d254b4cbc35bb480a30868b696def8424bc67de070f52ec5be58f914553268:922c64590222798bb761d5b6d8e72950

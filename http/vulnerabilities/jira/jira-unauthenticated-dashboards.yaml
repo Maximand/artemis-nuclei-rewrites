@@ -15,18 +15,19 @@ info:
     shodan-query: http.component:"Atlassian Jira"
   tags: atlassian,jira,vuln
 
+  description: Jira dashboards are accessible without requiring a login. This means unauthorized individuals could view internal project details or sensitive information. The IT team should review Jira's security settings to restrict access to these dashboards.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/rest/api/2/dashboard?maxResults=100"
+- method: GET
+  path:
+  - "{{BaseURL}}/rest/api/2/dashboard?maxResults=100"
 
-    matchers:
-      - type: word
-        words:
-          - 'dashboards'
-          - 'startAt'
-          - 'maxResults'
-        condition: and
+  matchers:
+  - type: word
+    words:
+    - 'dashboards'
+    - 'startAt'
+    - 'maxResults'
+    condition: and
 
 # Remediation:
 # Ensure that this permission is restricted to specific groups that require it.

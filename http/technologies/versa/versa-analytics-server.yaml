@@ -5,7 +5,7 @@ info:
   author: c-sh0
   severity: info
   reference:
-    - https://versa-networks.com/products/components/
+  - https://versa-networks.com/products/components/
   classification:
     cpe: cpe:2.3:a:versa-networks:versa_analytics:*:*:*:*:*:*:*:*
   metadata:
@@ -16,21 +16,22 @@ info:
     shodan-query: "Versa-Analytics-Server"
   tags: tech,versa,analytics,discovery
 
+  description: A Versa Analytics Server has been identified on your network. This discovery helps your IT team maintain an accurate inventory of all systems. The IT team should ensure this server is properly documented and managed as part of your asset inventory.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: header
-        words:
-          - "Versa-Analytics-Server"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: header
+    words:
+    - "Versa-Analytics-Server"
 
-    extractors:
-      - type: kval
-        part: header
-        kval:
-          - Server
+  extractors:
+  - type: kval
+    part: header
+    kval:
+    - Server
 # digest: 4a0a004730450221009c4f1de8695b896bfed712bdc0519963049be99424bcf35983d1c42f23ebe75602205c02ea09698638886f733a9c7a4c56e2c5ef1c8b07e40c161c4f4d263db5ff33:922c64590222798bb761d5b6d8e72950

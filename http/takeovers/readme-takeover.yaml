@@ -4,30 +4,30 @@ info:
   name: Readme.io Takeover Detection
   author: pdteam
   severity: high
-  description: Readme.io takeover was detected.
+  description: A Readme.io service associated with your organization is vulnerable to a takeover. This could allow an attacker to control your Readme.io page, potentially hosting malicious content or impersonating your organization. Your IT team should investigate and secure the Readme.io configuration immediately.
   reference:
-    - https://github.com/EdOverflow/can-i-take-over-xyz/issues/41
+  - https://github.com/EdOverflow/can-i-take-over-xyz/issues/41
   metadata:
     max-request: 1
   tags: takeover,readme,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: dsl
-        dsl:
-          - Host != ip
+  matchers-condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - Host != ip
 
-      - type: word
-        words:
-          - 'Project doesnt exist... yet!'
+  - type: word
+    words:
+    - 'Project doesnt exist... yet!'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - cname
+  extractors:
+  - type: dsl
+    dsl:
+    - cname
 # digest: 4a0a00473045022100b6ee41c320903da131ffba910ea6e79d6e7ec1158a2b25fb82a9a09b911d290402206b289c03e6b770bdda74417f58db4192d5f958df938893d0104a3185e84c2acb:922c64590222798bb761d5b6d8e72950

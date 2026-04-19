@@ -4,10 +4,10 @@ info:
   name: Dataease - Login Panel
   author: DhiyaneshDK
   severity: info
-  description: |
-    Dataease Login Panel is discovered
+  description: |-
+    A Dataease login panel is publicly accessible. This indicates the system is exposed to the internet, requiring strong security measures to prevent unauthorized access. The IT team should review access controls and ensure the panel is adequately protected.
   reference:
-    - https://github.com/dataease/dataease
+  - https://github.com/dataease/dataease
   classification:
     cpe: cpe:2.3:a:dataease:dataease:*:*:*:*:*:*:*:*
   metadata:
@@ -16,24 +16,24 @@ info:
     vendor: dataease
     product: dataease
     shodan-query:
-      - html:"Dataease"
-      - http.html:"dataease"
+    - html:"Dataease"
+    - http.html:"dataease"
     fofa-query: body="dataease"
   tags: login,panel,dataease,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/#/login?redirect=%2F"
+- method: GET
+  path:
+  - "{{BaseURL}}/#/login?redirect=%2F"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "DataEase doesn't work"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "DataEase doesn't work"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022057719b13ff931f4622cc68d355fe7bb94df625244724f1a59a73b398579f6bbd022100fb4b234e5fa3d9b8371c885e3915c6992aaf26e5b5b583712210538f11a8c9d3:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Figma User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Figma user name information check was conducted.
+  description: A Figma username was found to be publicly discoverable. This information could be used by attackers for social engineering or to guess login credentials. The IT team should review the organization's policy on public user information.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.figma.com/@{{user}}"
+- method: GET
+  path:
+  - "https://www.figma.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - ") on Figma Community"
+  - type: word
+    part: body
+    words:
+    - ") on Figma Community"
 # digest: 4a0a00473045022065e39c5b88c77ef3366d898af22867357a8dadcc000c4b5b869e22708751ea91022100e5fdc0f56db5751910915b7ead2db3d7f3a49f3574091d874907b803aa8ca593:922c64590222798bb761d5b6d8e72950

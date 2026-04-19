@@ -3,7 +3,7 @@ info:
   name: Treck FTP Service - Detect
   author: pussycat0x
   severity: info
-  description: Treck FTP service was detected.
+  description: A Treck FTP service has been identified on your network. FTP often transmits data, including login details, without encryption, which could expose sensitive information. Your IT team should review its purpose and consider using more secure alternatives like SFTP or FTPS.
   metadata:
     verified: true
     shodan-query: "Treck FTP server"
@@ -11,17 +11,17 @@ info:
   tags: network,ftp,treck,detect,tcp,discovery
 
 tcp:
-  - inputs:
-      - data: 00000000
-        type: hex
+- inputs:
+  - data: 00000000
+    type: hex
 
-    host:
-      - "{{Hostname}}"
-    port: 21
-    read-size: 1024
+  host:
+  - "{{Hostname}}"
+  port: 21
+  read-size: 1024
 
-    matchers:
-      - type: word
-        words:
-          - "Treck FTP server ready"
+  matchers:
+  - type: word
+    words:
+    - "Treck FTP server ready"
 # digest: 490a0046304402205061bcdead836a4af27c1d564f9dc128ab456a32338e6ae6d6ce282954411aac02207e39967b1e495e7671f644e49ecd4e8a68069f1b43ac3dac29464bc6e911d027:922c64590222798bb761d5b6d8e72950

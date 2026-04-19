@@ -14,19 +14,20 @@ info:
     shodan-query: title="ConnectWise Control Remote Support Software"
   tags: tech,connectwise,discovery
 
+  description: ConnectWise Control software was detected. Identifying all active software helps manage your technology assets and potential security risks. Your IT team should confirm this software is authorized and properly configured.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "ConnectWise Control Remote Support Software"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "ConnectWise Control Remote Support Software"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502200ad9184caa19e5a1c1dbe028ad1906ef5e142cd7ceede398f2b6b3bb6f79f1da022100f513ba1d9c1ed9db77cd34ec69d42b4817a4435a4806a4215b4abbed295f4947:922c64590222798bb761d5b6d8e72950

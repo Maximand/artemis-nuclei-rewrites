@@ -4,7 +4,7 @@ info:
   name: Plurk User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Plurk user name information check was conducted.
+  description: A Plurk social media account linked to a specific username was publicly identified. This public information can aid social engineering or phishing against staff. The IT or security team should review potential exposure and organizational social media guidelines.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.plurk.com/{{user}}"
+- method: GET
+  path:
+  - "https://www.plurk.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Profile views"
+  - type: word
+    part: body
+    words:
+    - "Profile views"
 # digest: 4a0a00473045022100fb827595c876cef69ceb349f4c1c5346f8e4f492cdee696070ed5162705ae6eb02202a820f50882d04cb23469fb124e4296af455e6db0efff74c733f9de115f662e0:922c64590222798bb761d5b6d8e72950

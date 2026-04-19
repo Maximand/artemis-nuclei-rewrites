@@ -4,8 +4,8 @@ info:
   name: macOS System Integrity Protection (SIP) Disabled
   author: geeknik
   severity: high
-  description: |
-    Validates whether System Integrity Protection (SIP) is disabled, removing critical restrictions on system modifications.
+  description: |-
+    macOS System Integrity Protection (SIP) is disabled. This weakens system security, allowing unauthorized changes to core system files and settings, increasing the risk of malware. The IT team should review and re-enable SIP.
   impact: |
     Disabling SIP significantly weakens the security of the system, making it more vulnerable to malware and unauthorized modifications.
   remediation: |
@@ -15,13 +15,13 @@ info:
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      csrutil status
-    matchers:
-      - type: word
-        words:
-          - "System Integrity Protection status: disabled."
+- engine:
+  - sh
+  - bash
+  source: |
+    csrutil status
+  matchers:
+  - type: word
+    words:
+    - "System Integrity Protection status: disabled."
 # digest: 4b0a00483046022100a9c95ce47a76fc6365a0b50b12e67d6d2da2a2faecd59065b1b0ded05df9ebc9022100a6877fd0ebd4f9c2a736f424a6a383ce72760683f1fd31826405e1f05e945676:922c64590222798bb761d5b6d8e72950

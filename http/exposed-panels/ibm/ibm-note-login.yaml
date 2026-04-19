@@ -4,9 +4,9 @@ info:
   name: IBM iNotes Login Panel - Detect
   author: dhiyaneshDK,righettod
   severity: info
-  description: IBM iNotes login panel was detected.
+  description: An IBM iNotes login panel was detected, meaning this service is publicly accessible. This finding helps identify your organization's digital footprint. Your IT team should confirm if this public access is intended and necessary.
   reference:
-    - https://www.exploit-db.com/ghdb/7122
+  - https://www.exploit-db.com/ghdb/7122
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,23 +19,23 @@ info:
   tags: ibm,edb,panel,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
-      - '{{BaseURL}}/names.nsf'
-      - '{{BaseURL}}/webredir.nsf'
+- method: GET
+  path:
+  - '{{BaseURL}}'
+  - '{{BaseURL}}/names.nsf'
+  - '{{BaseURL}}/webredir.nsf'
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>IBM iNotes Login</title>'
-          - 'Lotus iNotes Login Screen'
-        condition: or
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>IBM iNotes Login</title>'
+    - 'Lotus iNotes Login Screen'
+    condition: or
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100eff63d27a3eebf53255b729e61866bb6c8a0e17715eec547bd49d667bded1ac102205f713f1aa032338b72f4093776bc4c21a066be28425534892e1badd5b8c5c0f4:922c64590222798bb761d5b6d8e72950

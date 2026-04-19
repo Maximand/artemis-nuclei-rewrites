@@ -4,7 +4,7 @@ info:
   name: Maroc nl User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Maroc nl user name information check was conducted.
+  description: This system reveals if a specific username exists on the maroc.nl platform. This information could be used by attackers to guess valid accounts. The IT team should review if user enumeration can be restricted.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.maroc.nl/forums/members/{{user}}.html"
+- method: GET
+  path:
+  - "https://www.maroc.nl/forums/members/{{user}}.html"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Bekijk Profiel:"
+  - type: word
+    part: body
+    words:
+    - "Bekijk Profiel:"
 # digest: 490a00463044022079752ce841f55d2186cc82220a7fed2944d4f9efce799aeec8619ff147b42b7302204670f9fd3a7eaf65b7f5c5aabc9f40031513d8996bddb94bb92701634ed027b6:922c64590222798bb761d5b6d8e72950

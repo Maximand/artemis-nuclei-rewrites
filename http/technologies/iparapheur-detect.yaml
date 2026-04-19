@@ -4,10 +4,10 @@ info:
   name: Iparapheur - Detect
   author: righettod
   severity: info
-  description: |
-    iparapheur technology was detected.
+  description: |-
+    The system is using Iparapheur technology. This information helps maintain an accurate inventory of software assets, which is crucial for security management. The IT team should ensure this technology is documented and properly managed.
   reference:
-    - https://www.libriciel.fr/logiciels/iparapheur/
+  - https://www.libriciel.fr/logiciels/iparapheur/
   metadata:
     verified: true
     max-request: 1
@@ -15,22 +15,22 @@ info:
   tags: iparapheur,detect,tech,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>iparapheur</title>"
-          - "Libriciel SCOP"
-        condition: and
+  host-redirects: true
+  max-redirects: 2
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>iparapheur</title>"
+    - "Libriciel SCOP"
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502207eb9cf160096d5abe5c94865499b7b6aed2272dfee3128c90b14bbbf1f07d717022100cd678fbede7aec867ccd53b4c1441f55abf3cd3dcb7ea56c7985500eb4e43dae:922c64590222798bb761d5b6d8e72950

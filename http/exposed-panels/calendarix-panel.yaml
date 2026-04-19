@@ -4,7 +4,7 @@ info:
   name: Calendarix Admin Login Panel - Detect
   author: r3dg33k
   severity: info
-  description: Calendarix admin login panel was detected.
+  description: A Calendarix admin login panel was identified. This panel represents a potential entry point for unauthorized access if not adequately protected. The IT team should review its security and access controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -13,18 +13,18 @@ info:
   tags: panel,calendarix,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/calendarix/admin/cal_login.php'
-      - '{{BaseURL}}/calendar/admin/cal_login.php'
+- method: GET
+  path:
+  - '{{BaseURL}}/calendarix/admin/cal_login.php'
+  - '{{BaseURL}}/calendar/admin/cal_login.php'
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        words:
-          - 'Calendarix Admin Login'
+  - type: word
+    words:
+    - 'Calendarix Admin Login'
 # digest: 4b0a00483046022100cd0250d90903d6b9ac650455705f6005d5be97d1ce3e37741f14032e3244975f022100c88485e03ee4be3fa12f9219122a667db4e4005f9eaaa36d35a7969c644f134a:922c64590222798bb761d5b6d8e72950

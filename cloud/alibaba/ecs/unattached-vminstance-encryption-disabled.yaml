@@ -4,12 +4,12 @@ info:
   name: Encryption for VM Instance Disks - Disabled
   author: DhiyaneshDK
   severity: high
-  description: |
-    The encryption for VM instance disks in Alibaba Cloud is currently disabled. This means that the data stored on these disks is not automatically encrypted for enhanced security.
+  description: |-
+    Encryption is disabled for virtual machine disks in Alibaba Cloud. This leaves data on these disks unprotected if unauthorized access occurs. The IT team should enable disk encryption to secure sensitive information.
   reference:
-    - https://www.trendmicro.com/cloudoneconformity/knowledge-base/alibaba-cloud/AlibabaCloud-ECS/encrypt-vm-instance-disks.html
-    - https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-system-disk
-    - https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk
+  - https://www.trendmicro.com/cloudoneconformity/knowledge-base/alibaba-cloud/AlibabaCloud-ECS/encrypt-vm-instance-disks.html
+  - https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-system-disk
+  - https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk
   metadata:
     max-request: 1
     verified: true
@@ -28,39 +28,39 @@ flow: |
 self-contained: true
 
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aliyun ecs DescribeDisks --region $region
+- engine:
+  - sh
+  - bash
+  source: |
+    aliyun ecs DescribeDisks --region $region
 
-    extractors:
-      - type: json
-        name: instanceid
-        internal: true
-        json:
-          - '.Disks.Disk[].InstanceId'
+  extractors:
+  - type: json
+    name: instanceid
+    internal: true
+    json:
+    - '.Disks.Disk[].InstanceId'
 
-  - engine:
-      - sh
-      - bash
+- engine:
+  - sh
+  - bash
 
-    source: |
-      aliyun ecs DescribeDisks --InstanceId $instanceid --region $region
+  source: |
+    aliyun ecs DescribeDisks --InstanceId $instanceid --region $region
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '"Encrypted": false'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '"Encrypted": false'
 
-      - type: word
-        words:
-          - '"InstanceId": ""'
-        negative: true
+  - type: word
+    words:
+    - '"InstanceId": ""'
+    negative: true
 
-    extractors:
-      - type: dsl
-        dsl:
-          - 'instanceid + " Encryption for VM Instance Disks is Disabled"'
+  extractors:
+  - type: dsl
+    dsl:
+    - 'instanceid + " Encryption for VM Instance Disks is Disabled"'
 # digest: 490a00463044022065fc7c09f5a02fdbe644ceaf7fa05f05cc3ef357da65955c28917e0e7f18911c02205ff663b81f41ec4df06ecdaf43243c0b903c4971aca650730e6d51c918037c11:922c64590222798bb761d5b6d8e72950

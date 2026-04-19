@@ -10,20 +10,21 @@ info:
     shodan-query: title:"macOS Server"
   tags: panel,login,macos-server,detect,discovery
 
+  description: An macOS Server administration panel was found. Exposing such panels can increase the risk of unauthorized access to server management functions. The IT team should review if this panel needs to be publicly accessible and restrict access as appropriate.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'macOS Server'
-          - 'apple-system'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'macOS Server'
+    - 'apple-system'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100f673cc81353d99766bd43f1d4ec2a06cd4c68e8f9d86fc69ba31a60fe2ca3727022100b5d059325694be3c35f70264347c31e35cc4909d4096e916e7bab266d60c73c4:922c64590222798bb761d5b6d8e72950

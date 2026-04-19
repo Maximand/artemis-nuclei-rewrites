@@ -8,21 +8,22 @@ info:
     max-request: 1
   tags: miscellaneous,misc,vuln
 
+  description: A Silverlight cross-domain policy file was detected. This file dictates how other websites can interact with your server's resources. Improper configuration could allow unauthorized access to sensitive data. Your IT team should review this policy's settings.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/clientaccesspolicy.xml"
+- method: GET
+  path:
+  - "{{BaseURL}}/clientaccesspolicy.xml"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "<access-policy>"
-          - "<cross-domain-access>"
-          - "domain uri="
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "<access-policy>"
+    - "<cross-domain-access>"
+    - "domain uri="
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210083a9a4251b8e7591d4a4c4392bec7beab036c981821244221feaefac6fedeea402207ebf48ea2c6d4d956639a1e4e5ca7dd9d5c9b00066480655d0a2516345695d4e:922c64590222798bb761d5b6d8e72950

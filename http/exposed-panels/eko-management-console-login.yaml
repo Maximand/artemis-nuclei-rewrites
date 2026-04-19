@@ -4,9 +4,9 @@ info:
   name: Eko Charger Management Console Login Panel - Detect
   author: clem9669
   severity: info
-  description: Eko Charger Management Console login panel was detected.
+  description: An Eko Charger Management Console login panel was detected. This interface could be a target for unauthorized access. The IT team should review its public exposure and ensure appropriate access controls are in place.
   reference:
-    - https://ekoenergetyka.com.pl/software-solutions/
+  - https://ekoenergetyka.com.pl/software-solutions/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,18 +18,18 @@ info:
   tags: panel,eko,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login'
+- method: GET
+  path:
+  - '{{BaseURL}}/login'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title>Charger Management Console</title>"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title>Charger Management Console</title>"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100914a8b4ee569e01749443144d38c7c04dad8e558cfdcf1aa3067caeed6f8903d02210096c56f5838e7f3c593be9aa674cc1a6789f6d5b8a4636bf442704c91244d765c:922c64590222798bb761d5b6d8e72950

@@ -4,10 +4,10 @@ info:
   name: FlowCI Panel - Detect
   author: Adam Crosser
   severity: info
-  description: FlowCI panel was detected.
+  description: A FlowCI panel, used for continuous integration and delivery, was detected. Its presence means it's an accessible system that should be known and managed. The IT team should verify its purpose and ensure it is properly secured.
   reference:
-    - https://github.com/FlowCI/flow-web-x
-    - https://flowci.github.io/#/
+  - https://github.com/FlowCI/flow-web-x
+  - https://flowci.github.io/#/
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -16,17 +16,17 @@ info:
   tags: panel,flowci,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>flow-web-x</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>flow-web-x</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502204d87a0f77beb0a64bc161d42a19d1e825d32094acfef6fe42ed1452f08c06590022100c9d1627be9a83036526acd2ef27d5272b2eaefa397f42b202253e11cad793866:922c64590222798bb761d5b6d8e72950

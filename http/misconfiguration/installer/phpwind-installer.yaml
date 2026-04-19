@@ -4,7 +4,7 @@ info:
   name: phpwind Installer Exposure
   author: tess
   severity: high
-  description: phpwind is susceptible to the Installation page exposure due to misconfiguration.
+  description: The phpwind installation page is publicly accessible. This could allow unauthorized setup or reconfiguration, risking data and system security. The IT team should restrict access to this page.
   classification:
     cpe: cpe:2.3:a:phpwind:phpwind:*:*:*:*:*:*:*:*
   metadata:
@@ -16,27 +16,27 @@ info:
   tags: misconfig,phpwind,exposure,install,vuln
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/install.php?a=check'
+- method: GET
+  path:
+  - '{{BaseURL}}/install.php?a=check'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Powered by phpwind</title>'
-          - '安装'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Powered by phpwind</title>'
+    - '安装'
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - "You have installed. To reinstall, you need to clear the data/install.lock file"
-          - "您已经安装过，需要重新安装请先删除data/install.lock文件"
-        negative: true
+  - type: word
+    part: body
+    words:
+    - "You have installed. To reinstall, you need to clear the data/install.lock file"
+    - "您已经安装过，需要重新安装请先删除data/install.lock文件"
+    negative: true
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402204a4118a5e0fab0d5254569892acf010c1b8d9c89f713eeffbbb8979168b0cdb40220793086885f1448dcaca192a01b328fee6b36f0502609bd149e7a7d33871d2797:922c64590222798bb761d5b6d8e72950

@@ -5,27 +5,28 @@ info:
   author: 0xpugal
   severity: info
   reference:
-    - https://ipinfo.io/developers
+  - https://ipinfo.io/developers
   metadata:
     verified: true
     max-request: 1
   tags: token-spray,ipinfo
 
+  description: An IPinfo API key was detected. Exposed API keys can be misused, leading to unauthorized data access or service charges. The IT team should verify if this key is intentionally public and secure it if not.
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://ipinfo.io/?token={{token}}"
+- method: GET
+  path:
+  - "https://ipinfo.io/?token={{token}}"
 
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"ip"'
-          - '"city"'
-          - '"org"'
-          - '"postal"'
-          - '"timezone"'
-        condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"ip"'
+    - '"city"'
+    - '"org"'
+    - '"postal"'
+    - '"timezone"'
+    condition: and
 # digest: 4b0a00483046022100a73ab0c1f39c97317cb5304b1c6b05e771428a1c9884e29c964e20e6b862068d022100cf15d3b8835d10c347d4e76352b765ae4d432d2925689e4a7668a7028078dbff:922c64590222798bb761d5b6d8e72950

@@ -4,8 +4,8 @@ info:
   name: Nagios Log Server - Detect
   author: ritikchaddha
   severity: info
-  description: |
-    Detects the presence of Nagios Log Server by identifying specific response patterns, HTTP headers, or unique page elements.
+  description: |-
+    A Nagios Log Server interface was detected. This system manages critical log data, and its accessibility could expose infrastructure details or create a target for attackers. The IT team should verify its intended exposure and security.
   metadata:
     verified: true
     max-request: 1
@@ -14,15 +14,15 @@ info:
   tags: panel,nagios,nagios-logserver,login,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers:
-      - type: word
-        part: response
-        words:
-          - "Nagios Log Server"
-          - "/nagioslogserver/"
-        condition: or
+  matchers:
+  - type: word
+    part: response
+    words:
+    - "Nagios Log Server"
+    - "/nagioslogserver/"
+    condition: or
 # digest: 4b0a00483046022100f57bdd872a3d734b27df9d1f40395b8e7ee8b4183ad83d6ec5d66ac79652fba2022100ac53e655f0264b07ce41caa3b32272f3c0be8cebbbeb32d5968bae66986dfa44:922c64590222798bb761d5b6d8e72950

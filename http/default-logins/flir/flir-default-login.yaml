@@ -4,9 +4,9 @@ info:
   name: Flir Default Login
   author: pikpikcu
   severity: medium
-  description: Flir default login credentials (admin/admin) were discovered.
+  description: A Flir device is using default 'admin/admin' login credentials. This poses a significant security risk, as unauthorized users could easily gain access, potentially compromising data or system integrity. The IT team should change these default credentials immediately.
   reference:
-    - https://securitycamcenter.com/flir-default-password/
+  - https://securitycamcenter.com/flir-default-password/
   classification:
     cwe-id: CWE-798
   metadata:
@@ -14,36 +14,36 @@ info:
   tags: default-login,flir,camera,iot,vuln
 
 http:
-  - raw:
-      - |
-        POST /login/dologin HTTP/1.1
-        Host: {{Hostname}}
-        Accept: */*
-        Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+- raw:
+  - |
+    POST /login/dologin HTTP/1.1
+    Host: {{Hostname}}
+    Accept: */*
+    Content-Type: application/x-www-form-urlencoded; charset=UTF-8
 
-        user_name={{username}}&user_password={{password}}
+    user_name={{username}}&user_password={{password}}
 
-    payloads:
-      username:
-        - admin
-      password:
-        - admin
-    attack: pitchfork
+  payloads:
+    username:
+    - admin
+    password:
+    - admin
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '"success"'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '"success"'
 
-      - type: dsl
-        dsl:
-          - contains(tolower(header), 'text/html')
-          - contains(tolower(header), 'phpsessid')
-          - contains(tolower(header), 'showcameraid')
-        condition: and
+  - type: dsl
+    dsl:
+    - contains(tolower(header), 'text/html')
+    - contains(tolower(header), 'phpsessid')
+    - contains(tolower(header), 'showcameraid')
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100afddbcb27d64395a954c03b95547f6b80519581633181cee9faf68d2dab5292002210085a4aef1add8c341e6f48327fc140dd7eff66496b79f99490136fbadd17c36e6:922c64590222798bb761d5b6d8e72950

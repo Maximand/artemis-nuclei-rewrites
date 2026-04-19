@@ -4,7 +4,7 @@ info:
   name: SAS Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: SAS login panel has been detected.
+  description: A SAS login panel was detected. While not a vulnerability, exposed login pages can attract unauthorized access attempts. The IT team should review if this panel needs to be publicly accessible and restrict access if not.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -19,17 +19,17 @@ info:
   tags: sas,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/SASLogon/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/SASLogon/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "SAS&reg; Logon Manager"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "SAS&reg; Logon Manager"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402206ab79eeb38753bb39588322765eb8578500daef85131394c11e78bd0a2d3b55f022043695877e6d93cb3c72ec06279e62c212d34a66357b11d968d99a7d60f0095b3:922c64590222798bb761d5b6d8e72950

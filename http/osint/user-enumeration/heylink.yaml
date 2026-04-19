@@ -4,7 +4,7 @@ info:
   name: Heylink User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Heylink user name information check was conducted.
+  description: This finding indicates that a Heylink user name associated with your organization is publicly discoverable. Public user names can be used by attackers to gather information for social engineering or targeted phishing attempts. Your IT team should be aware of this public information and assess its potential impact.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://heylink.me/{{user}}/"
+- method: GET
+  path:
+  - "https://heylink.me/{{user}}/"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "HeyLink.me |"
+  - type: word
+    part: body
+    words:
+    - "HeyLink.me |"
 # digest: 4b0a00483046022100cd488c48bf14ff9d67b70162de64ae5e131383bfe8d49373484194b84b295eff022100f2fa580c692777da2f3e27930e9bfdafddf52ec7e5d33bb412377e2ea1b1735e:922c64590222798bb761d5b6d8e72950

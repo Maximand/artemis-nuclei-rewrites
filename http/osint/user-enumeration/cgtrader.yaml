@@ -4,7 +4,7 @@ info:
   name: CGTrader User Name Information - Detect
   author: princechaddha,rxerium
   severity: info
-  description: CGTrader user name information check was conducted.
+  description: This finding indicates that a specific username was found to exist on the CGTrader platform. Publicly available usernames can be used by attackers to gather information for targeted phishing or social engineering. The IT team should be aware of this public information and educate staff on potential risks.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,18 +17,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.cgtrader.com/{{user}}"
+- method: GET
+  path:
+  - "https://www.cgtrader.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "3D Model Designer | CGTrader"
+  - type: word
+    part: body
+    words:
+    - "3D Model Designer | CGTrader"
 # digest: 4a0a0047304502201effcebd0a44abe98217743f92462b30353fd1c2cd29b103f8960b0b7ce4c91f022100948db240cbdda141a3e02303d236ad8fd75c2f71b06d911191d986aeb876d07b:922c64590222798bb761d5b6d8e72950

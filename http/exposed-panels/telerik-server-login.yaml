@@ -4,7 +4,7 @@ info:
   name: Telerik Report Server Login Panel - Detect
   author: ritikchaddha
   severity: info
-  description: Telerik Report Server login panel was detected.
+  description: A Telerik Report Server login panel was found. This indicates the system is accessible, which could be a target for unauthorized access if not properly secured. The IT team should verify its intended exposure and security controls.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,20 +18,20 @@ info:
   tags: telerik,panel,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/Account/Login"
+- method: GET
+  path:
+  - "{{BaseURL}}/Account/Login"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "Telerik Report Server"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "Telerik Report Server"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100bbd83b206c398932e0e0474f7c9075aaffd60689ababe9f224b0361a2608af6b022100858150c1bd6e1f699fca8b59e506c1a18b1035a3e757a7d94634dd7cb7d9a909:922c64590222798bb761d5b6d8e72950

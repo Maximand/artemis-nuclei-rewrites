@@ -4,32 +4,32 @@ info:
   name: lastpass phishing Detection
   author: rxerium
   severity: info
-  description: |
-    A lastpass phishing website was detected
+  description: |-
+    A fake LastPass login page was found online. This site could trick users into giving away their LastPass passwords, leading to account compromise. The IT team should alert users and monitor for related threats.
   reference:
-    - https://lastpass.com
+  - https://lastpass.com
   metadata:
     max-request: 1
   tags: phishing,lastpass,osint,discovery
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    host-redirects: true
-    max-redirects: 2
+  host-redirects: true
+  max-redirects: 2
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '#1 Password Manager &amp; Vault App with Single-Sign On &amp; MFA Solutions - LastPass'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '#1 Password Manager &amp; Vault App with Single-Sign On &amp; MFA Solutions - LastPass'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 
-      - type: dsl
-        dsl:
-          - '!contains(host,"lastpass.com")'
+  - type: dsl
+    dsl:
+    - '!contains(host,"lastpass.com")'
 # digest: 4a0a00473045022061e7c6d529e611a7c7223a74e6273e878f7e9c42f3bfb0ec35cb3f78205b5da80221008619aa5599ed93a02ae34c3f2dba90536e2f15d94077b56250f8b8d7fc71b2d6:922c64590222798bb761d5b6d8e72950

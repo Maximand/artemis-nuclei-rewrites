@@ -4,7 +4,7 @@ info:
   name: Gitea User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Gitea user name information check was conducted.
+  description: The Gitea system is revealing user names. This information could be used by attackers to identify and target individuals within the organization. The IT team should review Gitea's configuration to limit public exposure of user names.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://gitea.com/{{user}}"
+- method: GET
+  path:
+  - "https://gitea.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "(Git with a cup of tea)"
+  - type: word
+    part: body
+    words:
+    - "(Git with a cup of tea)"
 # digest: 4b0a00483046022100fb16ff2867d6bc9b5e5a1c28de2f06523b457497bba331177ddd43fa775df261022100dbc0381798dad545eddc584affe839df0b430730ca15dff7997a6f33d89a5063:922c64590222798bb761d5b6d8e72950

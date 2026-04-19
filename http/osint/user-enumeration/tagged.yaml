@@ -4,7 +4,7 @@ info:
   name: Tagged User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Tagged user name information check was conducted.
+  description: Publicly available user names linked to your organization were detected. This information could aid social engineering or targeted attacks. IT staff should review public data exposure and privacy settings.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://secure.tagged.com/{{user}}"
+- method: GET
+  path:
+  - "https://secure.tagged.com/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "s Profile</title>"
+  - type: word
+    part: body
+    words:
+    - "s Profile</title>"
 # digest: 4a0a00473045022100cfac4358d9bdd5a7ebf98e93327d3ffbb38ef04389c298d6773d85da8ae7442f02205835bcc86b076d34643d05e1a46fc65f6af7216c3e5694faba1eed4c22693f11:922c64590222798bb761d5b6d8e72950

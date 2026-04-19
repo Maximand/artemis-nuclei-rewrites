@@ -4,7 +4,7 @@ info:
   name: Joomla! Manifest File - Disclosure
   author: oppsec
   severity: medium
-  description: A Joomla! Manifest file was discovered. joomla.xml is a file which stores information about installed Joomla!, such as version, files, and paths.
+  description: A Joomla! manifest file (joomla.xml) is publicly accessible, disclosing system information like version and file paths. This information could be used by attackers to find weaknesses. The IT team should restrict access to this file.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -14,24 +14,24 @@ info:
   tags: miscellaneous,misc,joomla,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/administrator/manifests/files/joomla.xml"
+- method: GET
+  path:
+  - "{{BaseURL}}/administrator/manifests/files/joomla.xml"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "admin@joomla.org"
-          - "www.joomla.org"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "admin@joomla.org"
+    - "www.joomla.org"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "application/xml"
+  - type: word
+    part: header
+    words:
+    - "application/xml"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100e134665f11fb2028ba449390a6288dc269454fb2eddad5bf8c750933592d2771022054c0f4d8c27a9a4683c12ba0f7d63a3165c6c9783a335429375954e1d6530497:922c64590222798bb761d5b6d8e72950

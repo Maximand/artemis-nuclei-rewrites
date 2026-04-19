@@ -4,11 +4,11 @@ info:
   name: Overseerr Panel - Detect
   author: rxerium
   severity: info
-  description: |
-    Overseerr is a request management and media discovery tool built to work with your existing Plex ecosystem.
+  description: |-
+    An Overseerr panel, a tool for managing media requests, was found to be accessible. Identifying publicly accessible services is important for maintaining a clear inventory of your digital assets and managing potential exposure. The IT team should review its purpose and confirm if this access is intended.
   reference:
-    - https://overseerr.dev/
-    - https://github.com/sct/overseerr
+  - https://overseerr.dev/
+  - https://github.com/sct/overseerr
   metadata:
     verified: true
     max-request: 1
@@ -16,18 +16,18 @@ info:
   tags: panel,overseerr,detect,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/login"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Sign In - Overseerr"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Sign In - Overseerr"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220170f2125c5549d05d318d62fd4cf31c0298673731f4b42f37955a8192493bd48022006e093b3bc6f3167d93d67bcea80da4d13f160ffb1befa35b19463ae547b5259:922c64590222798bb761d5b6d8e72950

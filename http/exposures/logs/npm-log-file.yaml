@@ -4,9 +4,9 @@ info:
   name: Publicly accessible NPM Log file
   author: sheikhrishad,DhiyaneshDk
   severity: low
-  description: NPM log file is exposed to external users.
+  description: An NPM log file is publicly accessible, which could expose sensitive system details. This increases the risk of unauthorized access or further attacks. The IT team should review and restrict access to this file.
   reference:
-    - https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt
+  - https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt
   classification:
     cpe: cpe:2.3:a:npmjs:npm:*:*:*:*:*:*:*:*
   metadata:
@@ -18,20 +18,20 @@ info:
   tags: npm,logs,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/npm-debug.log"
-      - "{{BaseURL}}/assets/npm-debug.log"
+- method: GET
+  path:
+  - "{{BaseURL}}/npm-debug.log"
+  - "{{BaseURL}}/assets/npm-debug.log"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - "info it worked if it ends with ok"
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - "info it worked if it ends with ok"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402206b7d7e88fe100e1197f01d09ab2c57988a82ef8dbbe466d3c7ce3462f15b6cd002203280654f24c539afebee95bd0dadbb7331ba3c4e75ac3ef77ba4d804ff23bf28:922c64590222798bb761d5b6d8e72950

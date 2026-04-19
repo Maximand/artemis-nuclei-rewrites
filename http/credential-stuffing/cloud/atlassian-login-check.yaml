@@ -4,9 +4,9 @@ info:
   name: Atlassian Login Check
   author: parthmalhotra,pdresearch
   severity: critical
-  description: Checks for a valid atlassian account.
+  description: A valid Atlassian account was identified. This suggests compromised credentials might be used for unauthorized access to your Atlassian services. The IT team should investigate this finding and review login activity for suspicious patterns.
   reference:
-    - https://owasp.org/www-community/attacks/Credential_stuffing
+  - https://owasp.org/www-community/attacks/Credential_stuffing
   metadata:
     max-request: 1
   tags: cloud,creds-stuffing,login-check,atlassian,vuln
@@ -14,31 +14,31 @@ info:
 self-contained: true
 
 http:
-  - raw:
-      - |
-        POST https://auth.atlassian.com/co/authenticate HTTP/1.1
-        Host: auth.atlassian.com
-        Content-Type: application/json
-        Origin: https://id.atlassian.com
-        Referer: https://id.atlassian.com/
+- raw:
+  - |
+    POST https://auth.atlassian.com/co/authenticate HTTP/1.1
+    Host: auth.atlassian.com
+    Content-Type: application/json
+    Origin: https://id.atlassian.com
+    Referer: https://id.atlassian.com/
 
-        {"username":"{{username}}","password":"{{password}}","state":{"csrfToken":"{{rand_text_alpha(10, "")}}"}}
+    {"username":"{{username}}","password":"{{password}}","state":{"csrfToken":"{{rand_text_alpha(10, "")}}"}}
 
-    extractors:
-      - type: dsl
-        dsl:
-          - username
-          - password
-    attack: pitchfork
+  extractors:
+  - type: dsl
+    dsl:
+    - username
+    - password
+  attack: pitchfork
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '"error_description":"Wrong email or password."'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '"error_description":"Wrong email or password."'
 
-      - type: status
-        status:
-          - 403
+  - type: status
+    status:
+    - 403
 # digest: 4b0a00483046022100e7c3bec3e8c7d028b9b7d5fb84b048d3c73adab2b1759758e9c9d8ceab51e5a5022100a4277a8deb1ab1fabf5e60e61f176e2bf2c9ba52f47a042436db6c324716abab:922c64590222798bb761d5b6d8e72950

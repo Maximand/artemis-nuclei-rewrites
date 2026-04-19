@@ -5,7 +5,7 @@ info:
   author: For3stCo1d
   severity: info
   reference:
-    - https://github.com/apache/ranger
+  - https://github.com/apache/ranger
   classification:
     cpe: cpe:2.3:a:apache:ranger:*:*:*:*:*:*:*:*
   metadata:
@@ -15,23 +15,24 @@ info:
     shodan-query: http.title:"Ranger - Sign In"
   tags: tech,apache,ranger,discovery
 
+  description: Apache Ranger, a data security and governance platform, was identified on this system. Knowing all installed software is crucial for maintaining an accurate asset inventory and managing potential security risks. The IT team should verify this installation is authorized and properly configured.
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/login.jsp'
-      - "{{BaseURL}}/images/favicon.ico"
+- method: GET
+  path:
+  - '{{BaseURL}}/login.jsp'
+  - "{{BaseURL}}/images/favicon.ico"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<title> Ranger - Sign In</title>"
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "<title> Ranger - Sign In</title>"
 
-      - type: dsl
-        name: favicon
-        dsl:
-          - "status_code==200 && ('1302629996' == mmh3(base64_py(body)))"
+  - type: dsl
+    name: favicon
+    dsl:
+    - "status_code==200 && ('1302629996' == mmh3(base64_py(body)))"
 # digest: 490a00463044022065c40b0822e16394c6916db9f9fdca99f71e5a4e6c365f5d3890d6de8837f45c022017c45e7c1ab267db919d7fef286d684aec65101e28abe3387365baa74f30a2d8:922c64590222798bb761d5b6d8e72950

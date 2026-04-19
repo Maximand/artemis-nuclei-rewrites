@@ -4,7 +4,7 @@ info:
   name: Magento Installation Wizard
   author: DhiyaneshDk
   severity: high
-  description: Magento is susceptible to the Installation page exposure due to misconfiguration.
+  description: The Magento installation page is publicly accessible. This exposure could allow unauthorized individuals to set up or compromise the system. The IT team should remove or restrict access to this page immediately.
   classification:
     cpe: cpe:2.3:a:magento:magento:*:*:*:*:*:*:*:*
   metadata:
@@ -16,25 +16,25 @@ info:
   tags: misconfig,magento,install,exposure,vuln
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/index.php/install/"
+- method: GET
+  path:
+  - "{{BaseURL}}/index.php/install/"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Magento Installation Wizard"
-          - "Welcome to Magento's Installation Wizard!"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Magento Installation Wizard"
+    - "Welcome to Magento's Installation Wizard!"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402200c393f9fe54bb866028110951b98c362e2c99608c04cff339b094e17e4b9ce9f02207ef212a3fdd85946051d1e66664de0d01853663f5b22c7fa15fef13de99a3a58:922c64590222798bb761d5b6d8e72950

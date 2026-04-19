@@ -4,7 +4,7 @@ info:
   name: Steemit User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Steemit user name information check was conducted.
+  description: A username linked to the organization was discovered on the Steemit platform. This public information can be used for intelligence gathering or social engineering. The IT security team should review the organization's digital footprint and social media policies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://steemit.com/@{{user}}"
+- method: GET
+  path:
+  - "https://steemit.com/@{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "blog"
+  - type: word
+    part: body
+    words:
+    - "blog"
 # digest: 4b0a00483046022100fcd31098638f83f61b4be7f83a880d614ab628124ff448308920634ae743a905022100d98781ab9ac2be4792bec39f5e3f01d7f4e666b07611ccb62789816720c7348c:922c64590222798bb761d5b6d8e72950

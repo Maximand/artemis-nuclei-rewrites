@@ -8,22 +8,23 @@ info:
     max-request: 1
   tags: config,misconfig,vuln
 
+  description: The server is exposing its PHP-FPM status page, which reveals internal system information. This could help attackers understand your infrastructure and identify vulnerabilities. Your IT team should review and restrict access to this page.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/status?full"
+- method: GET
+  path:
+  - "{{BaseURL}}/status?full"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'pool:'
-          - 'process manager:'
-          - 'start time:'
-          - 'pid:'
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - 'pool:'
+    - 'process manager:'
+    - 'start time:'
+    - 'pid:'
+    condition: and
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a00473045022100f8a57c4b0e6f086b73d5fd57bf589befc57fc6e688a7b7fe804efec949aa52bc02206e8604fb9a2cbbc27e36c3981a8da56a1d158d618a1f3d3e6244516c5b3ff23d:922c64590222798bb761d5b6d8e72950

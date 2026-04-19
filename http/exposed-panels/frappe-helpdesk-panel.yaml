@@ -4,11 +4,11 @@ info:
   name: Frappe Helpdesk Login Panel - Detect
   author: righettod
   severity: info
-  description: |
-    Frappe Helpdesk products was detected.
+  description: |-
+    A Frappe Helpdesk login panel was found accessible from the internet. This indicates a system that may require review for appropriate access controls and security. The IT team should verify its intended exposure and security.
   reference:
-    - https://frappe.io/helpdesk
-    - https://github.com/frappe/helpdesk
+  - https://frappe.io/helpdesk
+  - https://github.com/frappe/helpdesk
   metadata:
     max-request: 1
     verified: true
@@ -16,21 +16,21 @@ info:
   tags: panel,frappe,login,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/helpdesk/login"
+- method: GET
+  path:
+  - "{{BaseURL}}/helpdesk/login"
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_all(to_lower(body), "/helpdesk/", "frappe")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_all(to_lower(body), "/helpdesk/", "frappe")'
+    condition: and
 
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - '(?i)helpdesk_version\s*=\s*"([0-9.]+)"'
+  extractors:
+  - type: regex
+    part: body
+    group: 1
+    regex:
+    - '(?i)helpdesk_version\s*=\s*"([0-9.]+)"'
 # digest: 4a0a00473045022012eac45d7bbc4c7e6e0c6f0d19c5aabe0842d9a2569e8512867b0a4b7cae094d022100b5d1773bb4a2ee02ce4a719ea7ab0020ca26990ad5197087263f81df678b9353:922c64590222798bb761d5b6d8e72950

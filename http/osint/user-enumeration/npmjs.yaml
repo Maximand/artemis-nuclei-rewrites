@@ -4,7 +4,7 @@ info:
   name: NPMjs User Name Information - Detect
   author: olearycrew
   severity: info
-  description: NPMjs user name information check was conducted.
+  description: It's possible to confirm if a specific username exists on npmjs.com. This public information could help attackers identify valid accounts for targeted attacks. IT teams should be aware of this and ensure strong authentication, like MFA, is used for npmjs accounts.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.npmjs.com/~{{user}}"
+- method: GET
+  path:
+  - "https://www.npmjs.com/~{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - 'Your profile picture'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - 'Your profile picture'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4a0a0047304502210094725d7dfee028a0e9500edac754375d33e3bfaf3395bbd304a93bff5dc51c3102200f0e35881295f18af282961cfa729c4a5b658bd9362573a29580afec6b5aa59e:922c64590222798bb761d5b6d8e72950

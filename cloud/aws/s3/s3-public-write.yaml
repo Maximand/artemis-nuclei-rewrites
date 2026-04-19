@@ -3,10 +3,10 @@ info:
   name: S3 Bucket with Public WRITE Access
   author: princechaddha
   severity: critical
-  description: |
-    Checks if Amazon S3 buckets are secured against public WRITE access, preventing unauthorized modifications to access control permissions.
+  description: |-
+    An S3 storage bucket is configured to allow public write access, meaning anyone can modify or delete its contents. This creates a high risk of data loss or corruption. The IT team should review and restrict public write access immediately.
   reference:
-    - https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-acl.html
+  - https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-acl.html
   metadata:
     max-request: 2
   tags: cloud,devops,aws,amazon,s3,aws-cloud-config
@@ -20,32 +20,32 @@ flow: |
 
 self-contained: true
 code:
-  - engine:
-      - sh
-      - bash
-    source: |
-      aws s3api list-buckets --query 'Buckets[*].Name'
+- engine:
+  - sh
+  - bash
+  source: |
+    aws s3api list-buckets --query 'Buckets[*].Name'
 
-    extractors:
-      - type: json # type of the extractor
-        internal: true
-        name: buckets
-        json:
-          - '.[]'
+  extractors:
+  - type: json     # type of the extractor
+    internal: true
+    name: buckets
+    json:
+    - '.[]'
 
-  - engine:
-      - sh
-      - bash
-    source: |
-        aws s3api get-bucket-acl --bucket $bucket --query 'Grants[?(Grantee.URI==`http://acs.amazonaws.com/groups/global/AllUsers`)]'
+- engine:
+  - sh
+  - bash
+  source: |
+    aws s3api get-bucket-acl --bucket $bucket --query 'Grants[?(Grantee.URI==`http://acs.amazonaws.com/groups/global/AllUsers`)]'
 
-    matchers:
-      - type: word
-        words:
-          - '"Permission": "WRITE"'
+  matchers:
+  - type: word
+    words:
+    - '"Permission": "WRITE"'
 
-    extractors:
-      - type: dsl
-        dsl:
-          - '"The S3 bucket " + bucket +" have public WRITE access"'
+  extractors:
+  - type: dsl
+    dsl:
+    - '"The S3 bucket " + bucket +" have public WRITE access"'
 # digest: 4b0a00483046022100d99877590e07d7434dce5334e556640c79137c44c1364159f577d1cb4e7ea6c60221009aaa5f2b574545b10e528d89cc49c9d1c7b6ebbfe35467b3d948ec9a7a36b935:922c64590222798bb761d5b6d8e72950

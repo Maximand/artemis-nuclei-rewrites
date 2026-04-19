@@ -4,10 +4,10 @@ info:
   name: Apache Spark Environment - Exposure
   author: 0x_Akoko
   severity: medium
-  description: |
-    Detected Apache Spark Web UI exposed environment variables and application information without authentication, potentially revealing sensitive configuration details.
+  description: |-
+    The Apache Spark Web UI is openly exposing environment variables and application details without authentication. This could reveal sensitive system configurations. The IT team should review and secure access to this interface.
   reference:
-    - https://spark.apache.org/docs/latest/monitoring.html
+  - https://spark.apache.org/docs/latest/monitoring.html
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
     cvss-score: 5.3
@@ -19,18 +19,18 @@ info:
   tags: apache,spark,missconfig,environment,bigdata
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/api/v1/applications"
-      - "{{BaseURL}}/environment/"
+- method: GET
+  path:
+  - "{{BaseURL}}/api/v1/applications"
+  - "{{BaseURL}}/environment/"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code == 200'
-          - 'contains_all(body, "Spark", "Java")'
-          - 'contains_any(body, "sparkProperties", "appSparkVersion", "Runtime Information", "Spark Properties", "spark.app.name", "sparkUser")'
-        condition: and
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code == 200'
+    - 'contains_all(body, "Spark", "Java")'
+    - 'contains_any(body, "sparkProperties", "appSparkVersion", "Runtime Information", "Spark Properties", "spark.app.name", "sparkUser")'
+    condition: and
 # digest: 490a00463044022078924ea1f80ad9044d298b2fc19bde312887fdf1adee260d521984c67ea45e5a02207dc1f787ff35c335bb3aec138f058b9d30eb62dfc31ec239d331f67e24c53fbf:922c64590222798bb761d5b6d8e72950

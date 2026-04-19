@@ -4,7 +4,7 @@ info:
   name: Gira HomeServer 4 Login Panel - Detect
   author: tess
   severity: info
-  description: Gira HomeServer 4 login panel was detected.
+  description: The Gira HomeServer 4 login panel is accessible online. This makes it visible to potential attackers, increasing the risk of unauthorized access to your smart home systems. The IT team should verify if this exposure is intended and ensure robust security measures are in place.
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -18,25 +18,25 @@ info:
   tags: panel,gira,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Gira HomeServer 4"
-          - "Home page"
-        condition: and
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Gira HomeServer 4"
+    - "Home page"
+    condition: and
 
-      - type: word
-        part: header
-        words:
-          - "text/html"
+  - type: word
+    part: header
+    words:
+    - "text/html"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a0048304602210087b4578c9fa9a782ff15377f1a4e867db35f5e86dfff55420b7d160802f148d1022100c2e0fbc8d298f6ef712a6b812f748988156a661889bf456c1654a25de6548a27:922c64590222798bb761d5b6d8e72950

@@ -4,7 +4,7 @@ info:
   name: Opensource User Name Information - Detect
   author: dwisiswant0
   severity: info
-  description: Opensource user name information check was conducted.
+  description: User names linked to your organization were found publicly available online. This information could be used by attackers to guess passwords or target individuals with phishing attempts. Your IT team should review what information is publicly accessible and restrict it where possible.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,18 +16,18 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://opensource.com/users/{{user}}"
+- method: GET
+  path:
+  - "https://opensource.com/users/{{user}}"
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "| Opensource.com"
+  - type: word
+    part: body
+    words:
+    - "| Opensource.com"
 # digest: 4b0a004830460221008f984d1786902231a84af0256687e40c2d8ed89c0e686f81d1b2856cbcfada8f022100c90fdb0e44ed80ba6994a5c94e30b2d29f74d662d05b98bd240906397857a136:922c64590222798bb761d5b6d8e72950

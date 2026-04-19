@@ -3,11 +3,11 @@ id: worksite-takeover-workflow
 info:
   name: Worksite Takeover Workflow
   author: pdteam
-  description: A simple workflow that runs DNS based detection to filter hosts running Worksite and do further HTTP based check to confirm takeover.
+  description: This system appears to be running 'Worksite' and may be vulnerable to a 'takeover'. A takeover means unauthorized control, risking data and operational disruption. The IT team should urgently investigate and secure the Worksite application.
   reference:
-    - https://melbadry9.gitbook.io/blog/dangling-dns/xyz-services/ddns-worksites
+  - https://melbadry9.gitbook.io/blog/dangling-dns/xyz-services/ddns-worksites
 
 workflows:
-  - template: dns/worksites-detection.yaml
-    subtemplates:
-      - template: http/takeovers/worksites-takeover.yaml
+- template: dns/worksites-detection.yaml
+  subtemplates:
+  - template: http/takeovers/worksites-takeover.yaml

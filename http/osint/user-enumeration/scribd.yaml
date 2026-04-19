@@ -4,7 +4,7 @@ info:
   name: Scribd User Name Information - Detect
   author: princechaddha,rxerium
   severity: info
-  description: Scribd user name information check was conducted.
+  description: It's possible to confirm if a username exists on Scribd. This information can be used by malicious actors for reconnaissance, aiding in social engineering or targeted phishing. The IT team should assess if this public information exposure poses an unacceptable risk and explore mitigation strategies.
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -17,21 +17,21 @@ info:
 self-contained: true
 
 http:
-  - method: GET
-    path:
-      - "https://www.scribd.com/{{user}}"
-    redirects: true
-    max-redirects: 1
+- method: GET
+  path:
+  - "https://www.scribd.com/{{user}}"
+  redirects: true
+  max-redirects: 1
 
-    matchers-condition: and
-    matchers:
-      - type: status
-        status:
-          - 200
+  matchers-condition: and
+  matchers:
+  - type: status
+    status:
+    - 200
 
-      - type: word
-        part: body
-        words:
-          - "Scribd"
-          - "user-profile"
+  - type: word
+    part: body
+    words:
+    - "Scribd"
+    - "user-profile"
 # digest: 4a0a0047304502204cf0b02424faca7c4d3128afe30b91471525f250fe27a432f0262cfe09a06409022100bf7c9bcffbf5224bc3dcbb16c987a234c5f392e5185b6fea4b1206814542df5e:922c64590222798bb761d5b6d8e72950

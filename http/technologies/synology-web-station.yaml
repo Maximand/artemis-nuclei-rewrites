@@ -4,9 +4,9 @@ info:
   name: Synology Web Station Page - Detect
   author: dhiyaneshDK
   severity: info
-  description: Synology Web Station page was detected.
+  description: Synology Web Station was detected. This identifies a system component that needs to be included in your organization's IT asset inventory. The IT team should ensure it is properly managed and secured.
   reference:
-    - https://www.exploit-db.com/ghdb/7125
+  - https://www.exploit-db.com/ghdb/7125
   classification:
     cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cvss-score: 0
@@ -16,17 +16,17 @@ info:
   tags: tech,synology,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>Hello! Welcome to Synology Web Station!</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    words:
+    - '<title>Hello! Welcome to Synology Web Station!</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a0046304402201c9362afc08e257bacc097a0adde837e21dcae3e45e0e9373e4e87d52b6b2c8b022036923ad48ff0e5819807f0dc385370211e189db5d1486342fc62bccdb78e66bf:922c64590222798bb761d5b6d8e72950

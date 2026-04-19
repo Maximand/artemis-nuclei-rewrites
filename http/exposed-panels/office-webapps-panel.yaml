@@ -4,9 +4,9 @@ info:
   name: Office Web Apps Server Panel - Detect
   author: DhiyaneshDK
   severity: info
-  description: Microsoft Office Web App Login Panel was discovered.
+  description: A Microsoft Office Web Apps login panel has been detected. While not a direct vulnerability, its public presence reveals an active service that could be targeted. The IT team should review if this panel requires public access and ensure it is adequately secured.
   reference:
-    - https://www.microsoft.com/en-in/microsoft-365/free-office-online-for-the-web
+  - https://www.microsoft.com/en-in/microsoft-365/free-office-online-for-the-web
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-668
@@ -17,32 +17,32 @@ info:
     vendor: microsoft
     product: office_web_apps_server
     shodan-query:
-      - html:"Provide a link that opens Word"
-      - http.html:"provide a link that opens word"
+    - html:"Provide a link that opens Word"
+    - http.html:"provide a link that opens word"
     fofa-query: body="provide a link that opens word"
   tags: panel,office-webapps,login,microsoft,discovery
 
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}/op/generate.aspx"
-      - "{{BaseURL}}/op/wrongfiletype.htm"
+- method: GET
+  path:
+  - "{{BaseURL}}/op/generate.aspx"
+  - "{{BaseURL}}/op/wrongfiletype.htm"
 
-    stop-at-first-match: true
+  stop-at-first-match: true
 
-    matchers-condition: or
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "Provide a link that opens Word"
-          - "PowerPoint files in a web browser"
-        condition: and
+  matchers-condition: or
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "Provide a link that opens Word"
+    - "PowerPoint files in a web browser"
+    condition: and
 
-      - type: word
-        part: body
-        words:
-          - "_OFUError"
-          - "Wrong file type"
-        condition: and
+  - type: word
+    part: body
+    words:
+    - "_OFUError"
+    - "Wrong file type"
+    condition: and
 # digest: 490a0046304402201e1cb00b45bee90f8fab6978c5de99446d08eec40b223521d3b4dcc5caac35580220223ac3d9b655ae52f51e47d952bf493490d40077ac77e164a459c1aa827d0410:922c64590222798bb761d5b6d8e72950

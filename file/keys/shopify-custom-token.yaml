@@ -5,12 +5,13 @@ info:
   author: gaurang
   severity: high
   tags: file,keys,token
+  description: A Shopify custom app access token was found. This token grants significant control over your Shopify store, making its exposure a critical security risk for data and operations. The IT team should immediately secure and rotate this token.
 file:
-  - extensions:
-      - all
+- extensions:
+  - all
 
-    extractors:
-      - type: regex
-        regex:
-          - "shpca_[a-fA-F0-9]{32}"
+  extractors:
+  - type: regex
+    regex:
+    - "shpca_[a-fA-F0-9]{32}"
 # digest: 4a0a00473045022016a7f01e97e51ee648fc4dbfbf7cf33187ed94b17edd120268ca4991bce6b286022100d66b3de44799bcd6c6303a763b1b8054e9854e5581be81678e91567c42f50e71:922c64590222798bb761d5b6d8e72950

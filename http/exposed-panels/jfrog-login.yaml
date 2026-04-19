@@ -4,10 +4,10 @@ info:
   name: JFrog Login Panel - Detect
   author: dhiyaneshDK
   severity: info
-  description: |
-    JFrog login panel was detected.
+  description: |-
+    A JFrog login panel was detected, indicating an accessible JFrog service. The IT team should confirm if this exposure is intentional and ensure robust authentication and access controls are applied to prevent unauthorized access.
   reference:
-    - https://www.exploit-db.com/ghdb/6797
+  - https://www.exploit-db.com/ghdb/6797
   classification:
     cvss-metrics: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
     cwe-id: CWE-200
@@ -21,16 +21,16 @@ info:
   tags: panel,jfrog,edb,detect,login,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}/ui/login/'
-      - '{{BaseURL}}/ui/favicon.ico'
+- method: GET
+  path:
+  - '{{BaseURL}}/ui/login/'
+  - '{{BaseURL}}/ui/favicon.ico'
 
-    stop-at-first-match: true
-    matchers:
-      - type: dsl
-        dsl:
-          - 'status_code==200 && contains(body, "<title>JFrog")'
-          - "status_code==200 && (\"-595620639\" == mmh3(base64_py(body)))"
-        condition: or
+  stop-at-first-match: true
+  matchers:
+  - type: dsl
+    dsl:
+    - 'status_code==200 && contains(body, "<title>JFrog")'
+    - "status_code==200 && (\"-595620639\" == mmh3(base64_py(body)))"
+    condition: or
 # digest: 4b0a00483046022100ff8067f3497f69e4ba9c668fe810f1c5d3c4f7cb9e432bcbeae7229a6b38619f022100a7adabe599ec058f98f2ac2ffc0d351d718d5c0f910fa5f719ab1d324ab78e3d:922c64590222798bb761d5b6d8e72950

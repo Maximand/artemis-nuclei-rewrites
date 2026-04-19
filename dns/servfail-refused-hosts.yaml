@@ -4,7 +4,7 @@ info:
   name: DNS Servfail Host Finder
   author: pdteam
   severity: info
-  description: A DNS ServFail error occurred. ServFail errors occur when there is an error communicating with a DNS server. This could have a number of causes, including an error on the DNS server itself, or a temporary networking issue.
+  description: A DNS server reported a 'ServFail' error, meaning it couldn't process the request. This can disrupt access to services. The IT team should investigate the DNS server or network for issues.
   classification:
     cwe-id: CWE-200
   metadata:
@@ -12,11 +12,11 @@ info:
   tags: dns,takeover,discovery
 
 dns:
-  - name: "{{FQDN}}"
-    type: A
-    matchers:
-      - type: word
-        words:
-          - "SERVFAIL"
-          - "REFUSED"
+- name: "{{FQDN}}"
+  type: A
+  matchers:
+  - type: word
+    words:
+    - "SERVFAIL"
+    - "REFUSED"
 # digest: 4b0a00483046022100fa4ea71003dc0696ee425f6538a7d73d7cde0a8d62f91d8be4a3359b540cd407022100bd437e35deaed7192e0a223cb61201b76d76bc84795495e11d3905c5d7b5883b:922c64590222798bb761d5b6d8e72950

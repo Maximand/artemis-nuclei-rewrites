@@ -10,19 +10,20 @@ info:
     shodan-query: http.title:"PowerCom Network Manager"
   tags: powercommanager,login,panel,discovery
 
+  description: A PowerCom Network Manager login panel is accessible. This could allow unauthorized users to attempt to gain control of your network. The IT team should review and restrict access to this panel.
 http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
+- method: GET
+  path:
+  - "{{BaseURL}}"
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "PowerCom Network Manager"
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - "PowerCom Network Manager"
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 4b0a00483046022100c86a28377ee3fd493f04a7bd91c6763c192c757be53a97aebd93ac97c0e8c9a6022100bbc30f9906267e1ea38786f73d6b30f65fbd7f4d45e86c5870560e89ef789e42:922c64590222798bb761d5b6d8e72950

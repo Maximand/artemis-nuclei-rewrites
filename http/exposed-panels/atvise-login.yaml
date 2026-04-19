@@ -4,10 +4,10 @@ info:
   name: Atvise Login Panel
   author: idealphase
   severity: info
-  description: An Atvise login panel was discovered. Atvise is a leading visualization and control center solutions based on pure web technology.
+  description: An Atvise control system login panel was found accessible online. This panel manages critical operations, and its exposure increases the risk of unauthorized access. The IT or operations team should review its public accessibility and secure it.
   reference:
-    - https://www.exploit-db.com/ghdb/7837
-    - https://www.atvise.com/en
+  - https://www.exploit-db.com/ghdb/7837
+  - https://www.atvise.com/en
   classification:
     cwe-id: CWE-200
     cpe: cpe:2.3:a:bachmann:atvise:*:*:*:*:*:*:*:*
@@ -19,18 +19,18 @@ info:
   tags: panel,atvise,edb,discovery
 
 http:
-  - method: GET
-    path:
-      - '{{BaseURL}}'
+- method: GET
+  path:
+  - '{{BaseURL}}'
 
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - '<title>atvise - next generation</title>'
+  matchers-condition: and
+  matchers:
+  - type: word
+    part: body
+    words:
+    - '<title>atvise - next generation</title>'
 
-      - type: status
-        status:
-          - 200
+  - type: status
+    status:
+    - 200
 # digest: 490a004630440220343c63b64d5ae137cfe6b913e38f9c1608b942ef9c623e92355c214d1f6bac880220071216d8e4efed3570c9893279b6e66966084931a18c3c97e68d8132bc244548:922c64590222798bb761d5b6d8e72950
